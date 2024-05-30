@@ -1,0 +1,104 @@
+:root {
+  --primary-color-dark: #102e44;
+  --secondary-color-dark: #b2fcfb;
+
+  --primary-color-light: #b2fcfb;
+  --secondary-color-light: #102e44;
+
+  --primary-color: var(--primary-color-dark);
+  --secondary-color: var(--secondary-color-dark);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Quicksand", sans-serif;
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+}
+
+.team-container {
+  height: 100%;
+  width: 100%;
+  background-color: var(--primary-color);
+  text-align: center;
+}
+
+.team-title {
+  padding: 2rem;
+  font-size: 3rem;
+  color: var(--secondary-color);
+}
+
+.team-members {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 2.25rem;
+  padding: 0 2.5rem;
+  color: var(--secondary-color);
+}
+
+.profile-card {
+  width: 220px;
+  height: 220px;
+  background: var(--secondary-color);
+  padding: 30px;
+  border-radius: 50%;
+  box-shadow: 0 0 2rem #3336;
+  transition: 0.6s;
+}
+.profile-card:hover {
+  border-radius: 10px;
+  height: 260px;
+}
+.profile-card .img {
+  width: 100%;
+  height: 100%;
+  transition: 0.6s;
+  z-index: 10;
+}
+.profile-card:hover .img {
+  transform: translateY(-4rem);
+}
+.img img {
+  width: 100%;
+  border-style: solid;
+  border-radius: 50%;
+  box-shadow: 0 0 2rem #3336;
+  transition: 0.6s;
+}
+.profile-card:hover img {
+  border-radius: 10px;
+}
+.caption {
+  color: var(--primary-color);
+  transform: translateY(-6rem);
+  opacity: 0;
+  transition: 0.6s;
+}
+.profile-card:hover .caption {
+  opacity: 1;
+}
+.caption h3 {
+  font-size: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+.caption p {
+  font-size: 1rem;
+}
+.social-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+.social-links a {
+  display: flex;
+  width: 2rem;
+  flex-direction: row;
+}
+.logo {
+  width: 2rem;
+}
