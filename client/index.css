@@ -1,0 +1,64 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #102E44;
+    font-family: Arial, sans-serif;
+    color: white;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.coming-soon-container {
+    text-align: center;
+}
+.logo {
+    width: 150px;
+    height: auto;
+    margin-bottom: 20px;
+    animation: rotate 10s linear infinite;
+}
+
+h1 {
+    font-size: 4em;
+    margin-bottom: 10px;
+}
+
+h3 {
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1.5em;
+}
+.animated-gradient {
+    background: linear-gradient(270deg, #ff7e5f, #feb47b, #86a8e7, #91eae4);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientAnimation 5s ease infinite;
+}
+
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
