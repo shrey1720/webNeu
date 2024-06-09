@@ -104,6 +104,13 @@ body {
 .footer-text {
   padding: 0.5rem;
 }
+.footer-visit-link {
+  display: flex;
+  padding: 0rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-color);
+}
 
 .footer-form-container {
   display: flex;
@@ -163,9 +170,7 @@ body {
   }
 
   .footer-logo-main {
-    padding: 1rem;
-    width: 50%;
-    margin: 0 auto;
+    display: none;
   }
 
   .footer-header {

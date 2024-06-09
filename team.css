@@ -1,11 +1,14 @@
 :root {
   --primary-color-dark: #102e44;
+  --gradient-color-dark: #102e44e5;
   --secondary-color-dark: #b2fcfb;
 
   --primary-color-light: #b2fcfb;
+  --gradient-color-light: #e0e0e0;
   --secondary-color-light: #102e44;
 
   --primary-color: var(--primary-color-dark);
+  --gradient-color: var(--gradient-color-dark);
   --secondary-color: var(--secondary-color-dark);
 }
 
@@ -25,16 +28,26 @@ body {
 }
 
 .team-title {
-  padding: 2rem;
+  padding: 0.5rem;
+  margin: 3rem;
   font-size: 3rem;
   color: var(--secondary-color);
+  background-image: linear-gradient(
+    100deg,
+    var(--primary-color) 0%,
+    var(--secondary-color) 50%,
+    var(--primary-color) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: 0% 100%;
 }
 
 .team-members {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-evenly;
-  gap: 2.25rem;
+  gap: 2.75rem;
   padding: 0 2.5rem;
   color: var(--secondary-color);
 }
@@ -48,19 +61,23 @@ body {
   box-shadow: 0 0 2rem #3336;
   transition: 0.6s;
 }
+
 .profile-card:hover {
   border-radius: 10px;
   height: 260px;
 }
+
 .profile-card .img {
   width: 100%;
   height: 100%;
   transition: 0.6s;
   z-index: 10;
 }
+
 .profile-card:hover .img {
   transform: translateY(-4rem);
 }
+
 .img img {
   width: 100%;
   border-style: solid;
@@ -68,37 +85,69 @@ body {
   box-shadow: 0 0 2rem #3336;
   transition: 0.6s;
 }
+
 .profile-card:hover img {
   border-radius: 10px;
 }
+
 .caption {
   color: var(--primary-color);
   transform: translateY(-6rem);
   opacity: 0;
   transition: 0.6s;
 }
+
 .profile-card:hover .caption {
   opacity: 1;
 }
+
 .caption h3 {
   font-size: 1.5rem;
   margin: 0;
   padding: 0;
 }
+
 .caption p {
   font-size: 1rem;
 }
+
 .social-links {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 1rem;
 }
+
 .social-links a {
   display: flex;
   width: 2rem;
   flex-direction: row;
 }
+
 .logo {
   width: 2rem;
+}
+
+@media screen and (max-width: 640px) {
+  .team-members {
+    gap: 4rem;
+    padding: 0 2rem;
+  }
+
+  .profile-card {
+    border-radius: 10px;
+    height: 260px;
+  }
+
+  .profile-card .img {
+    transform: translateY(-4rem);
+  }
+
+  .img img {
+    border-radius: 10px;
+  }
+
+  .caption {
+    opacity: 1;
+  }
 }
