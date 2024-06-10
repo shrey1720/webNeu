@@ -9,11 +9,11 @@
 :root {
   --body: "Neue Haas Unica";
   --head:"Baskervville";
-
+  --background-image: linear-gradient(to right,#031A3F,#0D3856,#031A3F); 
   --primary-color-dark: #102e44;
   --gradient-color-dark: #102e44e5;
-  --secondary-color-dark: #b2fcfb;
-
+  --secondary-color-dark: #edfcff;
+  --team-bg:#edfcff0e;
   --primary-color-light: #b2fcfb;
   --gradient-color-light: #e0e0e0;
   --secondary-color-light: #102e44;
@@ -27,14 +27,14 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--body);
-  background-color: var(--primary-color);
+  background-image: var(--background-image);
   color: var(--secondary-color);
 }
 
 .team-container {
   height: 100%;
   width: 100%;
-  background-color: var(--primary-color);
+  background-image: var(--background-image);
   text-align: center;
 }
 
@@ -67,10 +67,10 @@ body {
 .profile-card {
   width: 220px;
   height: 220px;
-  background: var(--secondary-color);
+  background: var(--team-bg);
   padding: 30px;
   border-radius: 50%;
-  box-shadow: 0 0 2rem #3336;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.21);
   transition: 0.6s;
 }
 
@@ -103,7 +103,7 @@ body {
 }
 
 .caption {
-  color: var(--primary-color);
+  color: var(--secondary-color);
   transform: translateY(-6rem);
   opacity: 0;
   transition: 0.6s;
