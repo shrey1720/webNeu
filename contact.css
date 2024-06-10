@@ -1,4 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&display=swap");
+@font-face {
+  font-family: "Neue Haas Unica";
+  src: url("/fonts/NeueHaasUnica-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
 :root {
+  --body: "Neue Haas Unica";
+  --head:"Baskervville";
+
   --background-color: #000;
   --text-color: #fff;
   --border-color: #444;
@@ -28,7 +39,7 @@ body {
   margin: 0;
   padding: 0;
   background-color: var(--background-color);
-  font-family: "Quicksand", sans-serif;
+  font-family: var(--body);
 }
 
 #contact {
@@ -53,6 +64,7 @@ body {
   background-repeat: no-repeat;
   background-size: 100% 2px;
   background-position: 0% 100%;
+  font-family: var(--head);
 }
 
 .contact-wrapper {

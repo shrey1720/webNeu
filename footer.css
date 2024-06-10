@@ -1,12 +1,23 @@
+@import url("https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&display=swap");
+@font-face {
+  font-family: "Neue Haas Unica";
+  src: url("/fonts/NeueHaasUnica-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
 :root {
-  --primary-color-dark: #102E44;
+  --body: "Neue Haas Unica";
+  --head:"Baskervville";
+
+  --primary-color-dark: #102e44;
   --gradient-color-dark: #102e44e5;
-  --secondary-color-dark: #B2FCFB;
-  
-  --primary-color-light: #B2FCFB;
+  --secondary-color-dark: #b2fcfb;
+
+  --primary-color-light: #b2fcfb;
   --gradient-color-light: #e0e0e0;
-  --secondary-color-light: #102E44;
-  
+  --secondary-color-light: #102e44;
+
   --primary-color: var(--primary-color-dark);
   --gradient-color: var(--gradient-color-dark);
   --secondary-color: var(--secondary-color-dark);
@@ -15,14 +26,19 @@
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Quicksand', sans-serif;
+  font-family: var(--body);
 }
 
 .footer {
   width: 100vw;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(90deg, var(--primary-color) 0%, var(--gradient-color) 50%, var(--primary-color) 100%);
+  background: linear-gradient(
+    90deg,
+    var(--primary-color) 0%,
+    var(--gradient-color) 50%,
+    var(--primary-color) 100%
+  );
   color: var(--secondary-color);
   overflow: hidden;
   text-align: center;
@@ -65,6 +81,7 @@ body {
   background-size: 100% 2px;
   background-position: 0% 100%;
   width: auto;
+  font-family: var(--head);
 }
 
 .footer-item {
