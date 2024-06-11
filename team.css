@@ -8,12 +8,12 @@
 
 :root {
   --body: "Neue Haas Unica";
-  --head:"Baskervville";
-  --background-image: linear-gradient(to right,#031A3F,#0D3856,#031A3F); 
+  --head: "Baskervville";
+  --background-image: linear-gradient(to right, #031a3f, #0d3856, #031a3f);
   --primary-color-dark: #102e44;
   --gradient-color-dark: #102e44e5;
   --secondary-color-dark: #edfcff;
-  --team-bg:#edfcff0e;
+  --team-bg: #edfcff0e;
   --primary-color-light: #b2fcfb;
   --gradient-color-light: #e0e0e0;
   --secondary-color-light: #102e44;
