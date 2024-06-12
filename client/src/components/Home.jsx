@@ -4,8 +4,8 @@ import images from "../assets/images";
 const Home = () => {
   return (
     <>
-      <canvas id="canvas" />
-      <div className="container">
+      {/* <canvas id="canvas" /> */}
+      <div className="container-home">
         <div className="title1" id="title1">
           <span>Welcome to</span> <br />
           <b className="title2">Neuralize</b>
@@ -59,9 +59,10 @@ const Home = () => {
           </div>
         </div>
         <div className="slider-home">
-          <div className="slide-content">
-            <p className="text-con para-text" />
-            <img src="" alt="img" className="img-con" />
+          <div className="slider-content">
+            <p className="text-con para-text" >Your text here Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam exercitationem, dolorem inventore suscipit facere laborum, similique aperiam sapiente omnis vitae ad odit. A, alias dolore? Quod repellat ea illo aliquid?</p>
+
+            <img src={images.hacker} alt="img" className="img-con" />
           </div>
           <div className="dots">
             <div className="dot-container">

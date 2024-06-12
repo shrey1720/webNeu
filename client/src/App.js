@@ -9,13 +9,13 @@ import About from "./components/About";
 function App() {
   return (
     <div>
-      <Navbar />
+      {/* <Navbar /> */}
       {/* <Contact /> */}
       {/* <Team /> */}
       {/* <LoginSignup /> */}
       {/* <About /> */}
-      {/* <Home /> */}
-      <Footer />
+      <Home />
+      {/* <Footer /> */}
     </div>
   );
 }
