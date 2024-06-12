@@ -1,0 +1,53 @@
+:root {
+  --head-font: "Baskervville", sans-serif;
+
+  --primary-color-dark: #102e44;
+  --secondary-color-dark: #edfcff;
+
+  --primary-color-light: #b2fcfb;
+  --secondary-color-light: #102e44;
+
+  --primary-color: var(--primary-color-dark);
+  --secondary-color: var(--secondary-color-dark);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  font-family: var(--head-font);
+  display: flex;
+  flex-direction: row;
+  background-color: var(--primary-color);
+  padding: 0.5rem;
+  margin-top: 10px;
+  margin-left: 20rem;
+  margin-right: 20rem;
+  align-items: center;
+  border-radius: 5rem;
+}
+
+.navlinks {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.element {
+  color: var(--secondary-color);
+  display: flex;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-radius: 5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.element:hover,
+.element.active {
+  color: var(--primary-color);
+  background-color: var(--secondary-color);
+}
