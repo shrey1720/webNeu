@@ -209,7 +209,12 @@
 
 .second_part {
   display: flex;
-
+   background: linear-gradient(
+    90deg,
+    rgba(3, 26, 63, 1) 15%,
+    rgba(28, 91, 135, 1) 50%,
+    rgba(3, 26, 63, 1) 85%
+  );
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
@@ -420,7 +425,7 @@
   transform: scale(1);
 }
 
-.event-slider {
+.event_slider {
   display: grid;
   grid-template-columns: 0.5fr 3fr 0.5fr;
   grid-template-areas: "prev card next";
