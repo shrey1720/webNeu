@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./navbar.css";
+import style from "../module/navbar.module.css";
 
 const Navbar = () => {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -9,13 +9,13 @@ const Navbar = () => {
   };
 
   return (
-    <div className="container">
-      <ul className="navlinks">
+    <div className={style.container}>
+      <ul className={style.navlinks}>
         {["Resources", "Events", "About", "Team", "Contact"].map(
           (item, index) => (
             <li
               key={index}
-              className={`element ${activeIndex === index ? "active" : ""}`}
+              className={`${style.element} ${activeIndex === index ? `${style.active}` : ""}`}
               onClick={() => handleClick(index)}
             >
               {item}

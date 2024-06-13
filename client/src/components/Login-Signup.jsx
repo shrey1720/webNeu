@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./login-signup.css";
+import style from "../module/auth.module.css"
 import images from "../assets/images";
 
 const LoginSignup = () => {
@@ -10,44 +10,44 @@ const LoginSignup = () => {
   };
 
   return (
-    <center className="wrapper">
-      <div className="close-btn">&times;</div>
+    <center className={style.wrapper}>
+      <div className={style.close-btn}>&times;</div>
       <form>
         <h2>{isLogin ? "Login" : "Register"}</h2>
-        <div className="input-field">
+        <div className={style.input-field}>
           <input type="email" required />
           <label>Enter your email</label>
         </div>
-        <div className="input-field">
+        <div className={style.input-field}>
           <input type="password" required />
           <label>Enter your password</label>
         </div>
         {!isLogin && (
-          <div className="input-field">
+          <div className={style.input-field}>
             <input type="password" required />
             <label>Confirm your password</label>
           </div>
         )}
         {isLogin ? (
-          <div className="forget">
+          <div className={style.forget}>
             <a href="./Home.jsx">Forgot password?</a>
           </div>
         ) : null}
         <button type="submit">{isLogin ? "Log In" : "Register"}</button>
       </form>
-      <div className="line"></div>
-      <div className="social">
-        <a href="./Home.jsx" target="_blank" className="social-icon">
-          <img src={images.Github} alt="" className="logo" />
+      <div className={style.line}></div>
+      <div className={style.social}>
+        <a href="./Home.jsx" target="_blank" className={style.social-icon}>
+          <img src={images.Github} alt="" className={style.logo} />
         </a>
-        <a href="./Home.jsx" target="_blank" className="social-icon">
-          <img src={images.Google} alt="" className="logo" />
+        <a href="./Home.jsx" target="_blank" className={style.social-icon}>
+          <img src={images.Google} alt="" className={style.logo} />
         </a>
-        <a href="./Home.jsx" target="_blank" className="social-icon">
-          <img src={images.Linkedin} alt="" className="logo" />
+        <a href="./Home.jsx" target="_blank" className={style.social-icon}>
+          <img src={images.Linkedin} alt="" className={style.logo} />
         </a>
       </div>
-      <div className="register">
+      <div className={style.register}>
         <p>
           {isLogin ? "Don't have an account? " : "Already have an account? "}
           <a href="./Home.jsx" onClick={toggleForm}>

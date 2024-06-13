@@ -1,5 +1,5 @@
 import React from "react";
-import "./team.css";
+import style from "../module/team.module.css";
 import images from "../assets/images";
 const teamMembers = [
   {
@@ -41,31 +41,31 @@ const teamMembers = [
 
 const Team = () => {
   return (
-    <div className="team-container">
-      <div className="team-title">OUR TEAM</div>
-      <div className="team-members">
+    <div className={style.team-container}>
+      <div className={style.team-title}>OUR TEAM</div>
+      <div className={style.team-members}>
         {teamMembers.map((member, index) => (
-          <div className="profile-card" key={index}>
-            <div className="img">
+          <div className={style.profile-card} key={index}>
+            <div className={style.img}>
               <img src={member.img} alt={member.name} />
             </div>
-            <div className="caption">
+            <div className={style.caption}>
               <h3>{member.name}</h3>
               <p>{member.role}</p>
-              <div className="social-links">
+              <div className={style.social-links}>
                 <a
                   href={member.github}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <img src={images.Github} alt="GitHub" className="logo" />
+                  <img src={images.Github} alt="GitHub" className={style.logo} />
                 </a>
                 <a
                   href={member.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <img src={images.Linkedin} alt="LinkedIn" className="logo" />
+                  <img src={images.Linkedin} alt="LinkedIn" className={style.logo} />
                 </a>
               </div>
             </div>
