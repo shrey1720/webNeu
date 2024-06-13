@@ -41,18 +41,18 @@ const teamMembers = [
 
 const Team = () => {
   return (
-    <div className={style.team-container}>
-      <div className={style.team-title}>OUR TEAM</div>
-      <div className={style.team-members}>
+    <div className={style.team_container}>
+      <div className={style.team_title}>OUR TEAM</div>
+      <div className={style.team_members}>
         {teamMembers.map((member, index) => (
-          <div className={style.profile-card} key={index}>
+          <div className={style.profile_card} key={index}>
             <div className={style.img}>
               <img src={member.img} alt={member.name} />
             </div>
             <div className={style.caption}>
               <h3>{member.name}</h3>
               <p>{member.role}</p>
-              <div className={style.social-links}>
+              <div className={style.social_links}>
                 <a
                   href={member.github}
                   target="_blank"

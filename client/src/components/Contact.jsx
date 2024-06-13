@@ -5,14 +5,14 @@ import images from "../assets/images";
 const Contact = () => {
   return (
     <section id="contact">
-      <h1 className={style.section-header}>Contact</h1>
-      <div className={style.contact-wrapper}>
-        <form id="contact-form" className={style.contact-form}>
-          <div className={style.form-group}>
-            <div className={style.form-control-wrapper}>
+      <h1 className={style.section_header}>Contact</h1>
+      <div className={style.contact_wrapper}>
+        <form id="contact-form" className={style.contact_form}>
+          <div className={style.form_group}>
+            <div className={style.form_control_wrapper}>
               <input
                 type="text"
-                className={style.form-control}
+                className={style.form_control}
                 id="name"
                 placeholder="NAME"
                 name="name"
@@ -21,11 +21,11 @@ const Contact = () => {
               />
             </div>
           </div>
-          <div className={style.form-group}>
-            <div className={style.form-control-wrapper}>
+          <div className={style.form_group}>
+            <div className={style.form_control_wrapper}>
               <input
                 type="email"
-                className={style.form-control}
+                className={style.form_control}
                 id="email"
                 placeholder="EMAIL"
                 name="email"
@@ -35,7 +35,7 @@ const Contact = () => {
             </div>
           </div>
           <textarea
-            className={style.form-control}
+            className={style.form_control}
             rows={10}
             placeholder="MESSAGE"
             name="message"
@@ -43,30 +43,30 @@ const Contact = () => {
             defaultValue={""}
           />
           <button
-            className={style.send-button}
+            className={style.send_button}
             id="submit"
             type="submit"
             value="SEND"
           >
-            <div className={style.alt-send-button}>
-              <span className={style.send-text}>SEND</span>
+            <div className={style.alt_send_button}>
+              <span className={style.send_text}>SEND</span>
             </div>
           </button>
         </form>
-        <div className={style.direct-contact-container}>
-          <ul className={style.contact-list}>
-            <li className={style.list-item}>
-              <span className={style.contact-text}>City, State</span>
+        <div className={style.direct_contact_container}>
+          <ul className={style.contact_list}>
+            <li className={style.list_item}>
+              <span className={style.contact_text}>City, State</span>
             </li>
-            <li className={style.list-item}>
-              <span className={style.contact-text}>
+            <li className={style.list_item}>
+              <span className={style.contact_text}>
                 <a href="tel:1-212-555-5555" title="Give me a call">
                   (212) 555-2368
                 </a>
               </span>
             </li>
-            <li className={style.list-item}>
-              <span className={style.contact-text}>
+            <li className={style.list_item}>
+              <span className={style.contact_text}>
                 <a href="mailto:#" title="Send me an email">
                   hitmeup@gmail.com
                 </a>
@@ -74,15 +74,15 @@ const Contact = () => {
             </li>
           </ul>
           <hr />
-          <ul className={style.social-media-list}>
+          <ul className={style.social_media_list}>
             <li>
               <a href="./Home.jsx" target="_blank" >
-                <img src={images.FB} alt="Facebook" className={style.contact-icon} />
+                <img src={images.FB} alt="Facebook" className={style.contact_icon} />
               </a>
             </li>
             <li>
               <a href="./Home.jsx" target="_blank" >
-                <img src={images.YT} alt="YouTube" className={style.contact-icon} />
+                <img src={images.YT} alt="YouTube" className={style.contact_icon} />
               </a>
             </li>
             <li>
@@ -90,13 +90,13 @@ const Contact = () => {
                 <img
                   src={images.Linkedin}
                   alt="LinkedIn"
-                  className={style.contact-icon}
+                  className={style.contact_icon}
                 />
               </a>
             </li>
             <li>
               <a href="./Home.jsx" target="_blank" >
-                <img src={images.IG} alt="Instagram" className={style.contact-icon} />
+                <img src={images.IG} alt="Instagram" className={style.contact_icon} />
               </a>
             </li>
           </ul>

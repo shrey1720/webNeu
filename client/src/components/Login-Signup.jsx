@@ -11,19 +11,19 @@ const LoginSignup = () => {
 
   return (
     <center className={style.wrapper}>
-      <div className={style.close-btn}>&times;</div>
+      <div className={style.close_btn}>&times;</div>
       <form>
         <h2>{isLogin ? "Login" : "Register"}</h2>
-        <div className={style.input-field}>
+        <div className={style.input_field}>
           <input type="email" required />
           <label>Enter your email</label>
         </div>
-        <div className={style.input-field}>
+        <div className={style.input_field}>
           <input type="password" required />
           <label>Enter your password</label>
         </div>
         {!isLogin && (
-          <div className={style.input-field}>
+          <div className={style.input_field}>
             <input type="password" required />
             <label>Confirm your password</label>
           </div>
@@ -37,13 +37,13 @@ const LoginSignup = () => {
       </form>
       <div className={style.line}></div>
       <div className={style.social}>
-        <a href="./Home.jsx" target="_blank" className={style.social-icon}>
+        <a href="./Home.jsx" target="_blank" className={style.social_icon}>
           <img src={images.Github} alt="" className={style.logo} />
         </a>
-        <a href="./Home.jsx" target="_blank" className={style.social-icon}>
+        <a href="./Home.jsx" target="_blank" className={style.social_icon}>
           <img src={images.Google} alt="" className={style.logo} />
         </a>
-        <a href="./Home.jsx" target="_blank" className={style.social-icon}>
+        <a href="./Home.jsx" target="_blank" className={style.social_icon}>
           <img src={images.Linkedin} alt="" className={style.logo} />
         </a>
       </div>
