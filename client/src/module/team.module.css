@@ -15,7 +15,7 @@
   --secondary-color-t: var(--secondary-color-t-dark);
 }
 
-.team-container {
+.team_container {
   font-family: var(--body);
   background-image: var(--background-image);
   color: var(--secondary-color-t);
@@ -25,7 +25,7 @@
   text-align: center;
 }
 
-.team-title {
+.team_title {
   padding: 0.5rem;
   margin-bottom: 3rem;
   font-size: 3rem;
@@ -42,7 +42,7 @@
   font-family: var(--head);
 }
 
-.team-members {
+.team_members {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-evenly;
@@ -51,7 +51,7 @@
   color: var(--secondary-color-t);
 }
 
-.profile-card {
+.profile_card {
   width: 220px;
   height: 220px;
   background: var(--team-bg);
@@ -61,19 +61,19 @@
   transition: 0.6s;
 }
 
-.profile-card:hover {
+.profile_card:hover {
   border-radius: 10px;
   height: 260px;
 }
 
-.profile-card .img {
+.profile_card .img {
   width: 100%;
   height: 100%;
   transition: 0.6s;
   z-index: 10;
 }
 
-.profile-card:hover .img {
+.profile_card:hover .img {
   transform: translateY(-4rem);
 }
 
@@ -85,7 +85,7 @@
   transition: 0.6s;
 }
 
-.profile-card:hover img {
+.profile_card:hover img {
   border-radius: 10px;
 }
 
@@ -96,7 +96,7 @@
   transition: 0.6s;
 }
 
-.profile-card:hover .caption {
+.profile_card:hover .caption {
   opacity: 1;
 }
 
@@ -110,14 +110,14 @@
   font-size: 1rem;
 }
 
-.social-links {
+.social_links {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 1rem;
 }
 
-.social-links a {
+.social_links a {
   display: flex;
   width: 2rem;
   flex-direction: row;
@@ -128,17 +128,17 @@
 }
 
 @media screen and (max-width: 640px) {
-  .team-members {
+  .team_members {
     gap: 4rem;
     padding: 0 2rem;
   }
 
-  .profile-card {
+  .profile_card {
     border-radius: 10px;
     height: 260px;
   }
 
-  .profile-card .img {
+  .profile_card .img {
     transform: translateY(-4rem);
   }
 

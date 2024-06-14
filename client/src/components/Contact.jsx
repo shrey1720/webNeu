@@ -4,7 +4,7 @@ import images from "../assets/images";
 
 const Contact = () => {
   return (
-    <section id="contact">
+    <section id="contact" className={style.Contact_body}>
       <h1 className={style.section_header}>Contact</h1>
       <div className={style.contact_wrapper}>
         <form id="contact-form" className={style.contact_form}>
