@@ -1,9 +1,12 @@
-import React, { useState } from "react";
-import style from "../module/auth.module.css"
+import React, { useState, useEffect } from "react";
+import style from "../module/auth.module.css";
 import images from "../assets/images";
 
-const LoginSignup = () => {
+const LoginSignup = ({ page }) => {
   const [isLogin, setIsLogin] = useState(true);
+  useEffect(() => {
+    setIsLogin(page === "login");
+  }, [page]);
 
   const toggleForm = () => {
     setIsLogin(!isLogin);

@@ -420,7 +420,7 @@
   transform: scale(1);
 }
 
-.event-slider {
+.event_slider {
   display: grid;
   grid-template-columns: 0.5fr 3fr 0.5fr;
   grid-template-areas: "prev card next";
@@ -563,7 +563,7 @@
   z-index: 1;
 }
 
-.para-text {
+.para_text {
   font-family: var(--para);
 }
 
