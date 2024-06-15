@@ -13,10 +13,7 @@ const Profile = () => {
               className={`${styles["text-center"]} ${styles["text-sm-left"]}`}
             >
               <h4 className={`${styles["info-text"]}`}>John Smith</h4>
-              <p className={styles["info-text"]}>@johnny.s</p>
-              <div className={`${styles["text-muted"]} ${styles["info-text"]}`}>
-                <small>Last seen 2 hours ago</small>
-              </div>
+              <p className="">@johnny.s</p>
               <div className={styles["info-text"]}>
                 <button
                   className={`${styles.btn} ${styles["btn-primary"]}`}

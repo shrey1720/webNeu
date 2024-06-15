@@ -1,26 +1,21 @@
 :root {
   --head-font: "Baskervville", sans-serif;
 
-  --primary-color-dark: #102e44;
-  --secondary-color-dark: #edfcff;
+  --primary-color-nav-dark: #102e44;
+  --secondary-color-nav-dark: #b2fcfb;
+  
+  --primary-color-nav-light: #b2fcfb;
+  --secondary-color-nav-light: #102e44;
 
-  --primary-color-light: #b2fcfb;
-  --secondary-color-light: #102e44;
-
-  --primary-color: var(--primary-color-dark);
-  --secondary-color: var(--secondary-color-dark);
-}
-
-* {
-  margin: 0;
-  padding: 0;
+  --primary-color-nav: var(--primary-color-nav-dark);
+  --secondary-color-nav: var(--secondary-color-nav-dark);
 }
 
 .container {
   font-family: var(--head-font);
   display: flex;
   flex-direction: row;
-  background-color: var(--primary-color);
+  background-color: var(--primary-color-nav);
   padding: 0.5rem;
   margin-top: 10px;
   margin-left: 20rem;
@@ -30,6 +25,8 @@
 }
 
 .navlinks {
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -37,7 +34,7 @@
 }
 
 .element {
-  color: var(--secondary-color);
+  color: var(--secondary-color-nav);
   display: flex;
   align-items: center;
   padding: 1rem 2rem;
@@ -48,6 +45,6 @@
 
 .element:hover,
 .element.active {
-  color: var(--primary-color);
-  background-color: var(--secondary-color);
+  color: var(--primary-color-nav);
+  background-color: var(--secondary-color-nav);
 }

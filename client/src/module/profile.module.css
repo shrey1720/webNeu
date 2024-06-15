@@ -1,28 +1,45 @@
+:root {
+  --body: "Neue Haas Unica";
+  --head: "Baskervville";
+  --primary-color: #007bff;
+  --badge-bg-color: #6c757d;
+  --input-color: black;
+  --text-color: #fff;
+
+  --primary-color-pr-dark: #b2fcfb;
+  --secondary-color-pr-dark: #102e44;
+
+  --primary-color-pr-light: #b2fcfb;
+  --secondary-color-pr-light: #102e44;
+
+  --primary-color-pr: var(--primary-color-pr-dark);
+  --secondary-color-pr: var(--secondary-color-pr-dark);
+}
+
 .container {
   margin: 0 auto;
   padding: 1rem;
   max-width: 1000px;
+  font-family: var(--body);
 }
 
 .row {
   display: flex;
   flex-wrap: wrap;
-  /* margin: -0.5rem; */
 }
 
 .col {
   flex: 1;
-  /* padding: 1rem; */
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  border: 1px solid #e9ecef;
   border-radius: 0.25rem;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   padding: 1.25rem;
 }
+
 .photo {
   display: flex;
   justify-content: center;
@@ -31,22 +48,26 @@
   height: auto;
   width: 200px;
 }
+
 .form_container {
   display: flex;
   flex-direction: row;
 }
+
 .password {
   display: flex;
   flex-direction: column;
   width: 50%;
   padding: 1rem;
 }
+
 .news {
   display: flex;
   flex-direction: column;
   width: 50%;
   padding: 1rem;
 }
+
 .information {
   display: flex;
   flex-direction: column;
@@ -63,7 +84,7 @@
 }
 
 .text-muted {
-  color: #6c757d;
+  color: var(--badge-bg-color);
 }
 
 .btn {
@@ -81,28 +102,14 @@
 }
 
 .btn-primary {
-  color: #fff;
-  background-color: #007bff;
-  border-color: #007bff;
+  color: var(--text-color);
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
 }
 
 .btn-secondary {
-  color: #fff;
-  background-color: #6c757d;
-  border-color: #6c757d;
-}
-
-.form-control {
-  display: block;
-  width: 100%;
-  padding: 0.375rem 0.75rem;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: #495057;
-  background-color: #fff;
-  background-clip: padding-box;
-  border: 1px solid #ced4da;
-  border-radius: 0.25rem;
+  color: var(--text-color);
+  background-color: var(--badge-bg-color);
 }
 
 .badge {
@@ -118,13 +125,13 @@
 }
 
 .badge-secondary {
-  color: #fff;
-  background-color: #6c757d;
+  color: var(--text-color);
+  background-color: var(--badge-bg-color);
 }
 
 .input_field {
   position: relative;
-  border-bottom: 2px solid black;
+  border-bottom: 2px solid var(--input-color);
   margin: 15px 0;
 }
 
@@ -136,6 +143,7 @@
   font-size: 16px;
   pointer-events: none;
   transition: 0.15s ease;
+  color: var(--input-color);
 }
 
 .input_field input {
@@ -157,6 +165,7 @@
 .check {
   margin: 0 0.5rem;
 }
+
 .btn_container {
   display: flex;
   flex-wrap: wrap;
@@ -164,5 +173,5 @@
 }
 
 .info-text {
-  padding: 0.25rem 0;
+  padding: 0.5rem 0;
 }

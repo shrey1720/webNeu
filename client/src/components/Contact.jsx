@@ -4,7 +4,7 @@ import images from "../assets/images";
 
 const Contact = () => {
   return (
-    <section id="contact" className={style.Contact_body}>
+    <section id="contact" className={style.contact_body}>
       <h1 className={style.section_header}>Contact</h1>
       <div className={style.contact_wrapper}>
         <form id="contact-form" className={style.contact_form}>
@@ -48,9 +48,7 @@ const Contact = () => {
             type="submit"
             value="SEND"
           >
-            <div className={style.alt_send_button}>
-              <span className={style.send_text}>SEND</span>
-            </div>
+            SEND
           </button>
         </form>
         <div className={style.direct_contact_container}>
@@ -76,17 +74,25 @@ const Contact = () => {
           <hr />
           <ul className={style.social_media_list}>
             <li>
-              <a href="./Home.jsx" target="_blank" >
-                <img src={images.FB} alt="Facebook" className={style.contact_icon} />
+              <a href="./Home.jsx" target="_blank">
+                <img
+                  src={images.FB}
+                  alt="Facebook"
+                  className={style.contact_icon}
+                />
               </a>
             </li>
             <li>
-              <a href="./Home.jsx" target="_blank" >
-                <img src={images.YT} alt="YouTube" className={style.contact_icon} />
+              <a href="./Home.jsx" target="_blank">
+                <img
+                  src={images.YT}
+                  alt="YouTube"
+                  className={style.contact_icon}
+                />
               </a>
             </li>
             <li>
-              <a href="./Home.jsx" target="_blank" >
+              <a href="./Home.jsx" target="_blank">
                 <img
                   src={images.Linkedin}
                   alt="LinkedIn"
@@ -95,8 +101,12 @@ const Contact = () => {
               </a>
             </li>
             <li>
-              <a href="./Home.jsx" target="_blank" >
-                <img src={images.IG} alt="Instagram" className={style.contact_icon} />
+              <a href="./Home.jsx" target="_blank">
+                <img
+                  src={images.IG}
+                  alt="Instagram"
+                  className={style.contact_icon}
+                />
               </a>
             </li>
           </ul>

@@ -20,18 +20,12 @@ import LoginSignup from "./components/LoginSignup";
 //   createRoutesFromElements(
 //     <Route>
 //       <Route path="/" element={<Home />} />
-//       <Route path="/auth" element={<LoginSignup />} />
+//       <Route path="/auth" element={<Auth />} />
 //       {/* <Route path="/resources/:type" element={<Resources/>} /> */}
 //       <Route path="/events/:timeline" element={<Events />} />
 //       <Route path="/about" element={<About />} />
 //       <Route path="/team" element={<Team />} />
 //       <Route path="/contact" element={<Contact />} />
-//       {/* <Route path="/login">
-//         <LoginSignup page="login" />
-//       </Route>
-//       <Route path="/register">
-//         <LoginSignup page="register" />
-//       </Route> */}
 //       {/* <Route path="/profile" element={<Profile/>} /> */}
 //     </Route>
 //   )
@@ -44,11 +38,10 @@ function App() {
       {/* <Contact /> */}
       {/* <Team /> */}
       {/* <Auth /> */}
-      {/* <LoginSignup /> */}
       {/* <About /> */}
       {/* <Home /> */}
       {/* <Footer /> */}
-      <Profile/>
+      {/* <Profile/> */}
       {/* <RouterProvider router={router} /> */}
     </div>
   );
