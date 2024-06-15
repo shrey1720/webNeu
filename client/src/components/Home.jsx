@@ -1,6 +1,7 @@
 import React from "react";
 import style from "../module/home.module.css";
 import images from "../assets/images";
+import Slider from "./Slider";
 const Home = () => {
   return (
     <div className={style.homecon}>
@@ -78,7 +79,7 @@ const Home = () => {
             </div>
           </div>
         </div>
-        <div className={style.event_slider}>
+        {/* <div className={style.event_slider}>
           <div className={style.card}>
             <div className={style.image_container_card}>
               <img src={images.BGLive} alt="Your Image" className={style.img_con2} />
@@ -95,7 +96,8 @@ const Home = () => {
             <span className={style.first_n}>❯</span>
             <span className={style.second_n}>❯</span>
           </button>
-        </div>
+        </div> */}
+        <Slider />
       </div>
     </div>
   );

@@ -39,7 +39,7 @@ function App() {
       {/* <Team /> */}
       {/* <Auth /> */}
       {/* <About /> */}
-      {/* <Home /> */}
+      <Home />
       {/* <Footer /> */}
       {/* <Profile/> */}
       {/* <RouterProvider router={router} /> */}
