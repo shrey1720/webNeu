@@ -12,13 +12,13 @@ const Home = () => {
           <b className={style.title2}>Neuralize</b>
         </div>
         <div className={style.explore}>
-          <button
-            className={style.button_explore}
-            id="explore"
-            onclick="scrollToImage()"
-          >
-            Explore →
-          </button>
+            <button
+              className={style.button_explore}
+              id="explore"
+              onclick="scrollToImage()"
+            >
+              Explore →
+            </button>
         </div>
         <div className={style.boy} id="boy">
           <img
@@ -61,7 +61,12 @@ const Home = () => {
         </div>
         <div className={style.slider_home}>
           <div className={style.slider_content}>
-            <p className={`${style.text_con} ${style.para_text}`} >Your text here Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam exercitationem, dolorem inventore suscipit facere laborum, similique aperiam sapiente omnis vitae ad odit. A, alias dolore? Quod repellat ea illo aliquid?</p>
+            <p className={`${style.text_con} ${style.para_text}`}>
+              Your text here Lorem ipsum dolor sit amet consectetur adipisicing
+              elit. Aliquam exercitationem, dolorem inventore suscipit facere
+              laborum, similique aperiam sapiente omnis vitae ad odit. A, alias
+              dolore? Quod repellat ea illo aliquid?
+            </p>
 
             <img src={images.hacker} alt="img" className={style.img_con} />
           </div>

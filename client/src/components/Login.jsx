@@ -1,6 +1,7 @@
 import React from "react";
 import style from "../module/auth.module.css";
 import images from "../assets/images";
+import { Link } from "react-router-dom";
 
 const Login = () => {
   return (
@@ -37,7 +38,8 @@ const Login = () => {
         <div className={style.register}>
           <p>
             Don't have an account?
-            <a href="./Home.jsx">Register</a>
+            {/* <a href="./Home.jsx">Register</a> */}
+            <Link to="/auth/register">&nbsp;Register</Link>
           </p>
         </div>
       </div>
