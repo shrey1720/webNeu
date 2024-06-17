@@ -1,0 +1,84 @@
+const express = require("express");
+const router = express.Router();
+const User = require("../models/user");
+
+//POST REQUEST: TO CREATE NEW USER
+router.post("/createProfile", async (req, res) => {
+  const {
+    username,
+    name,
+    email,
+    password,
+    collegename,
+    branchname,
+    year,
+    role,
+  } = req.body;
+
+  const newUser = new User({
+    username,
+    name,
+    email,
+    password,
+    collegename,
+    branchname,
+    year,
+    role,
+  });
+
+  const savedUser = await newUser.save();
+  res.status(201).json(savedUser);
+});
+
+//TO GET ALL USERS
+router.get("/getProfiles", async (req, res) => {
+  const users = await User.find();
+  res.send(users);
+});
+
+//TO GET USER BY ID
+router.post("/getProfiles", async (req, res) => {
+  const user = await User.findById(req.body.id);
+  if (!user) return res.status(404).send("User not found");
+  res.send(user);
+});
+
+//UPDATE A USER
+router.put("/updateProfile", async (req, res) => {
+  const {
+    username,
+    name,
+    email,
+    password,
+    collegename,
+    branchname,
+    year,
+    role,
+  } = req.body;
+
+  const user = await User.findById(req.body.id);
+  if (!user) return res.status(404).send("User not found");
+
+  user.username = username;
+  user.name = name;
+  user.email = email;
+  user.password = password;
+  user.collegename = collegename;
+  user.branchname = branchname;
+  user.year = year;
+  user.role = role;
+
+  const updateUser = await user.save();
+  res.json(updateUser);
+});
+
+//TO DELETE A USER
+router.delete("/deleteProfile", async (req, res) => {
+  const user = await User.findById(req.body.id);
+  if (!user) return res.status(404).send("User not found");
+
+  const deletedUser = await User.findByIdAndDelete(req.body.id);
+  res.json(deletedUser);
+});
+
+module.exports = router;
