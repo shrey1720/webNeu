@@ -2,10 +2,12 @@ const mongoose = require("mongoose");
 const express = require("express");
 const app = express();
 const port = 3000 || process.env.PORT;
+const events = require("./routes/events.js")
 
 const catchAsync = require('./utils.catchAsync');
 
 app.get("/", catchAsync((req, res) => res.send("Hello World!")));
+app.use("/events/api/v1", events);
 
 //Error catch configuration
 app.all('*',(req,res,next) =>{
