@@ -1,9 +1,10 @@
 const express = require("express");
 const router = express.Router();
 const User = require("../models/user");
+const catchAsync = require('../utils/catchAsync');
 
 //POST REQUEST: TO CREATE NEW USER
-router.post("/createProfile", async (req, res) => {
+router.post("/createProfile", catchAsync(async (req, res) => {
   const {
     username,
     name,
@@ -28,23 +29,23 @@ router.post("/createProfile", async (req, res) => {
 
   const savedUser = await newUser.save();
   res.status(201).json(savedUser);
-});
+}));
 
 //TO GET ALL USERS
-router.get("/getProfiles", async (req, res) => {
+router.get("/getProfiles", catchAsync(async (req, res) => {
   const users = await User.find();
   res.send(users);
-});
+}));
 
 //TO GET USER BY ID
-router.post("/getProfiles", async (req, res) => {
+router.post("/getProfile", catchAsync(async (req, res) => {
   const user = await User.findById(req.body.id);
   if (!user) return res.status(404).send("User not found");
   res.send(user);
-});
+}));
 
 //UPDATE A USER
-router.put("/updateProfile", async (req, res) => {
+router.put("/updateProfile", catchAsync(async (req, res) => {
   const {
     username,
     name,
@@ -70,15 +71,15 @@ router.put("/updateProfile", async (req, res) => {
 
   const updateUser = await user.save();
   res.json(updateUser);
-});
+}));
 
 //TO DELETE A USER
-router.delete("/deleteProfile", async (req, res) => {
+router.delete("/deleteProfile", catchAsync(async (req, res) => {
   const user = await User.findById(req.body.id);
   if (!user) return res.status(404).send("User not found");
 
   const deletedUser = await User.findByIdAndDelete(req.body.id);
   res.json(deletedUser);
-});
+}));
 
 module.exports = router;
