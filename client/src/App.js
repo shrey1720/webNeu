@@ -6,7 +6,7 @@ import Team from "./components/Team";
 import About from "./components/About";
 import Profile from "./components/Profile";
 import Events from "./components/Events";
-import Auth from "./components/Auth";
+
 
 import {
   createBrowserRouter,
@@ -17,18 +17,19 @@ import {
 import LoginSignup from "./components/LoginSignup";
 import Signup from "./components/Signup";
 import Login from "./components/Login";
+import LendingPage from "./components/LendingPage";
+import TopBar from "./components/TopBar";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route>
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<LendingPage />} />
       <Route path="/auth/login" element={<Login />} />
       <Route path="/auth/register" element={<Signup />} />
       {/* <Route path="/resources/pdf" element={<Resources/>} />
       <Route path="/resources/link" element={<Resources/>} /> */}
-      <Route path="/events/current" element={<Events />} />
+      <Route path="/events" element={<Events />} />
       <Route path="/events/previous" element={<Events />} />
-      <Route path="/events/upcoming" element={<Events />} />
       <Route path="/about" element={<About />} />
       <Route path="/team" element={<Team />} />
       <Route path="/contact" element={<Contact />} />
@@ -48,6 +49,7 @@ function App() {
       {/* <Home /> */}
       {/* <Footer /> */}
       {/* <Profile/> */}
+      <TopBar/>
       <RouterProvider router={router} />
     </div>
   );
