@@ -5,9 +5,10 @@ const bcrypt = require("bcrypt");
 const userSchema = new mongoose.Schema({
   username: {
     type: String,
-    maxlength: 20,
     minlength: 5,
+    maxlength: 20,
     trim: true,
+    unique: true,
   },
   name: {
     type: String,
@@ -40,12 +41,9 @@ const userSchema = new mongoose.Schema({
   },
 });
 
-userSchema.pre("save", async function (next) {
-  if (this.isModified("password") || this.isNew) {
-    const salt = await bcrypt.genSalt(10);
-    this.password = await bcrypt.hash(this.password, salt);
-  }
-  next();
-});
+userSchema.methods.isValidPassword = async function (password) {
+  return await bcrypt.compare(password, this.password);
+};
+
 
 module.exports = mongoose.model("User", userSchema);

@@ -27,6 +27,10 @@ router.post("/createProfile", catchAsync(async (req, res) => {
     year,
     isAdmin,
   });
+  if (password) {
+    const salt = await bcrypt.genSalt(10);
+    newUser.password = await bcrypt.hash(password, salt);
+  }
 
   const savedUser = await newUser.save();
   res.status(201).json(savedUser);
