@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const User = require("../models/user");
 const catchAsync = require('../utils/catchAsync');
+const bcrypt = require('bcrypt');
 
 //POST REQUEST: TO CREATE NEW USER
 router.post("/createProfile", catchAsync(async (req, res) => {
@@ -13,7 +14,7 @@ router.post("/createProfile", catchAsync(async (req, res) => {
     collegename,
     branchname,
     year,
-    role,
+    isAdmin,
   } = req.body;
 
   const newUser = new User({
@@ -24,7 +25,7 @@ router.post("/createProfile", catchAsync(async (req, res) => {
     collegename,
     branchname,
     year,
-    role,
+    isAdmin,
   });
 
   const savedUser = await newUser.save();
@@ -54,7 +55,7 @@ router.put("/updateProfile", catchAsync(async (req, res) => {
     collegename,
     branchname,
     year,
-    role,
+    isAdmin,
   } = req.body;
 
   const user = await User.findById(req.body.id);
@@ -63,11 +64,14 @@ router.put("/updateProfile", catchAsync(async (req, res) => {
   user.username = username;
   user.name = name;
   user.email = email;
-  user.password = password;
+  if (password) {
+    const salt = await bcrypt.genSalt(10);
+    user.password = await bcrypt.hash(password, salt);
+  }
   user.collegename = collegename;
   user.branchname = branchname;
   user.year = year;
-  user.role = role;
+  user.isAdmin = isAdmin;
 
   const updateUser = await user.save();
   res.json(updateUser);

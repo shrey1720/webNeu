@@ -6,8 +6,9 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 const profile = require("./routes/profiles");
 const catchAsync = require('./utils/catchAsync');
+const bcrypt = require('bcrypt');
 
-app.get("/", catchAsync((req, res) => res.send("Hello World!")));
+app.get("/", (req, res) => res.send("Hello World!"));
 
 app.use("/users/api/v1", profile);
 //Error catch configuration
