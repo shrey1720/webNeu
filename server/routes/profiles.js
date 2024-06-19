@@ -33,20 +33,20 @@ router.post("/createProfile", catchAsync(async (req, res) => {
   }
 
   const savedUser = await newUser.save();
-  res.status(201).json(savedUser);
+  res.json({success : true, status : 201, message : 'Profile created successfully', data : savedUser});
 }));
 
 //TO GET ALL USERS
 router.get("/getProfiles", catchAsync(async (req, res) => {
   const users = await User.find();
-  res.send(users);
+  res.json({success : true, status : 200, message : 'Profiles found successfully', data : users});
 }));
 
 //TO GET USER BY ID
 router.post("/getProfile", catchAsync(async (req, res) => {
   const user = await User.findById(req.body.id);
-  if (!user) return res.status(404).send("User not found");
-  res.send(user);
+  if (!user) return res.json({success : false, status : 404, message : 'User not found'});
+  res.json({success : true, status : 200, message : 'Profile found successfully', data : user});
 }));
 
 //UPDATE A USER
@@ -63,7 +63,7 @@ router.put("/updateProfile", catchAsync(async (req, res) => {
   } = req.body;
 
   const user = await User.findById(req.body.id);
-  if (!user) return res.status(404).send("User not found");
+  if (!user) return res.json({success : false, status : 404, message : 'User not found'});
 
   user.username = username;
   user.name = name;
@@ -78,16 +78,16 @@ router.put("/updateProfile", catchAsync(async (req, res) => {
   user.isAdmin = isAdmin;
 
   const updateUser = await user.save();
-  res.json(updateUser);
+  res.json({success : true, status : 200, message : 'Profile updated successfully', data : updateUser});
 }));
 
 //TO DELETE A USER
 router.delete("/deleteProfile", catchAsync(async (req, res) => {
   const user = await User.findById(req.body.id);
-  if (!user) return res.status(404).send("User not found");
+  if (!user) return res.json({success : false, status : 404, message : 'User not found'});
 
   const deletedUser = await User.findByIdAndDelete(req.body.id);
-  res.json(deletedUser);
+  res.json({success : true, status : 200, message : 'Profile deleted successfully', data : deletedUser});
 }));
 
 module.exports = router;

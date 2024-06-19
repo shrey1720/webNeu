@@ -8,7 +8,6 @@ const userSchema = new mongoose.Schema({
     minlength: 5,
     maxlength: 20,
     trim: true,
-    unique: true,
   },
   name: {
     type: String,
