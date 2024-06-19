@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-require("./users.js");
+require("./user.js");
 
 const Events = mongoose.model(
  "Events",
