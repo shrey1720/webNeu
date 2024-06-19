@@ -5,8 +5,6 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 const profile = require("./routes/profiles");
-const catchAsync = require('./utils/catchAsync');
-const bcrypt = require('bcrypt');
 
 app.get("/", (req, res) => res.send("Hello World!"));
 

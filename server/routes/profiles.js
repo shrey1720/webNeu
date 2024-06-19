@@ -4,7 +4,7 @@ const User = require("../models/user");
 const catchAsync = require('../utils/catchAsync');
 const bcrypt = require('bcrypt');
 
-//POST REQUEST: TO CREATE NEW USER
+//TO CREATE NEW USER
 router.post("/createProfile", catchAsync(async (req, res) => {
   const {
     username,
@@ -49,6 +49,14 @@ router.post("/getProfile", catchAsync(async (req, res) => {
   res.json({success : true, status : 200, message : 'Profile found successfully', data : user});
 }));
 
+//SEARCH USER BY EMAIL
+router.post("/searchProfile", catchAsync(async (req, res) => {
+  const user = await User.findOne({email : req.body.email});
+  if (!user) return res.json({success : false, status : 404, message : 'User not found'});
+  res.json({success : true, status : 200, message : 'Profile found successfully', data : user});
+}
+));
+
 //UPDATE A USER
 router.put("/updateProfile", catchAsync(async (req, res) => {
   const {
@@ -83,7 +91,7 @@ router.put("/updateProfile", catchAsync(async (req, res) => {
 
 //TO DELETE A USER
 router.delete("/deleteProfile", catchAsync(async (req, res) => {
-  const user = await User.findById(req.body.id);
+  const user = await User.findById(req.body.id );
   if (!user) return res.json({success : false, status : 404, message : 'User not found'});
 
   const deletedUser = await User.findByIdAndDelete(req.body.id);
