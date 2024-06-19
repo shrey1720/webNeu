@@ -26,14 +26,14 @@
   --secondary-color-c: var(--secondary-color-c-dark);
 }
 
-.contact_body {
+.contactBody {
   background-image: var(--background-image-c);
   font-family: var(--body);
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  min-height: 100vh;
 }
 
-.section_header {
+.sectionHeader {
   text-align: center;
   font-size: 2rem;
   margin: 0 auto;
@@ -53,7 +53,7 @@
   font-family: var(--head);
 }
 
-.contact_wrapper {
+.contactWrapper {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -64,7 +64,7 @@
 }
 
 /* Form */
-.contact_form {
+.contactForm {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -74,11 +74,15 @@
   box-sizing: border-box;
 }
 
-.form_control_wrapper {
+.formGroup {
   margin-bottom: 1.25rem;
 }
 
-.form_control,
+.formControlWrapper {
+  margin-bottom: 1.25rem;
+}
+
+.formControl,
 textarea {
   outline: none;
   width: 100%;
@@ -93,7 +97,7 @@ textarea {
   box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.21);
 }
 
-.send_button {
+.sendButton {
   margin-top: 1rem;
   height: 2.125rem;
   width: 100%;
@@ -108,7 +112,7 @@ textarea {
 }
 
 /* Contact Info */
-.direct_contact_container {
+.directContactContainer {
   max-width: 25rem;
   color: var(--text-color-c);
   padding: 1.25rem;
@@ -116,36 +120,36 @@ textarea {
 }
 
 /* Location, Phone, Email Section */
-.contact_list {
+.contactList {
   list-style-type: none;
   margin-left: -1.875rem;
   padding-right: 1.25rem;
 }
 
-.list_item {
+.listItem {
   line-height: 4;
   color: var(--highlight-color-c);
 }
 
-.contact_text {
+.contactText {
   font: 300 1.125rem;
   letter-spacing: 0.11875rem;
   color: var(--secondary-text-color-c);
 }
 
-.contact_text a {
+.contactText a {
   color: var(--secondary-text-color-c);
   text-decoration: none;
   transition-duration: 0.2s;
 }
 
-.contact_text a:hover {
+.contactText a:hover {
   color: var(--text-color-c);
   text-decoration: none;
 }
 
 /* Social Media Icons */
-.social_media_list {
+.socialMediaList {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -158,12 +162,12 @@ textarea {
   padding: 0;
 }
 
-.social_media_list li a {
+.socialMediaList li a {
   display: flex;
   color: var(--text-color-c);
 }
 
-.social_media_list li {
+.socialMediaList li {
   position: relative;
   display: flex;
   justify-content: center;
@@ -179,7 +183,7 @@ textarea {
   transition: all 0.2s ease-in-out;
 }
 
-.social_media_list li:after {
+.socialMediaList li:after {
   position: absolute;
   top: 0;
   left: 0;
@@ -192,21 +196,21 @@ textarea {
   transition: all 0.2s ease-in-out;
 }
 
-.social_media_list li:hover {
+.socialMediaList li:hover {
   background-color: var(--social-media-hover-color-c);
 }
 
-.social_media_list li:hover:after {
+.socialMediaList li:hover:after {
   opacity: 1;
   transform: scale(1.12);
   transition-timing-function: cubic-bezier(0.37, 0.74, 0.15, 1.65);
 }
 
-.social_media_list li:hover a {
+.socialMediaList li:hover a {
   color: var(--social-media-hover-bg-color-c);
 }
 
-.contact_icon {
+.contactIcon {
   width: 2rem;
   height: 2rem;
 }
@@ -224,24 +228,24 @@ hr {
 
 /* Begin Media Queries */
 @media screen and (max-width: 53.125rem) {
-  .contact_wrapper {
+  .contactWrapper {
     display: flex;
     flex-direction: column;
   }
-  .direct_contact_container,
-  .contact_form {
+  .directContactContainer,
+  .contactForm {
     margin: 0 auto;
   }
-  .direct_contact_container {
+  .directContactContainer {
     margin-top: 3.75rem;
     max-width: 18.75rem;
   }
-  .social_media_list li {
+  .socialMediaList li {
     height: 3.75rem;
     width: 3.75rem;
     line-height: 3.75rem;
   }
-  .social_media_list li:after {
+  .socialMediaList li:after {
     width: 3.75rem;
     height: 3.75rem;
     line-height: 3.75rem;
@@ -249,30 +253,30 @@ hr {
 }
 
 @media screen and (max-width: 35.5625rem) {
-  .direct_contact_container,
-  .form_wrapper {
+  .directContactContainer,
+  .formWrapper {
     float: none;
     margin: 0 auto;
   }
-  .form_control,
+  .formControl,
   textarea {
     margin: 0 auto;
   }
-  .form_control,
+  .formControl,
   textarea {
     width: 100%;
   }
-  .direct_contact_container {
+  .directContactContainer {
     margin-top: 3.75rem;
     max-width: 100%;
   }
-  .social_media_list li {
+  .socialMediaList li {
     height: 3.4375rem;
     width: 3.4375rem;
     line-height: 3.4375rem;
     font-size: 2rem;
   }
-  .social_media_list li:after {
+  .socialMediaList li:after {
     width: 3.4375rem;
     height: 3.4375rem;
     line-height: 3.4375rem;

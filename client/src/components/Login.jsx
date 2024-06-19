@@ -7,14 +7,14 @@ const Login = () => {
   return (
     <div className={style.outer}>
       <div className={style.wrapper}>
-        <div className={style.close_btn}>&times;</div>
+        <div className={style.closeBtn}>&times;</div>
         <form>
           <h2>Login</h2>
-          <div className={style.input_field}>
+          <div className={style.inputField}>
             <input type="text" required />
             <label>Enter your email</label>
           </div>
-          <div className={style.input_field}>
+          <div className={style.inputField}>
             <input type="password" required />
             <label>Enter your password</label>
           </div>
@@ -25,20 +25,19 @@ const Login = () => {
         </form>
         <div className={style.line}></div>
         <div className={style.social}>
-          <a href="./Home.jsx" target="_blank" className={style.social_icon}>
+          <a href="./Home.jsx" target="_blank" className={style.socialIcon}>
             <img src={images.Github} alt="" className={style.logo} />
           </a>
-          <a href="./Home.jsx" target="_blank" className={style.social_icon}>
+          <a href="./Home.jsx" target="_blank" className={style.socialIcon}>
             <img src={images.Google} alt="" className={style.logo} />
           </a>
-          <a href="./Home.jsx" target="_blank" className={style.social_icon}>
+          <a href="./Home.jsx" target="_blank" className={style.socialIcon}>
             <img src={images.Linkedin} alt="" className={style.logo} />
           </a>
         </div>
         <div className={style.register}>
           <p>
             Don't have an account?
-            {/* <a href="./Home.jsx">Register</a> */}
             <Link to="/auth/register">&nbsp;Register</Link>
           </p>
         </div>

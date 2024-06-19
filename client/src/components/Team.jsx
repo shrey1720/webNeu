@@ -1,6 +1,7 @@
 import React from "react";
 import style from "../module/team.module.css";
 import images from "../assets/images";
+
 const teamMembers = [
   {
     name: "Shubh Doshi",
@@ -41,18 +42,18 @@ const teamMembers = [
 
 const Team = () => {
   return (
-    <div className={style.team_container}>
-      <div className={style.team_title}>OUR TEAM</div>
-      <div className={style.team_members}>
+    <div className={style.teamContainer}>
+      <div className={style.teamTitle}>OUR TEAM</div>
+      <div className={style.teamMembers}>
         {teamMembers.map((member, index) => (
-          <div className={style.profile_card} key={index}>
+          <div className={style.profileCard} key={index}>
             <div className={style.img}>
               <img src={member.img} alt={member.name} />
             </div>
             <div className={style.caption}>
               <h3>{member.name}</h3>
               <p>{member.role}</p>
-              <div className={style.social_links}>
+              <div className={style.socialLinks}>
                 <a
                   href={member.github}
                   target="_blank"

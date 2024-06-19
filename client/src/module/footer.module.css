@@ -1,20 +1,20 @@
 :root {
   --body: "Neue Haas Unica";
   --head: "Baskervville";
-  --background-color-f: #031a3f;
-  --button-border-f: #8eddeb;
-  --button-shadow-1-f: #8eddeb85;
-  --button-shadow-2-f: #edfcff57;
-  --primary-color-dark-f: #8eddeb50;
-  --gradient-color-dark-f: #102e44e5;
-  --secondary-color-dark-f: #edfcff;
-  --primary-color-f-light-f: #b2fcfb;
-  --gradient-color-f-light-f: #e0e0e0;
-  --secondary-color-f-light-f: #102e44;
+  --backgroundColorF: #031a3f;
+  --buttonBorderF: #8eddeb;
+  --buttonShadow1F: #8eddeb85;
+  --buttonShadow2F: #edfcff57;
+  --primaryColorDarkF: #8eddeb50;
+  --gradientColorDarkF: #102e44e5;
+  --secondaryColorDarkF: #edfcff;
+  --primaryColorFLightF: #b2fcfb;
+  --gradientColorFLightF: #e0e0e0;
+  --secondaryColorFLightF: #102e44;
 
-  --primary-color-f: var(--primary-color-dark-f);
-  --gradient-color-f: var(--gradient-color-dark-f);
-  --secondary-color-f: var(--secondary-color-dark-f);
+  --primaryColorF: var(--primaryColorDarkF);
+  --gradientColorF: var(--gradientColorDarkF);
+  --secondaryColorF: var(--secondaryColorDarkF);
 }
 
 .footer {
@@ -22,26 +22,26 @@
   width: 100vw;
   display: flex;
   flex-direction: column;
-  background-color: var(--background-color-f);
-  color: var(--secondary-color-f);
+  background-color: var(--backgroundColorF);
+  color: var(--secondaryColorF);
   overflow: hidden;
   text-align: center;
 }
 
-.footer_content {
+.footerContent {
   width: 100%;
   display: flex;
   flex-direction: row;
   justify-content: space-evenly;
 }
 
-.footer_container {
+.footerContainer {
   width: 33%;
   display: flex;
   flex-direction: column;
 }
 
-.footer_section {
+.footerSection {
   height: 100%;
   width: 100%;
   display: flex;
@@ -49,15 +49,15 @@
   justify-content: space-evenly;
 }
 
-.footer_header {
+.footerHeader {
   font-weight: bold;
   font-size: 1.25rem;
   padding: 0.5rem;
   background-image: linear-gradient(
     100deg,
-    var(--primary-color-f) 0%,
-    var(--secondary-color-f) 50%,
-    var(--primary-color-f) 100%
+    var(--primaryColorF) 0%,
+    var(--secondaryColorF) 50%,
+    var(--primaryColorF) 100%
   );
   background-repeat: no-repeat;
   background-size: 100% 2px;
@@ -66,91 +66,93 @@
   font-family: var(--head);
 }
 
-.footer_item {
+.footerItem {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0.5rem;
 }
 
-.footer_social {
+.footerSocial {
   display: flex;
   justify-content: space-evenly;
   padding: 0.5rem;
 }
 
-.social_icon {
+.socialIcon {
   transition: transform 0.3s;
   padding: 0.5rem;
 }
 
-.social_icon:hover {
+.socialIcon:hover {
   transform: translateY(-1vh) scale(1.25);
 }
 
-.footer_logo_container {
+.footerLogoContainer {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.footer_logo_main {
+.footerLogoMain {
   padding: 3rem;
 }
-.footer_logo {
+
+.footerLogo {
   width: 2rem;
 }
-.footer_text {
+
+.footerText {
   padding: 0.5rem;
 }
-.footer_visit_link {
+
+.footerVisitLink {
   display: flex;
   padding: 0rem;
   align-items: center;
   justify-content: center;
-  color: var(--secondary-color-f);
+  color: var(--secondaryColorF);
 }
 
-.footer_form_container {
+.footerFormContainer {
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 0.5rem;
 }
 
-.footer_form {
+.footerForm {
   display: flex;
   flex-direction: row;
   width: 90%;
-  border: 1px solid var(--secondary-color-f);
+  border: 1px solid var(--secondaryColorF);
   padding: 0.25rem;
   border-radius: 0.25rem;
-  border: 2px solid var(--button-border-f);
-  box-shadow: -1px 1px 5px var(--button-shadow-1-f),
-    2px 2px 10px var(--button-shadow-2-f);
+  border: 2px solid var(--buttonBorderF);
+  box-shadow: -1px 1px 5px var(--buttonShadow1F), 2px 2px 10px var(--buttonShadow2F);
 }
 
-.footer_input {
-  background-color: var(--primary-color-f);
+.footerInput {
+  background-color: var(--primaryColorF);
   outline: none;
   border-top-left-radius: 0.125rem;
   border-bottom-left-radius: 0.125rem;
   padding: 0.25rem;
-  color: var(--secondary-color-f);
+  color: var(--secondaryColorF);
   width: 66%;
 }
 
-.footer_button {
-  background-color: var(--primary-color-f);
+.footerButton {
+  background-color: var(--primaryColorF);
   backdrop-filter: blur(20px);
-  color: var(--secondary-color-f);
+  color: var(--secondaryColorF);
   padding: 0.25rem;
   width: 33%;
   border-top-right-radius: 0.125rem;
   border-bottom-right-radius: 0.125rem;
 }
 
-.footer_credits {
+.footerCredits {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -158,54 +160,54 @@
   padding: 0.5rem;
 }
 
-.footer_credits_link {
+.footerCreditsLink {
   padding-left: 0.25rem;
   font-weight: bold;
 }
 
 @media (max-width: 768px) {
-  .footer_content {
+  .footerContent {
     flex-direction: column;
   }
 
-  .footer_container {
+  .footerContainer {
     width: 100%;
   }
 
-  .footer_logo_main {
+  .footerLogoMain {
     display: none;
   }
 
-  .footer_header {
+  .footerHeader {
     font-size: 1rem;
   }
 
-  .footer_item {
+  .footerItem {
     margin: 0.25rem;
   }
 
-  .footer_text {
+  .footerText {
     margin: 0.25rem;
   }
 
-  .footer_form {
+  .footerForm {
     width: 90%;
   }
 
-  .footer_input {
+  .footerInput {
     width: 70%;
   }
 
-  .footer_button {
+  .footerButton {
     width: 30%;
   }
 
-  .footer_credits {
+  .footerCredits {
     flex-direction: column;
     padding: 1rem;
   }
 
-  .footer_credits_link {
+  .footerCreditsLink {
     margin-top: 0.25rem;
   }
 }

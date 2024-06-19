@@ -1,5 +1,5 @@
 :root {
-  --head-font: "Baskervville", sans-serif;
+  --head-font: "Baskerville", sans-serif;
 
   --primary-color-nav-dark: #102e44;
   --secondary-color-nav-dark: #b2fcfb;
@@ -40,6 +40,7 @@
   padding: 1rem 2rem;
   border-radius: 5rem;
   cursor: pointer;
+  position: relative;
   transition: all 0.3s ease;
 }
 
@@ -48,3 +49,5 @@
   color: var(--primary-color-nav);
   background-color: var(--secondary-color-nav);
 }
+
+
