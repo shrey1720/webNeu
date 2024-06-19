@@ -1,13 +1,27 @@
 const mongoose = require("mongoose");
 const express = require("express");
+const passport = require('./config/passportLocal.js')
+const session = require('express-session')
+const MongoStore = require('connect-mongo')
 const app = express();
 const port = 3000 || process.env.PORT;
-const events = require("./routes/events.js")
+const catchAsync = require('./utils/catchAsync.js');
+const auth = require('./routes/auth.js')
 
-const catchAsync = require('./utils.catchAsync');
+app.use(express.json());
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'secret', //secret here
+  resave: false,
+  saveUninitialized: false,
+  store: MongoStore.create({ mongoUrl: 'mongodb://localhost:27017/neuralize' }),
+  cookie: { maxAge: 1000 * 60 * 60 * 24 * 7 }, // 1 week 
+  rolling: true //redefining cookie age
+}))
+app.use(passport.initialize());
+app.use(passport.session());
 
 app.get("/", catchAsync((req, res) => res.send("Hello World!")));
-app.use("/events/api/v1", events);
+app.use("/auth/api/v1/local", auth);
 
 //Error catch configuration
 app.all('*',(req,res,next) =>{
