@@ -1,10 +1,10 @@
 const express = require("express");
 const router = express.Router();
-const passport = require("passport");
 const catchAsync = require("../utils/catchAsync.js");
 const User = require("../models/user.js");
 const bcrypt = require("bcrypt");
 const loggedIn = require("../middleware/loggedIn.js");
+const passport = require("passport");
 
 router.post(
   "/register",
@@ -40,32 +40,16 @@ router.post(
   })
 );
 
-router.post("/login", (req, res, next) => {
-  passport.authenticate("local", (err, user, info) => {
-    if (err) {
-      return next(err);
-    }
-    if (!user) {
-      return res.json({
-        success: false,
-        status: 401,
-        message: info.message || "Authentication failed",
-        data: null,
-      });
-    }
-    req.logIn(user, (error) => {
-      if (error) {
-        return next(error);
-      }
-      return res.json({
-        success: true,
-        status: 200,
-        message: "Logged in successfully",
-        data: { id: user._id, email: user.email, isAdmin: user.isAdmin },
-      });
-    });
-  })(req, res, next); //immediately call this function because it returns a middleware function so if the function is not executed the function to authenticate will not work so need to invoke the function to ensure the running of authenticate
-});
+router.post("/login", passport.authenticate("local"), (req, res) => {
+  const { _id, email, isAdmin } = req.user;
+
+  return res.json({
+    success: true,
+    status: 200,
+    message: "Logged in successfully",
+    data: { _id, email, isAdmin },
+  });
+}); //immediately call this function because it returns a middleware function so if the function is not executed the function to authenticate will not work so need to invoke the function to ensure the running of authenticate
 
 router.post("/logout", loggedIn, (req, res, next) => {
   req.logout((error) => {
@@ -76,6 +60,8 @@ router.post("/logout", loggedIn, (req, res, next) => {
       if (error) {
         return next(error);
       }
+
+      res.clearCookie("connect.sid");
 
       res.json({
         success: true,

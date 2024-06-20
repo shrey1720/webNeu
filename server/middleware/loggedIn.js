@@ -5,5 +5,5 @@ module.exports = (req, res, next) => {
     status: 401,
     message: "Unauthorized",
     data: null,
-  })
+  });
 };
