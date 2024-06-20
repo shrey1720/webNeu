@@ -3,9 +3,9 @@ const express = require("express");
 const app = express();
 const port = 3000 || process.env.PORT;
 
-const catchAsync = require('./utils.catchAsync');
+const catchAsync = require('./utils/catchAsync');
 
-app.get("/", catchAsync((req, res) => res.send("Hello World!")));
+app.get("/", (req, res) => res.send("Hello World!"));
 
 //Error catch configuration
 app.all('*',(req,res,next) =>{
