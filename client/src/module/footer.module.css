@@ -82,6 +82,7 @@
 .socialIcon {
   transition: transform 0.3s;
   padding: 0.5rem;
+  color: var(--secondaryColorF);
 }
 
 .socialIcon:hover {

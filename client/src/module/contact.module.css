@@ -7,9 +7,6 @@
   --highlight-color-c: #aaa;
   --secondary-text-color-c: #edfcff;
   --button-bg-color-c: #8eddeb50;
-  --social-media-bg-color-c: rgb(27, 27, 27);
-  --social-media-hover-color-c: #fff;
-  --social-media-hover-bg-color-c: #000;
   --copyright-color-c: #edfcff69;
   --hr-border-color-c: rgba(255, 255, 255, 0.6);
 
@@ -99,7 +96,6 @@ textarea {
 
 .sendButton {
   margin-top: 1rem;
-  height: 2.125rem;
   width: 100%;
   overflow: hidden;
   transition: all 0.2s ease-in-out;
@@ -172,13 +168,12 @@ textarea {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 3.75rem;
-  width: 3.75rem;
+  height: 3rem;
+  width: 3rem;
   margin: 0.625rem 0.1875rem;
-  line-height: 3.75rem;
+  line-height: 3rem;
   border-radius: 50%;
   color: var(--text-color-c);
-  background-color: var(--social-media-bg-color-c);
   cursor: pointer;
   transition: all 0.2s ease-in-out;
 }
@@ -187,32 +182,16 @@ textarea {
   position: absolute;
   top: 0;
   left: 0;
-  width: 3.75rem;
-  height: 3.75rem;
-  line-height: 3.75rem;
+  width: 3rem;
+  height: 3rem;
+  line-height: 3rem;
   border-radius: 50%;
   opacity: 0;
   box-shadow: 0 0 0 0.0625rem var(--text-color-c);
   transition: all 0.2s ease-in-out;
 }
-
 .socialMediaList li:hover {
-  background-color: var(--social-media-hover-color-c);
-}
-
-.socialMediaList li:hover:after {
-  opacity: 1;
-  transform: scale(1.12);
-  transition-timing-function: cubic-bezier(0.37, 0.74, 0.15, 1.65);
-}
-
-.socialMediaList li:hover a {
-  color: var(--social-media-hover-bg-color-c);
-}
-
-.contactIcon {
-  width: 2rem;
-  height: 2rem;
+  scale: 1.1;
 }
 
 .copyright {
@@ -237,18 +216,21 @@ hr {
     margin: 0 auto;
   }
   .directContactContainer {
-    margin-top: 3.75rem;
+    margin-top: 3rem;
     max-width: 18.75rem;
   }
   .socialMediaList li {
-    height: 3.75rem;
-    width: 3.75rem;
-    line-height: 3.75rem;
+    height: 3rem;
+    width: 3rem;
+    line-height: 3rem;
   }
   .socialMediaList li:after {
-    width: 3.75rem;
-    height: 3.75rem;
-    line-height: 3.75rem;
+    width: 3rem;
+    height: 3rem;
+    line-height: 3rem;
+  }
+  .listItem {
+    text-align: center;
   }
 }
 
@@ -267,18 +249,18 @@ hr {
     width: 100%;
   }
   .directContactContainer {
-    margin-top: 3.75rem;
+    margin-top: 3rem;
     max-width: 100%;
   }
   .socialMediaList li {
-    height: 3.4375rem;
-    width: 3.4375rem;
-    line-height: 3.4375rem;
+    height: 2.5rem;
+    width: 2.5rem;
+    line-height: 2.5rem;
     font-size: 2rem;
   }
   .socialMediaList li:after {
-    width: 3.4375rem;
-    height: 3.4375rem;
-    line-height: 3.4375rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    line-height: 2.5rem;
   }
 }

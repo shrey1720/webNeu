@@ -24,7 +24,7 @@
   padding: 0 10px;
   position: relative;
   overflow: hidden;
-  background: url("../assets/images/temp.png") no-repeat center center/cover;
+  /* background: url("../assets/images/temp.png") no-repeat center center/cover; */
 }
 
 .outer::before {
@@ -193,9 +193,4 @@ button:hover {
 
 .socialIcon:hover {
   transform: translateY(-0.5vh) scale(1.1);
-}
-
-.logo {
-  width: 2.5rem;
-  border-radius: 0.5rem;
 }

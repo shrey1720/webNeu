@@ -1,41 +1,77 @@
 import React from "react";
 import style from "../module/team.module.css";
 import images from "../assets/images";
-
+import { IoLogoLinkedin } from "react-icons/io";
+import { FaSquareGithub } from "react-icons/fa6";
 const teamMembers = [
   {
     name: "Shubh Doshi",
     role: "Web Developer",
-    github: images.Github,
-    linkedin: images.Linkedin,
+    github: "images.Github",
+    linkedin: "images.Linkedin",
     img: images.Logo_color,
   },
   {
     name: "Riddhi",
     role: "UI/UX Designer",
-    github: images.Github,
-    linkedin: images.Linkedin,
+    github: "images.Github",
+    linkedin: "images.Linkedin",
     img: images.Logo_color,
   },
   {
     name: "Priyal",
     role: "Backend Developer",
-    github: images.Github,
-    linkedin: images.Linkedin,
+    github: "images.Github",
+    linkedin: "images.Linkedin",
     img: images.Logo_color,
   },
   {
     name: "Megh",
     role: "Frontend Developer",
-    github: images.Github,
-    linkedin: images.Linkedin,
+    github: "images.Github",
+    linkedin: "images.Linkedin",
     img: images.Logo_color,
   },
   {
     name: "Mann",
     role: "Full Stack Developer",
-    github: images.Github,
-    linkedin: images.Linkedin,
+    github: "images.Github",
+    linkedin: "images.Linkedin",
+    img: images.Logo_color,
+  },
+  {
+    name: "Shubh Doshi",
+    role: "Web Developer",
+    github: "images.Github",
+    linkedin: "images.Linkedin",
+    img: images.Logo_color,
+  },
+  {
+    name: "Riddhi",
+    role: "UI/UX Designer",
+    github: "images.Github",
+    linkedin: "images.Linkedin",
+    img: images.Logo_color,
+  },
+  {
+    name: "Priyal",
+    role: "Backend Developer",
+    github: "images.Github",
+    linkedin: "images.Linkedin",
+    img: images.Logo_color,
+  },
+  {
+    name: "Megh",
+    role: "Frontend Developer",
+    github: "images.Github",
+    linkedin: "images.Linkedin",
+    img: images.Logo_color,
+  },
+  {
+    name: "Mann",
+    role: "Full Stack Developer",
+    github: "images.Github",
+    linkedin: "images.Linkedin",
     img: images.Logo_color,
   },
 ];
@@ -54,20 +90,13 @@ const Team = () => {
               <h3>{member.name}</h3>
               <p>{member.role}</p>
               <div className={style.socialLinks}>
-                <a
-                  href={member.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img src={images.Github} alt="GitHub" className={style.logo} />
+                <a href={member.linkedin} target="_blank">
+                  <IoLogoLinkedin size={35} />
                 </a>
-                <a
-                  href={member.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img src={images.Linkedin} alt="LinkedIn" className={style.logo} />
+                <a href={member.github} target="_blank">
+                  <FaSquareGithub size={35} />
                 </a>
+               
               </div>
             </div>
           </div>

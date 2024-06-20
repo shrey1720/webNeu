@@ -35,80 +35,78 @@ const Profile = () => {
         </div>
       </div>
       <div className={styles.wrapper}>
-        <div className={styles.row}>
-          <div className={styles.col}>
-            <div className={styles.tabs}>
-              <div className={styles.tab}>
-                <input
-                  type="checkbox"
-                  id="chck1"
-                  className={styles.accordianInput}
-                />
-                <label className={styles.tabLabel} htmlFor="chck1">
-                  Change Password
-                </label>
-                <div className={styles.tabContent}>
-                  <div className={`${styles.password}`}>
-                    <div className={styles.inputField}>
-                      <input type="password" required />
-                      <label>Current Password</label>
-                    </div>
-                    <div className={styles.inputField}>
-                      <input type="password" required />
-                      <label>New Password</label>
-                    </div>
-                    <div className={styles.inputField}>
-                      <input type="password" required />
-                      <label>Confirm Password</label>
-                    </div>
-                  </div>
+        <div className={styles.tabs}>
+          <div className={styles.tab}>
+            <input
+              type="radio"
+              name="accordion"
+              id="chck1"
+              className={styles.accordianInput}
+            />
+            <label className={styles.tabLabel} htmlFor="chck1">
+              Change Password
+            </label>
+            <div className={styles.tabContent}>
+              <div className={`${styles.password}`}>
+                <div className={styles.inputField}>
+                  <input type="password" required />
+                  <label>Current Password</label>
+                </div>
+                <div className={styles.inputField}>
+                  <input type="password" required />
+                  <label>New Password</label>
+                </div>
+                <div className={styles.inputField}>
+                  <input type="password" required />
+                  <label>Confirm Password</label>
                 </div>
               </div>
-              <div className={styles.tab}>
-                <input
-                  type="checkbox"
-                  id="chck2"
-                  className={styles.accordianInput}
-                />
-                <label className={styles.tabLabel} htmlFor="chck2">
-                  Keep In Touch
-                </label>
-                <div className={styles.tabContent}>
-                  <div className={`${styles.news}`}>
-                    <div className={``}>
-                      <input
-                        type="checkbox"
-                        className={`${styles.check}`}
-                        id="notifications-blog"
-                        defaultChecked=""
-                      />
-                      <label className={``} htmlFor="notifications-blog">
-                        Blog posts
-                      </label>
-                    </div>
-                    <div className={``}>
-                      <input
-                        type="checkbox"
-                        className={`${styles.check}`}
-                        id="notifications-news"
-                        defaultChecked=""
-                      />
-                      <label className={``} htmlFor="notifications-news">
-                        Newsletter
-                      </label>
-                    </div>
-                    <div className={``}>
-                      <input
-                        type="checkbox"
-                        className={`${styles.check}`}
-                        id="notifications-offers"
-                        defaultChecked=""
-                      />
-                      <label className={``} htmlFor="notifications-offers">
-                        Personal Offers
-                      </label>
-                    </div>
-                  </div>
+            </div>
+          </div>
+          <div className={styles.tab}>
+            <input
+              type="radio"
+              name="accordion"
+              id="chck2"
+              className={styles.accordianInput}
+            />
+            <label className={styles.tabLabel} htmlFor="chck2">
+              Keep In Touch
+            </label>
+            <div className={styles.tabContent}>
+              <div className={`${styles.news}`}>
+                <div className={``}>
+                  <input
+                    type="checkbox"
+                    className={`${styles.check}`}
+                    id="notifications-blog"
+                    defaultChecked=""
+                  />
+                  <label className={``} htmlFor="notifications-blog">
+                    Blog posts
+                  </label>
+                </div>
+                <div className={``}>
+                  <input
+                    type="checkbox"
+                    className={`${styles.check}`}
+                    id="notifications-news"
+                    defaultChecked=""
+                  />
+                  <label className={``} htmlFor="notifications-news">
+                    Newsletter
+                  </label>
+                </div>
+                <div className={``}>
+                  <input
+                    type="checkbox"
+                    className={`${styles.check}`}
+                    id="notifications-offers"
+                    defaultChecked=""
+                  />
+                  <label className={``} htmlFor="notifications-offers">
+                    Personal Offers
+                  </label>
                 </div>
               </div>
             </div>

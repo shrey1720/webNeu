@@ -1,7 +1,11 @@
 import React from "react";
 import style from "../module/contact.module.css";
-import images from "../assets/images";
-
+import { Link } from "react-router-dom";
+import { IoLogoFacebook } from "react-icons/io";
+import { IoLogoInstagram } from "react-icons/io";
+import { IoLogoLinkedin } from "react-icons/io";
+import { FaXTwitter } from "react-icons/fa6";
+import { FaSquareGithub } from "react-icons/fa6";
 const Contact = () => {
   return (
     <section id="contact" className={style.contactBody}>
@@ -74,40 +78,29 @@ const Contact = () => {
           <hr />
           <ul className={style.socialMediaList}>
             <li>
-              <a href="./Home.jsx" target="_blank">
-                <img
-                  src={images.FB}
-                  alt="Facebook"
-                  className={style.contactIcon}
-                />
-              </a>
+            <Link to="/" target="_blank" className={style.socialIcon}>
+              <FaSquareGithub size={35} />
+            </Link>
             </li>
             <li>
-              <a href="./Home.jsx" target="_blank">
-                <img
-                  src={images.YT}
-                  alt="YouTube"
-                  className={style.contactIcon}
-                />
-              </a>
+            <Link to="/" target="_blank" className={style.socialIcon}>
+              <IoLogoFacebook size={35} />
+            </Link>
             </li>
             <li>
-              <a href="./Home.jsx" target="_blank">
-                <img
-                  src={images.Linkedin}
-                  alt="LinkedIn"
-                  className={style.contactIcon}
-                />
-              </a>
+            <Link to="/" target="_blank" className={style.socialIcon}>
+              <IoLogoInstagram size={35} />
+            </Link>
             </li>
             <li>
-              <a href="./Home.jsx" target="_blank">
-                <img
-                  src={images.IG}
-                  alt="Instagram"
-                  className={style.contactIcon}
-                />
-              </a>
+            <Link to="/" target="_blank" className={style.socialIcon}>
+              <IoLogoLinkedin size={35} />
+            </Link>
+            </li>
+            <li>
+            <Link to="/" target="_blank" className={style.socialIcon}>
+              <FaXTwitter size={35} />
+            </Link>
             </li>
           </ul>
           <hr />

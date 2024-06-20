@@ -1,7 +1,12 @@
 import React from "react";
 import style from "../module/footer.module.css";
 import images from "../assets/images";
-
+import { IoLogoFacebook } from "react-icons/io";
+import { IoLogoInstagram } from "react-icons/io";
+import { IoLogoLinkedin } from "react-icons/io";
+import { FaXTwitter } from "react-icons/fa6";
+import { FaSquareGithub } from "react-icons/fa6";
+import { TiLocation } from "react-icons/ti";
 const Footer = () => {
   return (
     <footer className={style.footer}>
@@ -15,26 +20,30 @@ const Footer = () => {
           <div className={style.footerSection}>
             <div className={style.footerHeader}>FOLLOW US</div>
             <div className={style.footerSocial}>
-              <a href="./Home.jsx" target="_blank" className={style.socialIcon}>
-                <img src={images.IG} alt="" className={style.footerLogo} />
+              <a href="/" target="_blank" className={style.socialIcon}>
+                <FaSquareGithub size={35} className={style.footerLogo} />
               </a>
-              <a href="./Home.jsx" target="_blank" className={style.socialIcon}>
-                <img src={images.FB} alt="" className={style.footerLogo} />
+              <a href="/" target="_blank" className={style.socialIcon}>
+                <IoLogoFacebook size={35} className={style.footerLogo} />
               </a>
-              <a href="./Home.jsx" target="_blank" className={style.socialIcon}>
-                <img src={images.Linkedin} alt="" className={style.footerLogo} />
+              <a href="/" target="_blank" className={style.socialIcon}>
+                <IoLogoInstagram size={35} className={style.footerLogo} />
               </a>
-              <a href="./Home.jsx" target="_blank" className={style.socialIcon}>
-                <img src={images.X} alt="" className={style.footerLogo} />
+              <a href="/" target="_blank" className={style.socialIcon}>
+                <IoLogoLinkedin size={35} className={style.footerLogo} />
               </a>
-              <a href="./Home.jsx" target="_blank" className={style.socialIcon}>
-                <img src={images.YT} alt="" className={style.footerLogo} />
+              <a href="/" target="_blank" className={style.socialIcon}>
+                <FaXTwitter size={35} className={style.footerLogo} />
               </a>
             </div>
           </div>
         </div>
         <div className={style.footerContainer}>
-          <img src={images.Logo_no_bg} alt="" className={style.footerLogoMain} />
+          <img
+            src={images.Logo_no_bg}
+            alt=""
+            className={style.footerLogoMain}
+          />
         </div>
         <div className={style.footerContainer}>
           <div className={style.footerSection}>
@@ -61,7 +70,7 @@ const Footer = () => {
               rel="noopener noreferrer"
               className={style.footerVisitLink}
             >
-              <img src={images.Locn} alt="" className={style.footerLogo} />
+              <TiLocation size={50} className={style.footerLogo} />
               <div className={style.footerText}>
                 FTE - The Maharaja Sayajirao University
               </div>
