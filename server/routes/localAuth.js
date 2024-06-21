@@ -49,7 +49,7 @@ router.post("/login", passport.authenticate("local"), (req, res) => {
     message: "Logged in successfully",
     data: { _id, email, isAdmin },
   });
-}); //immediately call this function because it returns a middleware function so if the function is not executed the function to authenticate will not work so need to invoke the function to ensure the running of authenticate
+}); 
 
 router.post("/logout", loggedIn, (req, res, next) => {
   req.logout((error) => {

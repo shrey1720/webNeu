@@ -1,16 +1,20 @@
 const mongoose = require("mongoose");
 const express = require("express");
-const passport = require('./config/passportLocal.js')
+const passport = require('./config/passport.js')
 const session = require('express-session')
 const MongoStore = require('connect-mongo')
 const app = express();
 const port = 3000 || process.env.PORT;
-const catchAsync = require('./utils/catchAsync.js');
-const auth = require('./routes/auth.js')
+require('dotenv').config()
+const localAuth = require('./routes/localAuth.js');
+const googleAuth = require('./routes/googleAuth.js');
+const cookieParser = require("cookie-parser");
 
 app.use(express.json());
+app.use(cookieParser());
+
 app.use(session({
-  secret: process.env.SESSION_SECRET || 'secret', //secret here
+  secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
   store: MongoStore.create({ mongoUrl: 'mongodb://localhost:27017/neuralize' }),
@@ -20,8 +24,9 @@ app.use(session({
 app.use(passport.initialize());
 app.use(passport.session());
 
-app.get("/", catchAsync((req, res) => res.send("Hello World!")));
-app.use("/auth/api/v1/local", auth);
+app.get("/", (req, res) => res.send("Hello World!"));
+app.use("/auth/api/v1/local", localAuth);
+app.use("/auth/api/v1/google", googleAuth);
 
 //Error catch configuration
 app.all('*',(req,res,next) =>{
