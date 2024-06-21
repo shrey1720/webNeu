@@ -12,13 +12,13 @@ router.get(
   "/register/callback",
   passport.authenticate("google", { failureRedirect: '/sjsshs' , successRedirect: '/'}),
   (req, res) => {
-    const { email, name, username, _id } = req.user;
+    const { email, name, profilePicture , _id } = req.user;
     if (req.user) {
       return res.json({
         success: true,
         status: 200,
         message: "User registered successfully",
-        data: { _id, email, username, name },
+        data: { _id, email, profilePicture, name },
       });
     }
   });
