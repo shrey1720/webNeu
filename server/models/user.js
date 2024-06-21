@@ -1,6 +1,9 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 const userSchema = new mongoose.Schema({
+  authId : {
+    type : String,
+  },
   username: {
     type: String,
     maxlength: 20,
@@ -15,7 +18,7 @@ const userSchema = new mongoose.Schema({
   },
   email: {
     type: String,
-    required: true,
+    //required: true,
     unique: true,
   },
   password: {

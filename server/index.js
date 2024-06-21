@@ -8,6 +8,8 @@ const port = 3000 || process.env.PORT;
 require('dotenv').config()
 const localAuth = require('./routes/localAuth.js');
 const googleAuth = require('./routes/googleAuth.js');
+const githubAuth = require('./routes/githubAuth.js');
+const linkedinAuth = require('./routes/linkedinAuth.js');
 const cookieParser = require("cookie-parser");
 
 app.use(express.json());
@@ -27,6 +29,8 @@ app.use(passport.session());
 app.get("/", (req, res) => res.send("Hello World!"));
 app.use("/auth/api/v1/local", localAuth);
 app.use("/auth/api/v1/google", googleAuth);
+app.use("/auth/api/v1/github", githubAuth);
+app.use("/auth/api/v1/linkedin", linkedinAuth);
 
 //Error catch configuration
 app.all('*',(req,res,next) =>{
