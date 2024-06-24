@@ -93,7 +93,8 @@ passport.use(
       clientID: process.env.LINKEDIN_CLIENT_ID,
       clientSecret: process.env.LINKEDIN_CLIENT_SECRET,
       callbackURL: "/auth/api/v1/linkedin/register/callback",
-      scope: ["r_emailaddress", "r_liteprofile"],
+      //scope: ["r_emailaddress", "r_liteprofile"],
+      scope: ["openid","profile","w_member_social","email"],
       state: true,
     },
     async (accessToken, refreshToken, profile, done) => {
