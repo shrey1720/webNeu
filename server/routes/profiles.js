@@ -12,6 +12,7 @@ router.post(
       username,
       name,
       email,
+      authId,
       password,
       collegename,
       branchname,
@@ -24,6 +25,7 @@ router.post(
       name,
       email,
       password,
+      authId,
       collegename,
       branchname,
       year,
@@ -105,6 +107,33 @@ router.get(
   })
 );
 
+// SEARCH USER BY AUTHID
+router.get(
+  "/searchProfileByAuthId",
+  catchAsync(async (req, res) => {
+    const authIdQuery = req.body.authId;
+    const user = await User.find({
+      authId: { $regex: authIdQuery, $options: "i" },
+    });
+
+    if (user.length === 0) {
+      return res.json({
+        success: false,
+        status: 404,
+        message: "User not found",
+        data: null,
+      });
+    }
+
+    res.json({
+      success: true,
+      status: 200,
+      message: "User found successfully",
+      data: user,
+    });
+  })
+);
+
 //UPDATE A USER
 router.put(
   "/updateProfile",
@@ -114,6 +143,7 @@ router.put(
       name,
       email,
       password,
+      authId,
       collegename,
       branchname,
       year,
@@ -135,6 +165,7 @@ router.put(
       const salt = await bcrypt.genSalt(10);
       user.password = await bcrypt.hash(password, salt);
     }
+    user.authId = authId;
     user.collegename = collegename;
     user.branchname = branchname;
     user.year = year;

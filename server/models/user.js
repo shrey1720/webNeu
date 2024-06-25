@@ -17,13 +17,18 @@ const userSchema = new mongoose.Schema({
   },
   email: {
     type: String,
-    required: true,
     unique: true,
   },
   password: {
     type: String,
     minlength: 8,
-    maxlength: 60,
+  },
+  authId: {
+    type: String,
+  },
+  profilePic: {
+    type: String,
+    default: "../images/defaultProfilePic.png",
   },
   collegename: {
     type: String,
@@ -43,6 +48,5 @@ const userSchema = new mongoose.Schema({
 userSchema.methods.isValidPassword = async function (password) {
   return await bcrypt.compare(password, this.password);
 };
-
 
 module.exports = mongoose.model("User", userSchema);
