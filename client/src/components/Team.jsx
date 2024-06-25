@@ -96,7 +96,6 @@ const Team = () => {
                 <a href={member.github} target="_blank">
                   <FaSquareGithub size={35} />
                 </a>
-               
               </div>
             </div>
           </div>

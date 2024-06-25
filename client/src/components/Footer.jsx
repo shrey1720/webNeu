@@ -21,19 +21,19 @@ const Footer = () => {
             <div className={style.footerHeader}>FOLLOW US</div>
             <div className={style.footerSocial}>
               <a href="/" target="_blank" className={style.socialIcon}>
-                <FaSquareGithub size={35} className={style.footerLogo} />
+                <FaSquareGithub size={35} className="" />
               </a>
               <a href="/" target="_blank" className={style.socialIcon}>
-                <IoLogoFacebook size={35} className={style.footerLogo} />
+                <IoLogoFacebook size={35} className="" />
               </a>
               <a href="/" target="_blank" className={style.socialIcon}>
-                <IoLogoInstagram size={35} className={style.footerLogo} />
+                <IoLogoInstagram size={35} className="" />
               </a>
               <a href="/" target="_blank" className={style.socialIcon}>
-                <IoLogoLinkedin size={35} className={style.footerLogo} />
+                <IoLogoLinkedin size={35} className="" />
               </a>
               <a href="/" target="_blank" className={style.socialIcon}>
-                <FaXTwitter size={35} className={style.footerLogo} />
+                <FaXTwitter size={35} className="" />
               </a>
             </div>
           </div>
@@ -70,7 +70,7 @@ const Footer = () => {
               rel="noopener noreferrer"
               className={style.footerVisitLink}
             >
-              <TiLocation size={50} className={style.footerLogo} />
+              <TiLocation size={35} className={style.locnLogo} />
               <div className={style.footerText}>
                 FTE - The Maharaja Sayajirao University
               </div>
