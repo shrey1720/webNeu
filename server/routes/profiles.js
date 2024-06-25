@@ -13,6 +13,7 @@ router.post(
       name,
       email,
       authId,
+      profilePicture,
       password,
       collegename,
       branchname,
@@ -26,6 +27,7 @@ router.post(
       email,
       password,
       authId,
+      profilePicture,
       collegename,
       branchname,
       year,
@@ -144,6 +146,7 @@ router.put(
       email,
       password,
       authId,
+      profilePicture,
       collegename,
       branchname,
       year,
@@ -166,6 +169,7 @@ router.put(
       user.password = await bcrypt.hash(password, salt);
     }
     user.authId = authId;
+    user.profilePicture = profilePicture;
     user.collegename = collegename;
     user.branchname = branchname;
     user.year = year;

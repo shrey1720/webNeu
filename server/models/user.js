@@ -26,7 +26,7 @@ const userSchema = new mongoose.Schema({
   authId: {
     type: String,
   },
-  profilePic: {
+  profilePicture: {
     type: String,
     default: "../images/defaultProfilePic.png",
   },
