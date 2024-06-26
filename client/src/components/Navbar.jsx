@@ -43,9 +43,8 @@ const Navbar = () => {
         <div className={style.tabContent}>
           <ul className={style.navlinks}>
             {resourcesItems.map((item, index) => (
-              <NavLink to={item.path}>
+              <NavLink key={index} to={item.path}>
                 <li
-                  key={index}
                   className={`${style.element} ${
                     activeResourceIndex === index ? style.active : ""
                   }`}
@@ -60,9 +59,8 @@ const Navbar = () => {
       </div>
       <ul className={style.navlinks}>
         {navItems.map((item, index) => (
-          <NavLink to={item.path}>
+          <NavLink key={index} to={item.path}>
             <li
-              key={index}
               className={`${style.element} ${
                 activeMainIndex === index ? style.active : ""
               }`}

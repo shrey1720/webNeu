@@ -44,9 +44,9 @@ const Login = () => {
               }}
             >
               {!showPassword ? (
-                <IoMdEye color="white" size={30} />
+                <IoMdEye color="a2eaff" size={30} />
               ) : (
-                <IoEyeOff color="white" size={30} />
+                <IoEyeOff color="a2eaff" size={30} />
               )}
             </span>
           </div>

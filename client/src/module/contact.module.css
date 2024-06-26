@@ -1,30 +1,5 @@
-:root {
-  --body: "Neue Haas Unica";
-  --head: "Baskervville";
-  --background-image-c: linear-gradient(to right, #031a3f, #0d3856, #031a3f);
-  --text-color-c: #edfcff;
-  --border-color-c: #8eddeb81;
-  --highlight-color-c: #aaa;
-  --secondary-text-color-c: #edfcff;
-  --button-bg-color-c: #8eddeb50;
-  --copyright-color-c: #edfcff69;
-  --hr-border-color-c: rgba(255, 255, 255, 0.6);
-
-  --primary-color-c-dark: #00000000;
-  --gradient-color-c-dark: #000000e4;
-  --secondary-color-c-dark: #edfcff;
-
-  --primary-color-c-light: #b2fcfb;
-  --gradient-color-c-light: #e0e0e0;
-  --secondary-color-c-light: #102e44;
-
-  --primary-color-c: var(--primary-color-c-dark);
-  --gradient-color-c: var(--gradient-color-c-dark);
-  --secondary-color-c: var(--secondary-color-c-dark);
-}
-
 .contactBody {
-  background-image: var(--background-image-c);
+  background-image: var(--background-image);
   font-family: var(--body);
   width: 100vw;
   min-height: 100vh;
@@ -35,14 +10,14 @@
   font-size: 2rem;
   margin: 0 auto;
   padding: 2rem 0;
-  color: var(--text-color-c);
+  color: var(--text-color);
   text-transform: uppercase;
   letter-spacing: 0.375rem;
   background-image: linear-gradient(
     100deg,
-    var(--primary-color-c) 0%,
-    var(--secondary-color-c) 50%,
-    var(--primary-color-c) 100%
+    var(--secondary-color) 0%,
+    var(--text-color) 50%,
+    var(--secondary-color) 100%
   );
   background-repeat: no-repeat;
   background-size: 100% 2px;
@@ -66,7 +41,7 @@
   flex-direction: column;
   width: 100%;
   font-weight: 400;
-  color: var(--text-color-c);
+  color: var(--text-color);
   padding: 2.5rem;
   box-sizing: border-box;
 }
@@ -84,14 +59,18 @@ textarea {
   outline: none;
   width: 100%;
   background-color: var(--background-color);
-  color: var(--text-color-c);
+  color: var(--text-color);
   letter-spacing: 0.0625rem;
-  border: 0.0625rem solid var(--border-color-c);
+  border: 0.0625rem solid var(--text-color);
   padding: 0.625rem;
   border-radius: 0.25rem;
   box-sizing: border-box;
   border-radius: 5px;
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.21);
+}
+.formControl::placeholder,
+textarea::placeholder {
+  color: var(--text-color);
+  opacity: 1;
 }
 
 .sendButton {
@@ -99,18 +78,22 @@ textarea {
   width: 100%;
   overflow: hidden;
   transition: all 0.2s ease-in-out;
-  background-color: var(--button-bg-color-c);
-  color: var(--text-color-c);
-  border: 2px solid #8eddeb;
-  box-shadow: -1px 1px 5px #8eddeb85, 2px 2px 10px #edfcff57;
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  border: 2px solid;
   cursor: pointer;
   border-radius: 1rem;
+}
+.sendButton:hover {
+  background-color: var(--secondary-color);
+  border: 2px solid;
+  color: var(--text-color);
 }
 
 /* Contact Info */
 .directContactContainer {
   max-width: 25rem;
-  color: var(--text-color-c);
+  color: var(--text-color);
   padding: 1.25rem;
   box-sizing: border-box;
 }
@@ -124,23 +107,20 @@ textarea {
 
 .listItem {
   line-height: 4;
-  color: var(--highlight-color-c);
 }
 
 .contactText {
   font: 300 1.125rem;
   letter-spacing: 0.11875rem;
-  color: var(--secondary-text-color-c);
 }
 
 .contactText a {
-  color: var(--secondary-text-color-c);
+  color: var(--text-color);
   text-decoration: none;
   transition-duration: 0.2s;
 }
 
 .contactText a:hover {
-  color: var(--text-color-c);
   text-decoration: none;
 }
 
@@ -160,7 +140,7 @@ textarea {
 
 .socialMediaList li a {
   display: flex;
-  color: var(--text-color-c);
+  color: var(--text-color);
 }
 
 .socialMediaList li {
@@ -173,7 +153,6 @@ textarea {
   margin: 0.625rem 0.1875rem;
   line-height: 3rem;
   border-radius: 50%;
-  color: var(--text-color-c);
   cursor: pointer;
   transition: all 0.2s ease-in-out;
 }
@@ -187,7 +166,7 @@ textarea {
   line-height: 3rem;
   border-radius: 50%;
   opacity: 0;
-  box-shadow: 0 0 0 0.0625rem var(--text-color-c);
+  box-shadow: 0 0 0 0.0625rem var(--text-color);
   transition: all 0.2s ease-in-out;
 }
 .socialMediaList li:hover {
@@ -196,13 +175,13 @@ textarea {
 
 .copyright {
   font: 200 0.875rem;
-  color: var(--copyright-color-c);
+  color: var(--text-color);
   letter-spacing: 0.0625rem;
   text-align: center;
 }
 
 hr {
-  border-color: var(--hr-border-color-c);
+  border-color: var(--text-color);
 }
 
 /* Begin Media Queries */
@@ -217,7 +196,7 @@ hr {
     padding: 0;
   }
   .directContactContainer {
-    margin-top:0;
+    margin-top: 0;
     max-width: 18.75rem;
   }
   .socialMediaList li {

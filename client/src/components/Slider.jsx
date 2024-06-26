@@ -19,14 +19,14 @@ function Slider() {
           </p>
         </div>
       </div>
-      <button className={style.prev} onclick="plusSlides(-1)">
+      {/* <button className={style.prev} onClick="plusSlides(-1)">
         <span className={style.first}>❮</span>
         <span className={style.second}> ❮</span>
       </button>
-      <button className={style.next} onclick="plusSlides(1)">
+      <button className={style.next} onClick="plusSlides(1)">
         <span className={style.first_n}>❯</span>
         <span className={style.second_n}>❯</span>
-      </button>
+      </button> */}
     </div>
   );
 }

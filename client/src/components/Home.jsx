@@ -12,13 +12,13 @@ const Home = () => {
           <b className={style.title2}>Neuralize</b>
         </div>
         <div className={style.explore}>
-            <button
+            {/* <button
               className={style.button_explore}
               id="explore"
               onclick="scrollToImage()"
             >
               Explore →
-            </button>
+            </button> */}
         </div>
         <div className={style.boy} id="boy">
           <img
@@ -71,7 +71,7 @@ const Home = () => {
             <img src={images.hacker} alt="img" className={style.img_con} />
           </div>
           <div className={style.dots}>
-            <div className={style.dot_container}>
+            {/* <div className={style.dot_container}>
               <span className={style.dot} onclick="currentSlide(0)">
                 ⦿
               </span>
@@ -81,7 +81,7 @@ const Home = () => {
               <span className={style.dot} onclick="currentSlide(2)">
                 ⦿
               </span>
-            </div>
+            </div> */}
           </div>
         </div>
         {/* <div className={style.event_slider}>

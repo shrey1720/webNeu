@@ -1,22 +1,9 @@
-:root {
-  --head-font: "Baskerville", sans-serif;
-
-  --primary-color-nav-dark: #102e44;
-  --secondary-color-nav-dark: #b2fcfb;
-
-  --primary-color-nav-light: #b2fcfb;
-  --secondary-color-nav-light: #102e44;
-
-  --primary-color-nav: var(--primary-color-nav-dark);
-  --secondary-color-nav: var(--secondary-color-nav-dark);
-}
-
 .container {
-  font-family: var(--head-font);
+  font-family: var(--head);
   display: flex;
   flex-direction: row;
-  color: var(--secondary-color-nav);
-  background-color: var(--primary-color-nav);
+  color: var(--text-color);
+  background-color: var(--secondary-color);
   padding: 0.5rem;
   max-width: 800px;
   margin: 10px auto;
@@ -34,7 +21,7 @@
 }
 
 .element {
-  color: var(--secondary-color-nav);
+  color: var(--text-color);
   display: flex;
   align-items: center;
   padding: 1rem 2rem;
@@ -46,8 +33,8 @@
 
 .element:hover,
 .element.active {
-  color: var(--primary-color-nav);
-  background-color: var(--secondary-color-nav);
+  color: var(--secondary-color);
+  background-color: var(--text-color);
 }
 
 .accordianInput {

@@ -114,7 +114,7 @@ const Profile = () => {
         </div>
         <div className={styles.btnContainer}>
           <button className={styles.button} type="submit">
-            Save Changes
+            Save
           </button>
           <button className={styles.button}>Logout</button>
         </div>

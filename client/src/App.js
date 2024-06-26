@@ -10,12 +10,14 @@ import Profile from "./components/Profile";
 import Events from "./components/Events";
 import Signup from "./components/Signup";
 import Login from "./components/Login";
+import UpResources from "./components/UpResources";
 
 function App() {
   return (
     <Router>
       <div>
         <Navbar />
+        {/* <UpResources /> */}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/auth/login" element={<Login />} />
