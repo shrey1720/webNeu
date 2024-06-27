@@ -3,11 +3,21 @@ const router = express.Router();
 const User = require("../models/user");
 const catchAsync = require("../utils/catchAsync");
 const bcrypt = require("bcrypt");
+const joiSchema = require("../utils/joiSchema");
 
 //TO CREATE NEW USER
 router.post(
   "/createProfile",
   catchAsync(async (req, res) => {
+    const { error } = joiSchema.validate(req.body);
+
+    if (error) {
+      return res.json({
+        status: 400,
+        success: false,
+        message: error.details[0].message,
+      });
+    }
     const {
       username,
       name,
@@ -21,11 +31,25 @@ router.post(
       isAdmin,
     } = req.body;
 
+    // Check if username is already taken
+    const existingUser = await User.findOne({ username });
+    if (existingUser) {
+      return res.json({
+        status: 400,
+        success: false,
+        message: "Username is already taken.",
+      });
+    }
+
+    // Hash the password
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
+
     const newUser = new User({
       username,
       name,
       email,
-      password,
+      password: hashedPassword,
       authId,
       profilePicture,
       collegename,
@@ -33,10 +57,6 @@ router.post(
       year,
       isAdmin,
     });
-    if (password) {
-      const salt = await bcrypt.genSalt(10);
-      newUser.password = await bcrypt.hash(password, salt);
-    }
 
     const savedUser = await newUser.save();
     res.json({
@@ -141,6 +161,16 @@ router.put(
   "/updateProfile",
   catchAsync(async (req, res) => {
     const {
+      id, ...data
+    } = req.body;
+
+    const { error } = joiSchema.validate(data, { abortEarly: false });
+    if (error) {
+      const errorMessage = error.details.map((err) => err.message).join(", ");
+      return res.status(400).json({ success: false, message: errorMessage });
+    }
+
+    const {
       username,
       name,
       email,
@@ -151,15 +181,27 @@ router.put(
       branchname,
       year,
       isAdmin,
-    } = req.body;
+    } = data;
 
-    const user = await User.findById(req.body.id);
+    const user = await User.findById(id);
     if (!user)
       return res.json({
         success: false,
         status: 404,
         message: "User not found",
       });
+
+// Check if username or email is already taken by another user
+const existingUser = await User.findOne({
+  $or: [{ username }, { email }],
+  _id: { $ne: id }, // Exclude the current user being updated
+});
+if (existingUser) {
+  return res.status(400).json({
+    success: false,
+    message: "Username or email is already taken.",
+  });
+}
 
     user.username = username;
     user.name = name;
