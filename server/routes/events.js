@@ -2,38 +2,36 @@ const express = require("express");
 const router = express.Router();
 const Events = require("../models/events.js");
 const catchAsync = require("../utils/catchAsync.js");
+const Joi = require("joi");
 
 router.get(
   "/getEvents",
   catchAsync(async (req, res) => {
-    const events = await Events.find();
-    res.json({
-      success: true,
-      status: 200,
-      message: "Events retrieved successfully",
-      data: events,
-    });
-  })
-);
-
-router.get(
-  "/getEvents/:id",
-  catchAsync(async (req, res) => {
-    const event = await Events.findById(req.params.id);
-    if (!event)
-      return res.json({
-        success: false,
-        status: 400,
-        message: "Invalid event ID",
-        data: null,
+    if (!req.body.id) {
+      const events = await Events.find();
+      res.json({
+        success: true,
+        status: 200,
+        message: "Events retrieved successfully",
+        data: events,
       });
+    } else {
+      const event = await Events.findById(req.body.id);
+      if (!event)
+        return res.json({
+          success: false,
+          status: 400,
+          message: "Invalid event ID",
+          data: null,
+        });
 
-    res.json({
-      success: true,
-      status: 200,
-      message: "Event retrieved successfully",
-      data: event,
-    });
+      res.json({
+        success: true,
+        status: 200,
+        message: "Event retrieved successfully",
+        data: event,
+      });
+    }
   })
 );
 
@@ -186,8 +184,25 @@ router.post(
 );
 
 router.post(
-  "/createEvents",
+  "/createEvent",
   catchAsync(async (req, res) => {
+    const types = ["previous", "current", "upcoming"];
+    const schema = Joi.object({
+      title: Joi.string().required(),
+      description: Joi.string(),
+      date: Joi.date().required(),
+      type: Joi.valid(...types).required(),
+    });
+
+    const { error } = schema.validate(req.body);
+    if (error)
+      return res.json({
+        success: false,
+        status: 400,
+        message: error.details[0].message,
+        data: null,
+      });
+
     const { title, description, date, type } = req.body;
 
     const event = new Events({
@@ -210,12 +225,13 @@ router.post(
 router.put(
   "/updateEvent",
   catchAsync(async (req, res) => {
+
     const { title, description, date, type } = req.body;
 
     const updatedEvent = await Events.findByIdAndUpdate(
       req.body.id,
       { title, description, date, type },
-      { new: true }
+      { new: true, runValidators: true }
     );
 
     if (!updatedEvent) {
@@ -237,15 +253,24 @@ router.put(
 );
 
 router.delete(
-  "/deleteEvent",
+  "/deleteEvents",
   catchAsync(async (req, res) => {
-    const deletedEvent = await Events.findByIdAndDelete(req.body.id);
+    const { ids } = req.body;
+    if (!Array.isArray(ids)) {
+      return res.json({
+        success: false,
+        status: 400,
+        message: "ids should be an array of event Ids",
+        data: null,
+      });
+    }
 
-    if (!deletedEvent) {
+    const deletedEvents = await Events.deleteMany({ _id: { $in: ids } });
+    if (deletedEvents.length === 0) {
       return res.json({
         success: false,
         status: 404,
-        message: "Event not found",
+        message: "Events not found",
         data: null,
       });
     }
@@ -253,8 +278,8 @@ router.delete(
     res.json({
       success: true,
       status: 200,
-      message: "Event deleted successfully",
-      data: null,
+      message: "Events deleted successfully",
+      data: deletedEvents,
     });
   })
 );
