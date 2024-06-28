@@ -41,6 +41,7 @@ passport.use(
           return done(null, user);
         } else {
           const newUser = new User({
+            authId: profile.id,
             name: profile.displayName,
             email: profile.emails[0].value,
             profilePicture: profile.photos[0].value,

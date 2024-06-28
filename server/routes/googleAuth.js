@@ -10,15 +10,15 @@ router.get(
 
 router.get(
   "/register/callback",
-  passport.authenticate("google", { failureRedirect: '/sjsshs' , successRedirect: '/'}),
+  passport.authenticate("google"),
   (req, res) => {
-    const { email, name, profilePicture , _id } = req.user;
+    const { email, name, profilePicture , _id, isAdmin, authId } = req.user;
     if (req.user) {
       return res.json({
         success: true,
         status: 200,
         message: "User registered successfully",
-        data: { _id, email, profilePicture, name },
+        data: { _id, email, profilePicture, name, isAdmin, authId },
       });
     }
   });

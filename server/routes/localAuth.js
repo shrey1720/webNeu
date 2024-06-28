@@ -5,10 +5,35 @@ const User = require("../models/user.js");
 const bcrypt = require("bcrypt");
 const loggedIn = require("../middleware/loggedIn.js");
 const passport = require("passport");
+const Joi = require("joi");
 
 router.post(
   "/register",
   catchAsync(async (req, res) => {
+    const schema = Joi.object({
+      email: Joi.string()
+        .email({ tlds: { allow: false } })
+        .required(),
+      password: Joi.string()
+        .min(8)
+        .pattern(
+          /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/
+        )
+        .required()
+        .messages({
+          "string.pattern.base":
+            "Password must contain at least one lowercase letter, one uppercase letter, one numeric digit, and one special character.",
+        }),
+    });
+
+    const { error } = schema.validate(req.body);
+    if (error)
+      return res.json({
+        status: 400,
+        success: false,
+        message: error.details[0].message,
+      });
+
     const { email, password } = req.body;
 
     const userRepeated = await User.findOne({ email });
@@ -49,7 +74,7 @@ router.post("/login", passport.authenticate("local"), (req, res) => {
     message: "Logged in successfully",
     data: { _id, email, isAdmin },
   });
-}); 
+});
 
 router.post("/logout", loggedIn, (req, res, next) => {
   req.logout((error) => {
