@@ -11,7 +11,7 @@
   --head: "Baskervville";
   --background-image: linear-gradient(to right, #061e3a, #0d3856, #061e3a);
 
-  --primary-color-dark: #21476c;
+  /* --primary-color-dark: #21476c;
   --secondary-color-dark: #061e3a;
   --text-color-dark: #a2eaff;
 
@@ -21,9 +21,24 @@
 
   --primary-color: var(--primary-color-dark);
   --secondary-color: var(--secondary-color-dark);
+  --text-color: var(--text-color-dark); */
+
+  --primary-color-dark: #21476c;
+  --secondary-color-dark: #061e3a;
+  --text-color-dark: #a2eaff;
+  --primary-color: var(--primary-color-dark);
+  --secondary-color: var(--secondary-color-dark);
   --text-color: var(--text-color-dark);
 }
 
+[data-theme="light"] {
+ --primary-color: #2e91a6;
+  --secondary-color: #a2eaff;
+  --text-color: #061e3a;
+}
+*{
+  transition: all 0.3s ease-in-out;
+}
 body {
   margin: 0;
   padding: 0;

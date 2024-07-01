@@ -11,12 +11,14 @@ import Events from "./components/Events";
 import Signup from "./components/Signup";
 import Login from "./components/Login";
 import UpResources from "./components/UpResources";
+import DarkMode from "./components/DarkMode";
 
 function App() {
   return (
     <Router>
       <div>
         <Navbar />
+        <DarkMode />
         {/* <UpResources /> */}
         <Routes>
           <Route path="/" element={<Home />} />
