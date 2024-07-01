@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 const userSchema = new mongoose.Schema({
@@ -9,17 +8,6 @@ const userSchema = new mongoose.Schema({
     type: String,
     maxlength: 20,
     minlength: 5,
-=======
-require("./resources.js")
-const mongoose = require("mongoose");
-const bcrypt = require("bcrypt");
-
-const userSchema = new mongoose.Schema({
-  username: {
-    type: String,
-    minlength: 5,
-    maxlength: 20,
->>>>>>> events
     trim: true,
   },
   name: {
@@ -56,12 +44,6 @@ const userSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   },
-<<<<<<< HEAD
-=======
-  favouriteResources: [
-    { type: mongoose.Schema.Types.ObjectId, ref: "Resources" },
-  ],
->>>>>>> events
 });
 
 userSchema.methods.isValidPassword = async function (password) {
