@@ -18,13 +18,18 @@ const userSchema = new mongoose.Schema({
   },
   email: {
     type: String,
-    //required: true,
     unique: true,
   },
   password: {
     type: String,
     minlength: 8,
-    //maxlength: 10,
+  },
+  authId: {
+    type: String,
+  },
+  profilePicture: {
+    type: String,
+    default: "../images/defaultProfilePic.png",
   },
   collegename: {
     type: String,
@@ -38,9 +43,6 @@ const userSchema = new mongoose.Schema({
   isAdmin: {
     type: Boolean,
     default: false,
-  },
-  profilePicture: {
-    type: String,
   },
 });
 
