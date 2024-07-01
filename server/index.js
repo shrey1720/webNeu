@@ -36,6 +36,10 @@ const catchAsync = require('./utils/catchAsync');
 
 app.get("/", (req, res) => res.send("Hello World!"));
 
+const catchAsync = require('./utils/catchAsync');
+
+app.get("/", (req, res) => res.send("Hello World!"));
+
 //Error catch configuration
 app.all('*',(req,res,next) =>{
   res.status(404).json({success : false,message : 'Resource not found'});
