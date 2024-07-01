@@ -1,4 +1,5 @@
-require('dotenv').config();
+require('dotenv').config()
+
 const mongoose = require("mongoose");
 const express = require("express");
 const passport = require('./config/passport.js')
@@ -29,7 +30,6 @@ app.use("/auth/api/v1/local", localAuth);
 app.use("/auth/api/v1/google", googleAuth);
 app.use("/auth/api/v1/github", githubAuth);
 app.use("/auth/api/v1/linkedin", linkedInAuth);
-
 app.use("/users/api/v1", profile);
 
 const catchAsync = require('./utils/catchAsync');
