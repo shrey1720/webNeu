@@ -1,14 +1,41 @@
+require('dotenv').config()
+
 const mongoose = require("mongoose");
 const express = require("express");
+const passport = require('./config/passport.js')
+const session = require('express-session')
+const MongoStore = require('connect-mongo')
+const cookieParser = require("cookie-parser");
+const { localAuth, googleAuth, githubAuth, linkedInAuth } = require('./routes/index.js');
 const app = express();
-const port = 3000 || process.env.PORT;
-const events = require("./routes/events.js")
+
 
 app.use(express.json());
-app.use(express.urlencoded({ extended: false }))
+app.use(cookieParser());
+
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  store: MongoStore.create({ mongoUrl: process.env.MONGO_URI }),
+  cookie: { maxAge: 1000 * 60 * 60 * 24 * 7 }, // 1 week 
+  rolling: true //redefining cookie age
+}))
+app.use(passport.initialize());
+app.use(passport.session());
 
 app.get("/", (req, res) => res.send("Hello World!"));
-app.use("/events/api/v1", events);
+
+app.use("/auth/api/v1/local", localAuth);
+app.use("/auth/api/v1/google", googleAuth);
+app.use("/auth/api/v1/github", githubAuth);
+app.use("/auth/api/v1/linkedin", linkedInAuth);
+app.use("/users/api/v1", profile);
+app.use("/events/api/v1",events);
+
+const catchAsync = require('./utils/catchAsync');
+
+app.get("/", (req, res) => res.send("Hello World!"));
 
 //Error catch configuration
 app.all('*',(req,res,next) =>{
@@ -29,8 +56,9 @@ app.use(async (err, req, res, next) => {
   res.status(500).json({ message: 'Internal server error' });
 });
 
+const port = 3000 || process.env.PORT;
 mongoose
-  .connect("mongodb://localhost:27017/neuralize")
+  .connect(process.env.MONGO_URI)
   .then(() => {
     console.log("Database Connected...");
     app.listen(port, () =>
