@@ -8,6 +8,7 @@ const cookieParser = require("cookie-parser");
 const { localAuth, googleAuth, githubAuth, linkedInAuth } = require('./routes/index.js');
 const app = express();
 
+
 app.use(express.json());
 app.use(cookieParser());
 
@@ -28,6 +29,10 @@ app.use("/auth/api/v1/local", localAuth);
 app.use("/auth/api/v1/google", googleAuth);
 app.use("/auth/api/v1/github", githubAuth);
 app.use("/auth/api/v1/linkedin", linkedInAuth);
+
+const catchAsync = require('./utils/catchAsync');
+
+app.get("/", (req, res) => res.send("Hello World!"));
 
 //Error catch configuration
 app.all('*',(req,res,next) =>{
