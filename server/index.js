@@ -7,6 +7,7 @@ const session = require('express-session')
 const MongoStore = require('connect-mongo')
 const cookieParser = require("cookie-parser");
 const { localAuth, googleAuth, githubAuth, linkedInAuth } = require('./routes/index.js');
+const profile = require('./routes/profiles.js');
 const app = express();
 
 
