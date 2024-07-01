@@ -31,7 +31,6 @@ app.use("/auth/api/v1/google", googleAuth);
 app.use("/auth/api/v1/github", githubAuth);
 app.use("/auth/api/v1/linkedin", linkedInAuth);
 app.use("/users/api/v1", profile);
-app.use("/events/api/v1",events);
 
 const catchAsync = require('./utils/catchAsync');
 
