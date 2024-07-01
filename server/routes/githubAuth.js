@@ -10,7 +10,7 @@ router.get(
 
 router.get(
   "/register/callback",
-  passport.authenticate("github"),
+  passport.authenticate("github",{session : true,successRedirect : '/',failureRedirect:'/register'}),
   (req, res) => {
     //console.log(req.user)
     const { email, name, profilePicture, _id, authId, isAdmin } = req.user;

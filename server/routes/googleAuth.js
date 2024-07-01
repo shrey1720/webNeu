@@ -10,7 +10,7 @@ router.get(
 
 router.get(
   "/register/callback",
-  passport.authenticate("google"),
+  passport.authenticate("google",{session : true,successRedirect : '/',failureRedirect:'/register'}),
   (req, res) => {
     const { email, name, profilePicture , _id, isAdmin, authId } = req.user;
     if (req.user) {
