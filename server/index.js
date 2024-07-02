@@ -6,7 +6,7 @@ const passport = require('./config/passport.js')
 const session = require('express-session')
 const MongoStore = require('connect-mongo')
 const cookieParser = require("cookie-parser");
-const { localAuth, googleAuth, githubAuth, linkedInAuth } = require('./routes/index.js');
+const { localAuth, googleAuth, githubAuth, linkedInAuth ,profile} = require('./routes/index.js');
 const app = express();
 
 
