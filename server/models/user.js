@@ -1,13 +1,12 @@
+require("./resources.js")
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
+
 const userSchema = new mongoose.Schema({
-  authId : {
-    type : String,
-  },
   username: {
     type: String,
-    maxlength: 20,
     minlength: 5,
+    maxlength: 20,
     trim: true,
   },
   name: {
@@ -29,7 +28,7 @@ const userSchema = new mongoose.Schema({
   },
   profilePicture: {
     type: String,
-    default: "../images/defaultProfilePic.png",
+    //default: "../images/defaultProfilePic.png",
   },
   collegename: {
     type: String,
@@ -44,6 +43,9 @@ const userSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   },
+  favouriteResources: [
+    { type: mongoose.Schema.Types.ObjectId, ref: "Resources" },
+  ],
 });
 
 userSchema.methods.isValidPassword = async function (password) {
