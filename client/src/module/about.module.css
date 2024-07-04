@@ -12,6 +12,7 @@
   font-family: var(--body);
   color: var(--text-color);
   overflow-x: hidden;
+  padding-top: 5vh;
 }
 
 .outer {
