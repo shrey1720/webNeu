@@ -4,12 +4,13 @@ import images from "../assets/images";
 import { FaCircleUser } from "react-icons/fa6";
 import { FaSignInAlt } from "react-icons/fa";
 import Profile from "./Profile";
-import { Link } from "react-router-dom";
+import { Link,useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 
 const TopBar = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const location = useLocation();
 
   useEffect(() => {
     // const user = localStorage.getItem("user");
@@ -46,9 +47,11 @@ const TopBar = () => {
       <Link to="/">
         <img src={images.Logo_color} alt="" className={style.webLogo} />
       </Link>
-      <div className={style.navCon}>
-        <Navbar />
-      </div>
+      {location.pathname !== "/" && ( 
+        <div className={style.navCon}>
+          <Navbar />
+        </div>
+      )}
       <div className={style.rightComponent}>
         <label className={style.uiswitch}>
           <input
