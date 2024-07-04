@@ -1,45 +1,14 @@
-:root {
-  --body: "Neue Haas Unica";
-  --head: "Baskervville";
-
-  --text-color-a-dark: white;
-  --primary-color-a-dark: #102e44;
-  --secondary-color-a-dark: #b2fcfb;
-
-  --text-color-a-light: white;
-  --primary-color-a-light: #b2fcfb;
-  --secondary-color-a-light: #102e44;
-
-  --text-color-a: var(--text-color-a-dark);
-  --primary-color-a: var(--primary-color-a-dark);
-  --secondary-color-a: var(--secondary-color-a-dark);
-
-  --body-background-image-a: linear-gradient(
-    to right,
-    #031a3f,
-    #0d3856,
-    #031a3f
-  );
-  --card-background-image-a: linear-gradient(
-    to bottom,
-    #0d3856,
-    #031a3f,
-    #031a3f
-  );
-  --vertical-line-a: linear-gradient(to bottom, #edfcff00, #edfcff, #edfcff27);
-}
-
 .body {
-  background-image: var(--body-background-image-a);
+  background-image: var(--background-image);
   font-family: var(--body);
-  color: var(--secondary-color-a-dark);
+  color: var(--primary-color);
   padding: 2rem;
   min-height: 100%;
-  padding-bottom: 5rem;
+  padding-bottom: 5rem; 
 }
 
 .element {
-  background-image: var(--card-background-image-a);
+  background-image: var(--background-image);
   padding: 1.5rem;
   border-radius: 2rem;
   padding-left: 7rem;
@@ -48,7 +17,7 @@
 }
 
 .gridElement {
-  background-image: var(--card-background-image-a);
+  background-image: var(--background-image);
   padding: 1rem;
   border-radius: 1rem;
   margin: 1rem;
@@ -56,7 +25,7 @@
 }
 
 .header {
-  color: var(--text-color-a-dark);
+  color: var(--text-color);
   text-align: center;
   padding: 2.5rem;
   font-size: x-large;
@@ -109,8 +78,8 @@
   font-size: 1rem;
   cursor: pointer;
   border: none;
-  background-color: var(--primary-color-a-dark);
-  color: var(--text-color-a-dark);
+  background-color: var(--primary-color);
+  color: var(--text-color);
   border-radius: 0.5rem;
 }
 .searchBar {
@@ -122,10 +91,10 @@
   outline: none;
   margin: 1rem;
   width: 60%;
-  background-color: var(--primary-color-a-dark);
+  background-color: var(--secondary-color);
 }
 .searchBar:focus {
-  border: 1px solid var(--primary-color-a-light);
+  border: 1px solid var(--primary-color);
 }
 
 @media (max-width: 1024px) {
