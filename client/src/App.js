@@ -10,6 +10,8 @@ import Login from "./components/Login";
 import LendingPage from "./components/LendingPage";
 import Admin from "./components/Admin";
 import TopBar from "./components/TopBar";
+import Links from "./components/Links";
+import Pdf from "./components/Pdf";
 
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
           <Route path="/team" element={<Team />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/admin/*" element={<Admin />} />
+          <Route path="/resources/link" element={<Links />} />
+          <Route path="/resources/pdf" element={<Pdf />} />
         </Routes>
         <TopBar />
       </div>

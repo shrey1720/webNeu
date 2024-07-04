@@ -24,8 +24,8 @@ const Navbar = () => {
   ];
 
   const resourcesItems = [
-    { path: "/resources/pdf", label: "PDFs" },
     { path: "/resources/link", label: "Links" },
+    { path: "/resources/pdf", label: "PDFs" },
   ];
 
   return (
