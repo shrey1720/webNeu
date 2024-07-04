@@ -3,7 +3,6 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Contact from "./components/Contact";
 import Team from "./components/Team";
 import About from "./components/About";
-import Profile from "./components/Profile";
 import Events from "./components/Events";
 import PrevEvents from "./components/PrevEvents";
 import Signup from "./components/Signup";
@@ -25,7 +24,6 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/team" element={<Team />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/profile" element={<Profile />} />
           <Route path="/admin" element={<Admin />} />
         </Routes>
         <TopBar />

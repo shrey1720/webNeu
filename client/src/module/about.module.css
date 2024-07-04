@@ -1,35 +1,16 @@
 :root {
-  --text-color-a-dark: white;
-  --primary-color-a-dark: #102e44;
-  --secondary-color-a-dark: #b2fcfb;
-
-  --text-color-a-light: white;
-  --primary-color-a-light: #b2fcfb;
-  --secondary-color-a-light: #102e44;
-
-  --text-color-a: var(--text-color-a-dark);
-  --primary-color-a: var(--primary-color-a-dark);
-  --secondary-color-a: var(--secondary-color-a-dark);
-
-  --body-background-image-a: linear-gradient(
-    to left,
-    #031a3f,
-    #0d3856,
-    #031a3f
-  );
   --card-background-image-a: linear-gradient(
     to bottom,
     #0d3856,
     #031a3f,
     #031a3f
   );
-  --vertical-line-a: linear-gradient(to bottom, #edfcff00, #edfcff, #edfcff27);
 }
 
 .about_body {
-  background-image: var(--body-background-image-a);
+  background-image: var(--background-image);
   font-family: var(--body);
-  color: var(--text-color-a);
+  color: var(--text-color);
   overflow-x: hidden;
 }
 
@@ -125,8 +106,12 @@
   left: 50%;
   transform: translateX(-50%);
   width: 2px;
-
-  background-image: var(--vertical-line-a);
+  background-image: linear-gradient(
+    100deg,
+    var(--secondary-color) 0%,
+    var(--text-color) 50%,
+    var(--secondary-color) 100%
+  );
   height: calc(100% - 200px);
 }
 
@@ -142,7 +127,7 @@
   font-weight: 450;
   justify-self: center;
   align-self: self-start;
-  border: 1px solid var(--text-color-a);
+  border: 1px solid var(--text-color);
 }
 
 .abt1,

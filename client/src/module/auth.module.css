@@ -1,17 +1,3 @@
-:root {
-  --background-dark-ls: rgba(0, 0, 0, 0.5);
-  --line-color-ls: #ccc;
-
-  --primary-color-ls-dark: #000;
-  --secondary-color-ls-dark: #fff;
-
-  --primary-color-ls-light: #b2fcfb;
-  --secondary-color-ls-light: #102e44;
-
-  --primary-color-ls: var(--primary-color-ls-dark);
-  --secondary-color-ls: var(--secondary-color-ls-dark);
-}
-
 .outer {
   display: flex;
   font-family: var(--head);

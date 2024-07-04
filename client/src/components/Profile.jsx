@@ -2,9 +2,12 @@ import React from "react";
 import styles from "../module/profile.module.css";
 import images from "../assets/images";
 
-const Profile = () => {
+const Profile = ({ onClose }) => {
   return (
     <div className={styles.container}>
+      <button className={styles.closeButton} onClick={onClose}>
+        &times;
+      </button>
       <div className={styles.wrapper}>
         <div className={styles.avatarUpload}>
           <div className={styles.avatarEdit}>

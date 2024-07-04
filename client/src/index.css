@@ -32,13 +32,13 @@
 }
 
 [data-theme="light"] {
- --primary-color: #2e91a6;
+  --primary-color: #2e91a6;
   --secondary-color: #a2eaff;
   --text-color: #061e3a;
 }
-*{
+/* *{
   transition: all 0.3s ease-in-out;
-}
+} */
 body {
   margin: 0;
   padding: 0;

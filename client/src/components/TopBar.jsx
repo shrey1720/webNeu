@@ -1,13 +1,29 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import style from "../module/topbar.module.css";
 import images from "../assets/images";
 import { FaCircleUser } from "react-icons/fa6";
+import { FaSignInAlt } from "react-icons/fa";
+import Profile from "./Profile";
+import { Link } from "react-router-dom";
 
 const TopBar = () => {
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    // const user = localStorage.getItem("user");
+    // if (user) {
+    //   setIsLoggedIn(true);
+    // }
+    // setIsLoggedIn(true);
+    setIsLoggedIn(false);
+  }, []);
+
   const setDarkMode = () => {
     document.querySelector("body").setAttribute("data-theme", "dark");
     localStorage.setItem("selectedTheme", "dark");
   };
+
   const setLightMode = () => {
     document.querySelector("body").setAttribute("data-theme", "light");
     localStorage.setItem("selectedTheme", "light");
@@ -19,9 +35,16 @@ const TopBar = () => {
     if (e.target.checked) setDarkMode();
     else setLightMode();
   };
+
+  const toggleProfileModal = () => {
+    setIsProfileOpen(!isProfileOpen);
+  };
+
   return (
     <div className={style.topbarContainer}>
-      <img src={images.Favicon} alt="" className={style.webLogo} />
+      <Link to="/">
+        <img src={images.Logo_color} alt="" className={style.webLogo} />
+      </Link>
       {/* <Navbar/> */}
       <div className={style.rightComponent}>
         <label className={style.uiswitch}>
@@ -35,8 +58,19 @@ const TopBar = () => {
           </div>
         </label>
 
-        <FaCircleUser color="white" className={style.profile} />
+        {isLoggedIn ? (
+          <FaCircleUser
+            color="white"
+            className={style.profile}
+            onClick={toggleProfileModal}
+          />
+        ) : (
+          <Link to="/auth/login">
+            <FaSignInAlt color="white" className={style.profile} />
+          </Link>
+        )}
       </div>
+      {isProfileOpen && <Profile onClose={toggleProfileModal} />}
     </div>
   );
 };

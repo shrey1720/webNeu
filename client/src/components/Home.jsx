@@ -14,7 +14,7 @@ const Home = () => {
     },
     {
       text: "wow Lorem ipsum dolor, sit amet consectetur adipisicin Loremipsum dolor sit amet consectetur, adipisicing elit. Quod autem natus quae, debitis quibusdam eum doloribus aut fugiat repellendus",
-      images: images.Github,
+      images: images.Logo_color,
     },
     {
       text: "hey Lorem ipsum dolor, sit amet consectetur adipisicin Loremipsum dolor sit amet consectetur, adipisicing elit. Quod autem natus quae, debitis quibusdam eum doloribus aut fugiat repellendus",
@@ -47,7 +47,6 @@ const Home = () => {
       };
 
       var start = null,
-        delta = 0,
         lasttimestamp = null;
 
       var points = [],

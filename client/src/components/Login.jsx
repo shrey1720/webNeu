@@ -17,7 +17,9 @@ const Login = () => {
   return (
     <div className={style.outer}>
       <div className={style.wrapper}>
-        <div className={style.closeBtn}>&times;</div>
+        <Link to="/">
+          <div className={style.closeBtn}>&times;</div>
+        </Link>
         <form>
           <h2>Login</h2>
           <div className={style.inputField}>

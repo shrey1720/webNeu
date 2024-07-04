@@ -1,17 +1,6 @@
-:root {
-  --primary-color-pr-dark: #b2fcfb;
-  --secondary-color-pr-dark: #102e44;
-
-  --primary-color-pr-light: #b2fcfb;
-  --secondary-color-pr-light: #102e44;
-
-  --primary-color-pr: var(--primary-color-pr-dark);
-  --secondary-color-pr: var(--secondary-color-pr-dark);
-}
-
 .container {
   background-image: var(--background-image);
-  margin: 10px auto;
+  margin: auto;
   display: flex;
   flex-direction: row;
   max-width: 800px;
@@ -19,6 +8,21 @@
   border-radius: 2rem;
   border-style: solid;
   color: var(--text-color);
+  position: relative;
+}
+
+.closeButton {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 40px;
+  border: none;
+  cursor: pointer;
+  background-color: transparent;
+}
+.closeButton:hover {
+  border: none;
+  scale: 1.05;
 }
 
 .formContainer {
