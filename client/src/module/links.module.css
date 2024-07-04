@@ -1,0 +1,107 @@
+:root {
+  --text-color-a-dark: white;
+  --primary-color-a-dark: #102e44;
+  --secondary-color-a-dark: #b2fcfb;
+
+  --text-color-a-light: white;
+  --primary-color-a-light: #b2fcfb;
+  --secondary-color-a-light: #102e44;
+
+  --text-color-a: var(--text-color-a-dark);
+  --primary-color-a: var(--primary-color-a-dark);
+  --secondary-color-a: var(--secondary-color-a-dark);
+
+  --body-background-image-a: linear-gradient(
+    to right,
+    #031a3f,
+    #0d3856,
+    #031a3f
+  );
+  --card-background-image-a: linear-gradient(
+    to bottom,
+    #0d3856,
+    #031a3f,
+    #031a3f
+  );
+  --vertical-line-a: linear-gradient(to bottom, #edfcff00, #edfcff, #edfcff27);
+}
+
+.body {
+  background-image: var(--body-background-image-a);
+  font-family: var(--body);
+  color: var(--secondary-color-a-dark);
+  padding: 1.5rem;
+}
+
+.element {
+  background-image: var(--card-background-image-a);
+  padding: 1rem;
+  border-radius: 2rem;
+  padding-left: 5rem;
+  margin: 2rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.header {
+  color: var(--text-color-a-dark);
+  text-align: center;
+  padding: 2.5rem;
+  font-size: x-large;
+  font-weight: 600;
+  font-family: var(--head);
+}
+.searchBar {
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid gray;
+  border-radius: 4px;
+  margin-right: 1rem;
+  outline: none;
+  margin: 1rem;
+  width: 60%;
+  background-color: var(--primary-color-a-dark);
+}
+.searchBar:focus {
+  border: 1px solid var(--primary-color-a-light);
+}
+
+.btns {
+  background-color: var(--primary-color-a-dark);
+  color: #b2fcfb;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+}
+.btns:hover {
+  background-color: #b2fcfb;
+  color: #031a3f;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .body {
+    padding: 1rem;
+  }
+  .element {
+    padding: 1rem;
+    padding-left: 2rem;
+    margin: 1rem;
+  }
+  .header {
+    font-size: large;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .element {
+    padding: 0.5rem;
+    padding-left: 1rem;
+    margin: 0.5rem;
+  }
+  .header {
+    font-size: medium;
+    padding: 1rem;
+  }
+}

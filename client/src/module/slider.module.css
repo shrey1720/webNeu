@@ -1,8 +1,7 @@
-.event_slider {
+.eventSlider {
   display: grid;
   grid-template-columns: 0.5fr 3fr 0.5fr;
   grid-template-areas: "prev card next";
-  gap: 1em;
   justify-items: center;
   align-items: center;
   border-radius: 16px;
@@ -33,14 +32,15 @@
   background-color: transparent;
   border-radius: 50%;
   display: inline-block;
-  color: var(--text-color);
+  color: var(--text-color-home);
   display: flex;
   flex-direction: row;
+  justify-content: center;
 }
-.prev:hover,.next:hover{
 
+.prev:hover,
+.next:hover {
   background-color: transparent;
-
 }
 .first,
 .second {
@@ -88,7 +88,7 @@
 }
 
 .card {
-  width: 30em;
+  width: 25em;
 
   transition: box-shadow 0.3s ease;
   position: relative;
@@ -96,16 +96,17 @@
   grid-area: card;
   border-radius: 12px;
   object-fit: contain;
+  transition: opacity 2s ease, transform 1s ease;
 }
 
-.image_container_card {
+.imageContainerCard {
   position: relative;
   object-fit: contain;
   color: white;
   z-index: 1;
 }
 
-.image_container_card img {
+.imageContainerCard img {
   width: 100%;
   height: auto;
   color: #ffffff;
@@ -113,7 +114,7 @@
   border-radius: 12px;
 }
 
-.text_container_card {
+.textContainerCard {
   width: 80%;
   text-align: center;
   transition: opacity 2s ease, transform 1s ease;
@@ -123,20 +124,81 @@
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 0;
-  color: var(--text-color);
+  color: var(--text-color-home);
 }
 
 .card:hover {
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.334);
 }
 
-.card:hover .image_container_card img {
+.card:hover .imageContainerCard img {
   transform: translateY(-50%);
 
   box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.663);
 }
 
-.card:hover .text_container_card {
+.card:hover .textContainerCard {
   opacity: 1;
   z-index: 1;
+}
+
+.card:hover {
+  transform: translateY(30%);
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .eventSlider {
+    width: 90vw;
+    height: 60vh;
+
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+  .eventSlider {
+    width: 80vw;
+    height: 60vh;
+
+    font-size: 10px;
+  }
+
+  .card {
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.334);
+    transform: translateY(30%);
+  }
+
+  .card .imageContainerCard img {
+    transform: translateY(-50%);
+
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.663);
+  }
+
+  .card .textContainerCard {
+    opacity: 1;
+    z-index: 1;
+  }
+}
+@media (max-width: 575px) {
+  .eventSlider {
+    width: 100vw;
+    height: 50vh;
+
+    font-size: 2vw;
+  }
+  .card {
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.334);
+    transform: translateY(30%);
+  }
+
+  .card .imageContainerCard img {
+    transform: translateY(-50%);
+
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.663);
+  }
+
+  .card .textContainerCard {
+    opacity: 1;
+    z-index: 1;
+  }
 }

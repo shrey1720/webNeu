@@ -1,7 +1,4 @@
 :root {
-  --body: "Neue Haas Unica";
-  --head: "Baskervville";
-
   --text-color-a-dark: white;
   --primary-color-a-dark: #102e44;
   --secondary-color-a-dark: #b2fcfb;
@@ -15,7 +12,7 @@
   --secondary-color-a: var(--secondary-color-a-dark);
 
   --body-background-image-a: linear-gradient(
-    to right,
+    to left,
     #031a3f,
     #0d3856,
     #031a3f
@@ -29,7 +26,7 @@
   --vertical-line-a: linear-gradient(to bottom, #edfcff00, #edfcff, #edfcff27);
 }
 
-.aboutBody {
+.about_body {
   background-image: var(--body-background-image-a);
   font-family: var(--body);
   color: var(--text-color-a);
@@ -46,10 +43,13 @@
   font-size: 80px;
   font-weight: 500;
   font-family: var(--head);
-  padding: 20px 0;
+
+  margin-top: 15vh;
+  position: relative;
+  display: none;
 }
 
-.aboutBlock {
+.about_block {
   display: grid;
   grid-template-rows: 1fr 1fr 1fr 1fr;
   grid-template-columns: 1fr;
@@ -58,21 +58,21 @@
   justify-content: center;
   align-items: center;
   overflow-y: scroll;
-  gap: 20vh;
+  gap: 10vh;
 }
 
 .divide {
   position: relative;
 }
 
-.abtContainer {
+.abt_container {
   display: grid;
   grid-template-rows: 0.2fr 1fr;
   grid-template-columns: 1fr 1fr 1fr;
   height: 100vh;
   grid-template-areas:
     ". . ."
-    "abtt1 titlet abtt11";
+    "abtt1 title1 abtt11";
   justify-content: center;
   align-items: center;
   min-height: 80vh;
@@ -86,29 +86,27 @@
 .tag2,
 .tag4,
 .tag3 {
-  grid-area: titlet;
+  grid-area: title1;
 }
 .abt21,
 .abt41,
 .abt3 {
   grid-area: abtt1;
 }
-.abtContainer1 {
+.abt_container1 {
   display: grid;
   grid-template-rows: 0.1fr 1fr;
   grid-template-columns: 1fr 1fr 1fr;
   height: 100vh;
   grid-template-areas:
-    "text text text"
+    ". . ."
     "abt1 title abt11";
   justify-content: center;
   align-items: center;
   min-height: 80vh;
   scroll-snap-align: start;
 }
-.head {
-  grid-area: text;
-}
+
 .abt1 {
   grid-area: abt1;
 }
@@ -119,7 +117,7 @@
   grid-area: abt11;
 }
 
-.aboutBlock::before {
+.about_block::before {
   content: "";
   position: absolute;
   top: 220px;
@@ -156,7 +154,7 @@
   padding: 50px;
   background-image: var(--card-background-image-a);
   border-radius: 12px;
-  width: 60%;
+  width: 70%;
   box-shadow: 2px 5px 10px rgba(2, 2, 2, 0.297);
 }
 
@@ -239,68 +237,182 @@
   filter: blur(3px);
 }
 
-@media (max-width: 1300px) {
-  .abt1,
-  .abt3,
-  .abt2,
-  .abt4 {
-    font-size: 19px;
-    padding: 30px;
-    margin: 20px;
-    margin-top: 40px;
-    width: 70%;
-  }
-  .aboutBlock {
-    padding: 0px 50px;
-  }
-}
-
-@media (max-width: 1000px) {
-  .abt1,
-  .abt3,
-  .abt2,
-  .abt4 {
-    font-size: 18px;
-    padding: 30px;
-    margin: 10px;
-    margin-top: 40px;
-    width: 65%;
-  }
-  .aboutBlock {
-    padding: 0px 35px;
-  }
-}
-
-@media (max-width: 700px) {
-  .aboutBlock {
-    display: grid;
-    grid-template-rows: 100px 1fr 100px 1fr 100px 1fr 100px 1fr;
-    grid-template-columns: 1fr;
-    padding: 0px 40px;
-    margin-top: 20px;
-  }
-  .abt1,
-  .abt3,
-  .abt2,
-  .abt4 {
-    justify-self: center;
-    font-size: 18px;
-    padding: 30px;
-    margin-top: 20px;
-    width: 85%;
-  }
+@media (min-width: 768px) and (max-width: 1199px) {
   .tag1,
-  .tag3,
   .tag2,
+  .tag3,
   .tag4 {
-    color: var(--text-color-a);
-    padding: 40px;
-    justify-self: center;
-    font-stretch: ultra-expanded;
-    font-family: "Oswald", sans-serif;
-    font-weight: 450;
+    font-size: 30px;
+  }
+
+  .abt1,
+  .abt2,
+  .abt3,
+  .abt4 {
+    font-size: 1.6vw;
+    padding: 30px;
+    max-height: 30vw;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+  .tag1,
+  .tag2,
+  .tag3,
+  .tag4 {
+    font-size: 6vw;
+    align-self: center;
+    border: none;
   }
   .head {
-    font-size: 60px;
+    display: block;
+    font-size: 8vw;
+  }
+
+  .abt1,
+  .abt2,
+  .abt3,
+  .abt4 {
+    font-size: 20px;
+    padding: 20px;
+    max-height: 40vh;
+    min-width: 50vw;
+    background-image: none;
+    box-shadow: none;
+  }
+
+  .abt_container1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    scroll-snap-align: unset;
+    border: 2px solid white;
+    margin: 20px;
+    text-align: center;
+    border-radius: 10px;
+    height: fit-content;
+    gap: 20px;
+  }
+  .about_block::before {
+    background-image: none;
+  }
+  .abt_container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: fit-content;
+    scroll-snap-align: unset;
+    border: 2px solid white;
+    padding: 50px;
+    margin: 20px;
+    border-radius: 10px;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .abt1,
+  .abt3,
+  .abt2,
+  .abt4,
+  .abt11,
+  .abt31,
+  .abt21,
+  .abt41 {
+    justify-self: center;
+  }
+  .about_block {
+    scroll-snap-type: unset;
+    overflow: hidden;
+    height: fit-content;
+  }
+  .abt11,
+  .abt21,
+  .abt31,
+  .abt41 {
+    object-fit: scale-down;
+    margin: 10px;
+    width: 50vw;
+  }
+}
+
+@media (max-width: 575px) {
+  .about_block::before {
+    background-image: none;
+  }
+  .tag1,
+  .tag2,
+  .tag3,
+  .tag4 {
+    font-size: 6vw;
+    align-self: center;
+    border: none;
+  }
+  .head {
+    display: block;
+    font-size: 8vw;
+    font-weight: 800;
+  }
+  .about_block {
+    scroll-snap-type: unset;
+    overflow: hidden;
+    height: fit-content;
+  }
+  .abt11,
+  .abt21,
+  .abt31,
+  .abt41 {
+    object-fit: scale-down;
+    margin: 10px;
+  }
+
+  .abt1,
+  .abt2,
+  .abt3,
+  .abt4 {
+    font-size: 15px;
+    padding: 20px;
+    max-height: 40vh;
+    min-width: 70vw;
+    background-image: none;
+    box-shadow: none;
+  }
+  .abt_container1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    scroll-snap-align: unset;
+    border: 2px solid white;
+    height: fit-content;
+    margin: 20px;
+    border-radius: 10px;
+    gap: 20px;
+    text-align: center;
+  }
+  .abt_container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    scroll-snap-align: unset;
+    border: 2px solid white;
+    height: fit-content;
+    margin: 20px;
+    border-radius: 10px;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .abt1,
+  .abt3,
+  .abt2,
+  .abt4,
+  .abt11,
+  .abt31,
+  .abt21,
+  .abt41 {
+    justify-self: center;
   }
 }

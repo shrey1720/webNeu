@@ -1,108 +1,420 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import style from "../module/home.module.css";
 import images from "../assets/images";
+import Navbar from "./Navbar";
 import Slider from "./Slider";
+import Footer from "./Footer";
 const Home = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const items = [
+    {
+      text: "mann Lorem ipsum dolor, sit amet consectetur adipisicin Loremipsum dolor sit amet consectetur, adipisicing elit. Quod autem natus quae, debitis quibusdam eum doloribus aut fugiat repellendus",
+      images: images.hacker,
+    },
+    {
+      text: "wow Lorem ipsum dolor, sit amet consectetur adipisicin Loremipsum dolor sit amet consectetur, adipisicing elit. Quod autem natus quae, debitis quibusdam eum doloribus aut fugiat repellendus",
+      images: images.Github,
+    },
+    {
+      text: "hey Lorem ipsum dolor, sit amet consectetur adipisicin Loremipsum dolor sit amet consectetur, adipisicing elit. Quod autem natus quae, debitis quibusdam eum doloribus aut fugiat repellendus",
+      images: images.robot,
+    },
+  ];
+
+  useEffect(() => {
+    if (true) {
+      var settings = {
+        pointDensity: 9,
+        connections: 2,
+        sizeVariation: 0.2,
+        velocity: 0.0003,
+        maxMovement: 50,
+        attractionRange: 300,
+        attractionFactor: 0.08,
+        imgWidth: 14,
+        imgHeight: 12,
+        lineColor: "rgba(255,255,255,0.4)",
+        particleDensity: 0.2,
+        particleChance: 0.2,
+        particleVelocity: 40,
+        particleColor: "#8eddeb",
+        ballcolor: "#2E91A6",
+        particleLength: 50,
+        flashRadius: 20,
+        flashOpacity: 0.8,
+        flashDecay: 0.8,
+      };
+
+      var start = null,
+        delta = 0,
+        lasttimestamp = null;
+
+      var points = [],
+        particles = [];
+
+      var mousePoint = { x: 0, y: 0 };
+
+      var canvas = document.getElementById("canvas"),
+        ctx = canvas.getContext("2d");
+
+      // Resize the canvas to fill browser window dynamically
+      var resizeTimer;
+      window.addEventListener("resize", resizeCanvas, false);
+      function resizeCanvas() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          createPoints();
+          drawFrame();
+        }, 250);
+      }
+      resizeCanvas();
+
+      createPoints();
+
+      document.onmousemove = handleMouseMove;
+
+      window.requestAnimationFrame(animate);
+
+      function createPoints() {
+        points = [];
+        particles = [];
+        for (
+          var x = 0 - 100;
+          x < canvas.width + 100;
+          x = x + 1000 / settings.pointDensity
+        ) {
+          for (
+            var y = 0 - 100;
+            y < canvas.height + 100;
+            y = y + 1000 / settings.pointDensity
+          ) {
+            var px = Math.floor(
+              x + (Math.random() * 1000) / settings.pointDensity
+            );
+            var py = Math.floor(
+              y + (Math.random() * 1000) / settings.pointDensity
+            );
+            var pSizeMod = Math.random() * settings.sizeVariation + 1;
+            var pw = settings.imgWidth * pSizeMod;
+            var ph = settings.imgHeight * pSizeMod;
+            var pAnimOffset = Math.random() * 2 * Math.PI;
+            var p = {
+              x: px,
+              originX: px,
+              y: py,
+              originY: py,
+              w: pw,
+              h: ph,
+              sizeMod: pSizeMod,
+              animOffset: pAnimOffset,
+              attraction: 0,
+              flashOpacity: 0,
+            };
+            points.push(p);
+          }
+        }
+
+        // For each point, find the closest points
+        for (var i = 0; i < points.length; i++) {
+          var closest = [];
+          var p1 = points[i];
+          for (var j = 0; j < points.length; j++) {
+            var p2 = points[j];
+            if (!contains(p2.closest, p1) && p1 !== p2) {
+              var placed = false;
+              for (var k = 0; k < settings.connections; k++) {
+                if (!placed && closest[k] === undefined) {
+                  closest[k] = p2;
+                  placed = true;
+                }
+              }
+
+              for (var k = 0; k < settings.connections; k++) {
+                if (
+                  !placed &&
+                  getDistance(p1, p2) < getDistance(p1, closest[k])
+                ) {
+                  closest[k] = p2;
+                  placed = true;
+                }
+              }
+            }
+          }
+          p1.closest = closest;
+        }
+      }
+
+      function animate(timestamp) {
+        // Calculate frametime
+        if (!start) {
+          start = timestamp;
+          lasttimestamp = timestamp;
+        }
+        var elapsed = timestamp - start,
+          delta = (timestamp - lasttimestamp) / 100;
+        lasttimestamp = timestamp;
+
+        // Move points around
+        for (var i = 0; i < points.length; i++) {
+          var point = points[i];
+
+          var attractionOffset = { x: 0, y: 0 };
+          var distanceToMouse = getDistance(
+            { x: point.originX, y: point.originY },
+            mousePoint
+          );
+          if (distanceToMouse <= settings.attractionRange) {
+            var displacementFactor =
+              ((Math.cos(
+                (distanceToMouse / settings.attractionRange) * Math.PI
+              ) +
+                1) /
+                2) *
+              settings.attractionFactor;
+            attractionOffset.x = displacementFactor * (mousePoint.x - point.x);
+            attractionOffset.y = displacementFactor * (mousePoint.y - point.y);
+          }
+
+          point.x =
+            point.originX +
+            Math.sin(elapsed * settings.velocity + point.animOffset) *
+              settings.maxMovement *
+              point.sizeMod +
+            attractionOffset.x;
+          point.y =
+            point.originY -
+            Math.cos(elapsed * settings.velocity + point.animOffset) *
+              settings.maxMovement *
+              point.sizeMod +
+            attractionOffset.y;
+
+          point.flashOpacity = Math.max(
+            0,
+            point.flashOpacity - settings.flashDecay * delta
+          );
+        }
+
+        // Move particles
+        for (var i = 0; i < particles.length; i++) {
+          var particle = particles[i];
+
+          var origin = points[particle.origin];
+          var target = origin.closest[particle.target];
+
+          var distance = getDistance(
+            { x: origin.x, y: origin.y },
+            { x: target.x, y: target.y }
+          );
+          var direction = {
+            x: (target.x - origin.x) / distance,
+            y: (target.y - origin.y) / distance,
+          };
+
+          particle.traveled += settings.particleVelocity * delta;
+          particle.direction = direction;
+
+          particle.x = origin.x + direction.x * particle.traveled;
+          particle.y = origin.y + direction.y * particle.traveled;
+
+          if (!between(origin, { x: particle.x }, target)) {
+            particles.splice(i, 1);
+            i--;
+          }
+        }
+
+        // Spawn new particles
+        for (var i = 0; i < settings.particleDensity * points.length; i++) {
+          if (Math.random() < settings.particleChance * delta) {
+            var pOriginNum = Math.floor(Math.random() * points.length);
+            var pOrigin = points[pOriginNum];
+            var pTargetNum = Math.floor(Math.random() * pOrigin.closest.length);
+            var px = pOrigin.x;
+            var py = pOrigin.y;
+            var p = {
+              origin: pOriginNum,
+              target: pTargetNum,
+              x: px,
+              y: py,
+              traveled: 0,
+              direction: { x: 0, y: 0 },
+            };
+            particles.push(p);
+            pOrigin.flashOpacity = settings.flashOpacity;
+          }
+        }
+
+        drawFrame();
+
+        window.requestAnimationFrame(animate);
+      }
+
+      function handleMouseMove(event) {
+        mousePoint.x = event.pageX;
+        mousePoint.y = event.pageY;
+      }
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (var i = 0; i < points.length; i++) {
+          drawLines(points[i]);
+        }
+
+        for (var i = 0; i < particles.length; i++) {
+          var particle = particles[i];
+          ctx.moveTo(particle.x, particle.y);
+          ctx.lineTo(
+            particle.x - particle.direction.x * settings.particleLength,
+            particle.y - particle.direction.y * settings.particleLength
+          );
+          ctx.strokeStyle = settings.particleColor;
+          ctx.stroke();
+        }
+
+        for (var i = 0; i < points.length; i++) {
+          var point = points[i];
+          if (point.flashOpacity > 0) {
+            ctx.beginPath();
+            ctx.rect(
+              point.x - settings.flashRadius,
+              point.y - settings.flashRadius,
+              settings.flashRadius * 2,
+              settings.flashRadius * 2
+            );
+            var gradient = ctx.createRadialGradient(
+              point.x,
+              point.y,
+              settings.flashRadius,
+              point.x,
+              point.y,
+              1
+            );
+            gradient.addColorStop(0, "rgba(255, 255, 255, 0)");
+            gradient.addColorStop(
+              1,
+              "rgba(255, 255, 255, " + point.flashOpacity + ")"
+            );
+            ctx.fillStyle = gradient;
+            ctx.fill();
+          }
+
+          // Draw a circle instead of the image
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, point.w / 2, 0, Math.PI * 2, false);
+          ctx.fillStyle = `${settings.ballcolor}`;
+          ctx.fill();
+        }
+      }
+
+      function drawLines(p) {
+        for (var i in p.closest) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.closest[i].x, p.closest[i].y);
+          ctx.strokeStyle = settings.lineColor;
+          ctx.stroke();
+        }
+      }
+
+      // Util functions
+      function getDistance(p1, p2) {
+        return Math.sqrt(Math.pow(p1.x - p2.x, 2) + Math.pow(p1.y - p2.y, 2));
+      }
+
+      function contains(a, obj) {
+        if (a !== undefined) {
+          for (var i = 0; i < a.length; i++) {
+            if (a[i] === obj) {
+              return true;
+            }
+          }
+        }
+        return false;
+      }
+
+      function between(p1, p2, t) {
+        return (p1.x - p2.x) * (p2.x - t.x) > 0;
+      }
+    }
+  }, [true]);
   return (
-    <div className={style.homecon}>
-      {/* <canvas id="canvas" /> */}
-      <div className={style.container_home}>
-        <div className={style.title1} id="title1">
-          <span>Welcome to</span> <br />
-          <b className={style.title2}>Neuralize</b>
-        </div>
-        <div className={style.explore}>
-            {/* <button
-              className={style.button_explore}
-              id="explore"
-              onclick="scrollToImage()"
-            >
-              Explore →
-            </button> */}
-        </div>
-        <div className={style.boy} id="boy">
-          <img
-            src={images.robot}
-            alt="image"
-            className={style.image}
-            id="boy-image"
-          />
-        </div>
-      </div>
-      <div className={style.second_part} id="second-part">
-        <div className={style.image_container} id="second-image">
-          <div className={style.text_overlay}>
-            <p className={style.para_text}>
+    <div className={style.homeOuterDiv}>
+      <canvas id="canvas" className={style.canvas} />
+      <div className={style.secondPart} id="secondPart">
+        <div className={style.imageContainer} id="secondImage">
+          <div className={style.textOverlay}>
+            <p className={style.paraText}>
               mann Lorem ipsum dolor, sit amet consectetur adipisicin Lorem
               ipsum dolor sit amet consectetur, adipisicing elit. Quod autem
               natus quae, debitis quibusdam eum doloribus aut fugiat repellendus
               iusto?..
             </p>
           </div>
-          <img className={style.para_img} src={images.hacker} alt="" />
+          <img className={style.paraImg} src={images.hacker} alt="" />
         </div>
-        <div className={style.text_overlay1}>
-          <div className={style.inside_text}>
+        <div className={style.navbar}>
+          <Navbar />
+        </div>
+
+        <div className={style.textOverlay1}>
+          <div className={style.insideText}>
             <div>
-              <p className={style.para_text}>total user:</p>
+              <p className={style.paraText}>total user:</p>
               <p id="counter1">0</p>
             </div>
-            <div className={style.separator_left} />
+            <div className={style.separatorLeft} />
             <div>
-              <p className={style.para_text}>total visitor:</p>
+              <p className={style.paraText}>total visitor:</p>
               <p id="counter2">0</p>
             </div>
-            <div className={style.separator_right} />
+            <div className={style.separatorRight} />
             <div>
-              <p className={style.para_text}>total members:</p>
+              <p className={style.paraText}>total members:</p>
               <p id="counter3">0</p>
             </div>
           </div>
         </div>
-        <div className={style.slider_home}>
-          <div className={style.slider_content}>
-            <p className={`${style.text_con} ${style.para_text}`}>
-              Your text here Lorem ipsum dolor sit amet consectetur adipisicing
-              elit. Aliquam exercitationem, dolorem inventore suscipit facere
-              laborum, similique aperiam sapiente omnis vitae ad odit. A, alias
-              dolore? Quod repellat ea illo aliquid?
+        <div className={style.sliderHome}>
+          <div className={style.sliderContent}>
+            <p className={`${style.textCon} ${style.paraText}`}>
+              {items[currentIndex].text}
             </p>
 
-            <img src={images.hacker} alt="img" className={style.img_con} />
+            <img
+              src={items[currentIndex].images}
+              alt="img"
+              className={style.imgCon}
+            />
           </div>
-          <div className={style.dots}>
-            {/* <div className={style.dot_container}>
-              <span className={style.dot} onclick="currentSlide(0)">
-                ⦿
-              </span>
-              <span className={style.dot} onclick="currentSlide(1)">
-                ⦿
-              </span>
-              <span className={style.dot} onclick="currentSlide(2)">
-                ⦿
-              </span>
-            </div> */}
+
+          <div className={`${style.dots} `}>
+            <input
+              defaultChecked
+              className={style.sliderInput}
+              type="radio"
+              name="radio"
+              onClick={() => setCurrentIndex(0)}
+            />
+            <input
+              className={style.sliderInput}
+              type="radio"
+              name="radio"
+              onClick={() => setCurrentIndex(1)}
+            />
+            <input
+              className={style.sliderInput}
+              type="radio"
+              name="radio"
+              onClick={() => setCurrentIndex(2)}
+            />
           </div>
         </div>
-        {/* <div className={style.event_slider}>
-          <div className={style.card}>
-            <div className={style.image_container_card}>
-              <img src={images.BGLive} alt="Your Image" className={style.img_con2} />
-            </div>
-            <div className={style.text_container_card}>
-              <p className={`${style.text_con2} ${style.para_text}`}>Your text here</p>
-            </div>
-          </div>
-          <button className={style.prev} onclick="plusSlides(-1)">
-            <span className={style.first}>❮</span>
-            <span className={style.second}> ❮</span>
-          </button>
-          <button className={style.next} onclick="plusSlides(1)">
-            <span className={style.first_n}>❯</span>
-            <span className={style.second_n}>❯</span>
-          </button>
-        </div> */}
+
         <Slider />
+        <Footer />
       </div>
     </div>
   );
