@@ -5,10 +5,13 @@ import styles from "../module/admin.module.css";
 import Events from "./EventPanel";
 import Form from "./AdminEvents";
 import Resources from "./AdminLinks";
-import Teams from "./Team";
+import ResForm from "./UpResources"
+import Teams from "./Adminteam";
+import Approveteam from "./Approveteam";
 
 const Admin = () => {
   const [showNewComponent, setShowNewComponent] = useState(false);
+  const [showNewComponent1, setShowNewComponent1] = useState(false);
   return (
     <div className={styles.outerContainer}>
       <div className={styles.adminContainer}>
@@ -51,6 +54,18 @@ const Admin = () => {
                 Teams
               </NavLink>
             </li>
+            <li className={styles.sidebarItem}>
+              <NavLink
+                className={({ isActive }) =>
+                  isActive
+                    ? `${styles.sidebarLink} ${styles.active}`
+                    : styles.sidebarLink
+                }
+                to="/admin/approve"
+              >
+                ApproveTeam
+              </NavLink>
+            </li>
           </ul>
         </div>
 
@@ -66,8 +81,19 @@ const Admin = () => {
                 )
               }
             />
-            <Route path="/resources" element={<Resources />} />
+            <Route
+              path="/resources"
+
+              element={
+                showNewComponent1 ? (
+                  <ResForm setShowNewComponent1={setShowNewComponent1} />
+                ) : (
+                  <Resources setShowNewComponent1={setShowNewComponent1} />
+                )
+              }
+            />
             <Route path="/teams" element={<Teams />} />
+            <Route path="/approve" element={<Approveteam />} />
             <Route path="/" element={<Navigate replace to="/admin/events" />} />
           </Routes>
         </div>

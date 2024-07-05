@@ -21,7 +21,48 @@
   width: 100%;
   background-image: var(--background-image);
   text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20vh;
   padding: 5rem 0;
+}
+/* Modal Form Container */
+.formModal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  width: 80%;
+
+  border-radius: 8px;
+
+}
+
+/* Form Inputs */
+.formModal input {
+  width: 50%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Submit Button */
+.formModal button {
+  width: 200px;
+  padding: 10px;
+  background-color: #007bff; /* Bootstrap primary color */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.formModal button:hover {
+  background-color: #0056b3; /* Darken button on hover */
 }
 
 .team_members {

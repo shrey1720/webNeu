@@ -1,12 +1,12 @@
 .wrapper {
   background-image: var(--background-image);
   font-family: var(--body);
-  width: 100vw;
-  min-height: 100vh;
   box-sizing: border-box;
   align-items: center;
+  height: 100%;
   justify-content: center;
   display: flex;
+  position: relative;
 }
 .contactForm {
   display: flex;
@@ -19,6 +19,15 @@
 
 .formGroup {
   margin-bottom: 1.25rem;
+}
+.backButton {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  color: white;
+  background-color: transparent;
+  font-size: 50px;
+  border: none;
 }
 
 .formControl,

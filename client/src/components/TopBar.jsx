@@ -52,7 +52,9 @@ const TopBar = () => {
         location.pathname !== "/admin/events" &&
         location.pathname !== "/admin/resources" &&
         location.pathname !==
-          "/admin/teams" &&(
+          "/admin/teams" &&
+        location.pathname !==
+          "/admin/approve" &&(
             <div className={style.navCon}>
               <Navbar />
             </div>

@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import styles from "../module/upresources.module.css";
+import { IoChevronBackCircle } from "react-icons/io5";
 
-const UpResources = () => {
+const UpResources = ({setShowNewComponent1}) => {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [type, setType] = useState("link");
@@ -11,6 +12,10 @@ const UpResources = () => {
   const handleTypeChange = (event) => {
     setType(event.target.value);
   };
+
+    const handleBlankCardClick = () => {
+      setShowNewComponent1((showNewComponent1) => !showNewComponent1);
+    };
 
   const handleFileChange = (event) => {
     setFile(event.target.files[0]);
@@ -23,6 +28,9 @@ const UpResources = () => {
 
   return (
     <div className={styles.wrapper}>
+      <button className={styles.backButton} onClick={handleBlankCardClick}>
+        <IoChevronBackCircle />
+      </button>
       <form
         id="contact-form"
         className={styles.contactForm}

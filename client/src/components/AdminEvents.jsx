@@ -36,6 +36,7 @@ const AdminEvents = ({ setShowNewComponent }) => {
         onSubmit={handleSubmit}
       >
         <div className={styles.formGroup}>
+          <label className={styles.label}>Event Name</label>
           <input
             type="text"
             className={styles.formControl}
@@ -48,7 +49,7 @@ const AdminEvents = ({ setShowNewComponent }) => {
           />
         </div>
         <div className={styles.formGroup}>
-          <label className={styles.label}>Event Type:</label>
+          <label className={styles.label}>Event Type</label>
           <select
             className={styles.formControl}
             value={eventType}
@@ -61,7 +62,7 @@ const AdminEvents = ({ setShowNewComponent }) => {
           </select>
         </div>
         <div className={styles.formGroup}>
-          <label className={styles.label}>Image: </label>
+          <label className={styles.label}>Image </label>
           <input
             type="file"
             className={styles.formControl}
@@ -71,6 +72,7 @@ const AdminEvents = ({ setShowNewComponent }) => {
             accept="image/jpeg, image/png, image/jpg"
           />
         </div>
+        <label className={styles.label}>Event Description</label>
         <textarea
           className={styles.formControl}
           rows={10}
@@ -81,7 +83,7 @@ const AdminEvents = ({ setShowNewComponent }) => {
           onChange={(e) => setDescription(e.target.value)}
         />
         <div className={styles.formGroup}>
-          <label className={styles.label}>Registration Link:</label>
+          <label className={styles.label}>Registration Link</label>
           <input
             type="text"
             className={styles.formControl}
@@ -94,7 +96,7 @@ const AdminEvents = ({ setShowNewComponent }) => {
           />
         </div>
         <div className={styles.formGroup}>
-          <label className={styles.label}>Event Date:</label>
+          <label className={styles.label}>Event Date</label>
           <input
             type="date"
             className={styles.formControl}

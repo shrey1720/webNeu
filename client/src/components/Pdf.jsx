@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import style from "../module/pdf.module.css";
 import pdflogo from "../assets/images/pdficon.jpeg";
-import { FaSearch } from "react-icons/fa";
-import { CiSearch } from "react-icons/ci";
 import { IoSearch } from "react-icons/io5";
 
 const Pdf = () => {

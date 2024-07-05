@@ -52,6 +52,12 @@ textarea::placeholder {
   color: var(--text-color);
   opacity: 1;
 }
+input[type="date"]::-webkit-inner-spin-button,
+input[type="date"]::-webkit-calendar-picker-indicator {
+
+  background-color: #f2f2f2b0; /* Light grey background, attempt to style the picker */
+}
+
 
 .sendButton {
   margin-top: 1rem;

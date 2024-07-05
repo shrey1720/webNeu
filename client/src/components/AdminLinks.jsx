@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import style from "../module/adminlinks.module.css";
 
-const AdminLinks = () => {
+const AdminLinks = ({ setShowNewComponent1 }) => {
+
   const [links, setLinks] = useState([
     {
       title: "Title 1",
@@ -67,49 +68,28 @@ const AdminLinks = () => {
 
   const handleSave = () => {
     let updatedLinks = [...links];
-    if (editingIndex === -2) {
-      updatedLinks.push(editData);
-    } else {
+
+   
       updatedLinks[editingIndex] = editData;
-    }
+
     setLinks(updatedLinks);
     setEditingIndex(-1);
     setEditData({ title: "", description: "", url: "" });
   };
+    const handleBlankCardClick = () => {
+      setShowNewComponent1((showNewComponent1) => !showNewComponent1);
+    };
+
+    const handleDelete = (indexToDelete) => {
+      const filteredLinks = links.filter((_, index) => index !== indexToDelete);
+      setLinks(filteredLinks);
+    };
 
   return (
     <div className={style.body}>
-      <button className={style.btnAdd} onClick={() => handleEditClick(-2)}>
+      <button className={style.btnAdd} onClick={handleBlankCardClick}>
         Add New Link
       </button>
-      {editingIndex === -2 && (
-        <div className={style.element}>
-          <input
-            name="title"
-            value={editData.title}
-            onChange={handleChange}
-            className={style.title}
-            placeholder="Title"
-          />
-          <textarea
-            name="description"
-            value={editData.description}
-            onChange={handleChange}
-            className={style.description}
-            placeholder="Description"
-          />
-          <input
-            name="url"
-            value={editData.url}
-            className={style.urlLink}
-            onChange={handleChange}
-            placeholder="URL"
-          />
-          <button className={style.btns} onClick={handleSave}>
-            Save
-          </button>
-        </div>
-      )}
       {links.map((link, index) => (
         <div key={index} className={style.element}>
           {editingIndex === index ? (
@@ -142,6 +122,12 @@ const AdminLinks = () => {
               <p>{link.description}</p>
               <p>{link.url}</p>
               <button onClick={() => handleEditClick(index)}>Edit</button>
+              <button
+                className={style.btnDelete}
+                onClick={() => handleDelete(index)}
+              >
+                Delete
+              </button>
             </>
           )}
         </div>
