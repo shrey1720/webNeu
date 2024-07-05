@@ -32,7 +32,13 @@
   justify-content: center;
   align-items: center;
 }
+.inside{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 .searchBar {
+  padding: 0.5rem; 
   padding: 0.5rem; 
   font-size: 1rem;
   border: 1px solid gray;
@@ -40,6 +46,7 @@
   margin-right: 1rem;
   outline: none;
   margin: 1rem;
+  width: 70%;
   width: 70%;
   background-color: var(--secondary-color);
 }
@@ -63,6 +70,10 @@
   margin-right: 4rem;
 }
 
+.title{
+  margin-right: 4rem;
+}
+
 /* Responsive styles */
 @media (max-width: 768px) {
   .body {
@@ -76,6 +87,9 @@
   .header {
     font-size: large;
     padding: 1.5rem;
+  }
+  .title{
+    margin-right: 2rem;
   }
   .title{
     margin-right: 2rem;
@@ -96,4 +110,8 @@
 .title{
   margin-right: 1rem;
 }
+  }
+  
+.title{
+  margin-right: 1rem;
 }

@@ -39,6 +39,7 @@ const Pdf = () => {
         <button className={style.toggleButton} onClick={toggleView}>
           {isGridView ? "List View" : "Grid View"}
         </button>
+        
       </div>
       <div className={isGridView ? style.gridContainer : style.listContainer}>
         {filteredItems.map((item, index) => (
@@ -57,6 +58,7 @@ const Pdf = () => {
           </div>
         ))}
       </div>
+    
     </div>
   );
 };
