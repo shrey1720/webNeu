@@ -8,26 +8,29 @@
 }
 
 .element {
-  background-image: var(--background-image);
   padding: 1.5rem;
-  border-radius: 2rem;
+  border-radius: 1rem;
   padding-left: 7rem;
   margin: 1rem;
   width: 38%;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.288);
+  background-color: rgba(245, 245, 245, 0.105);
 }
 
 .gridElement {
-  background-image: var(--background-image);
   padding: 1rem;
   border-radius: 1rem;
   margin: 1rem;
   flex-basis: calc(19%);
+  
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.288);
+  background-color: rgba(245, 245, 245, 0.105);
 }
 
 .header {
   color: var(--text-color);
   text-align: center;
-  padding: 2.5rem;
+  padding: 3rem;
   font-size: x-large;
   font-weight: 600;
   font-family: var(--head);
@@ -71,10 +74,11 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+
 }
 
 .toggleButton {
-  padding: 0.5rem 1rem;
+  padding:0.8rem;
   font-size: 1rem;
   cursor: pointer;
   border: none;
@@ -83,19 +87,28 @@
   border-radius: 0.5rem;
 }
 .searchBar {
-  padding: 0.5rem;
+  width: 100%;
+  padding: 0.5rem; 
   font-size: 1rem;
   border: 1px solid gray;
   border-radius: 4px;
   margin-right: 1rem;
   outline: none;
   margin: 1rem;
-  width: 60%;
   background-color: var(--secondary-color);
 }
 .searchBar:focus {
   border: 1px solid var(--primary-color);
 }
+.inside{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 70%;
+}
+
+
+
 
 @media (max-width: 1024px) {
   .element {
