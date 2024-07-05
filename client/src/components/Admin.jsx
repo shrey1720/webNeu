@@ -1,0 +1,105 @@
+import React, { useState } from "react";
+import { Route, Routes, NavLink, Navigate } from "react-router-dom";
+import styles from "../module/admin.module.css";
+
+import Events from "./EventPanel";
+import Form from "./AdminEvents";
+import Resources from "./AdminLinks";
+import ResForm from "./UpResources"
+import Teams from "./Adminteam";
+import Approveteam from "./Approveteam";
+
+const Admin = () => {
+  const [showNewComponent, setShowNewComponent] = useState(false);
+  const [showNewComponent1, setShowNewComponent1] = useState(false);
+  return (
+    <div className={styles.outerContainer}>
+      <div className={styles.adminContainer}>
+        <div className={styles.sidebar}>
+          <ul className={styles.sidebarList}>
+            <li className={styles.sidebarItem}>
+              <NavLink
+                className={({ isActive }) =>
+                  isActive
+                    ? `${styles.sidebarLink} ${styles.active}`
+                    : styles.sidebarLink
+                }
+                to="/admin/events"
+              >
+                Events
+              </NavLink>
+            </li>
+            <li className={styles.sidebarItem}>
+              <NavLink
+                className={({ isActive }) =>
+                  isActive
+                    ? `${styles.sidebarLink} ${styles.active}`
+                    : styles.sidebarLink
+                }
+                to="/admin/resources"
+              >
+                Resources
+              </NavLink>
+            </li>
+
+            <li className={styles.sidebarItem}>
+              <NavLink
+                className={({ isActive }) =>
+                  isActive
+                    ? `${styles.sidebarLink} ${styles.active}`
+                    : styles.sidebarLink
+                }
+                to="/admin/teams"
+              >
+                Teams
+              </NavLink>
+            </li>
+            <li className={styles.sidebarItem}>
+              <NavLink
+                className={({ isActive }) =>
+                  isActive
+                    ? `${styles.sidebarLink} ${styles.active}`
+                    : styles.sidebarLink
+                }
+                to="/admin/approve"
+              >
+                ApproveTeam
+              </NavLink>
+            </li>
+          </ul>
+        </div>
+
+        <div className={styles.mainContent}>
+          <Routes>
+            <Route
+              path="/events"
+              element={
+                showNewComponent ? (
+                  <Form setShowNewComponent={setShowNewComponent} />
+                ) : (
+                  <Events setShowNewComponent={setShowNewComponent} />
+                )
+              }
+            />
+            <Route
+              path="/resources"
+
+              element={
+                showNewComponent1 ? (
+                  <ResForm setShowNewComponent1={setShowNewComponent1} />
+                ) : (
+                  <Resources setShowNewComponent1={setShowNewComponent1} />
+                )
+              }
+            />
+            <Route path="/teams" element={<Teams />} />
+            <Route path="/approve" element={<Approveteam />} />
+            <Route path="/" element={<Navigate replace to="/admin/events" />} />
+          </Routes>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Admin;

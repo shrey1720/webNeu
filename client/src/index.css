@@ -1,13 +1,52 @@
+@import url("https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&display=swap");
+@font-face {
+  font-family: "Neue Haas Unica";
+  src: url("/src/assets/fonts/NeueHaasUnica-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+ 
+:root {
+  --body: "Neue Haas Unica";
+  --head: "Baskervville";
+  --background-image: linear-gradient(to right, #061e3a, #0d3856, #061e3a);
+
+  /* --primary-color-dark: #21476c;
+  --secondary-color-dark: #061e3a;
+  --text-color-dark: #a2eaff;
+
+  --primary-color-light: #2e91a6;
+  --secondary-color-light: #a2eaff;
+  --text-color-light: #061e3a;
+
+  --primary-color: var(--primary-color-dark);
+  --secondary-color: var(--secondary-color-dark);
+  --text-color: var(--text-color-dark); */
+
+  --primary-color-dark: #051923;
+  --secondary-color-dark: #0077B6;
+  --text-color-dark: #CAF0F8;
+  --primary-color: var(--primary-color-dark);
+  --secondary-color: var(--secondary-color-dark);
+  --text-color: var(--text-color-dark);
+}
+
+[data-theme="light"] {
+  --primary-color: white;
+  --secondary-color: #90E0EF;
+  --text-color: #03045E;
+}
+/* *{
+  transition: all 0.3s ease-in-out;
+} */
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+button:hover {
+  cursor: pointer;
+  border: none;
+  background: transparent;
 }
