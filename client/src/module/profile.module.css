@@ -9,6 +9,7 @@
   border-style: solid;
   color: var(--text-color);
   position: relative;
+  padding-top: 60px;
 }
 
 .closeButton {
@@ -243,6 +244,7 @@
   max-height: 100vh;
   padding: 1em;
 }
+
 
 @media screen and (max-width: 768px) {
   .wrapper {

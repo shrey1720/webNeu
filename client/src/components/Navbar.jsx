@@ -1,20 +1,12 @@
-import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import style from "../module/navbar.module.css";
 
 const Navbar = () => {
+  const location = useLocation();
   const [activeMainIndex, setActiveMainIndex] = useState(null);
   const [activeResourceIndex, setActiveResourceIndex] = useState(null);
-
-  const handleMainClick = (index) => {
-    setActiveMainIndex(index);
-    setActiveResourceIndex(null);
-  };
-
-  const handleResourceClick = (index) => {
-    setActiveResourceIndex(index);
-    setActiveMainIndex(null);
-  };
+  const [isChecked, setIsChecked] = useState(false);
 
   const navItems = [
     { path: "/events", label: "Events" },
@@ -28,6 +20,30 @@ const Navbar = () => {
     { path: "/resources/pdf", label: "PDFs" },
   ];
 
+  useEffect(() => {
+    const currentPath = location.pathname;
+    const mainIndex = navItems.findIndex((item) => item.path === currentPath);
+    const resourceIndex = resourcesItems.findIndex(
+      (item) => item.path === currentPath
+    );
+
+    if (mainIndex !== -1) {
+      setActiveMainIndex(mainIndex);
+      setActiveResourceIndex(null);
+    } else if (resourceIndex !== -1) {
+      setActiveResourceIndex(resourceIndex);
+      setActiveMainIndex(null);
+      setIsChecked(true);
+    } else {
+      setActiveMainIndex(null);
+      setActiveResourceIndex(null);
+    }
+  }, [location.pathname, navItems, resourcesItems]);
+
+  const handleCheckboxChange = () => {
+    setIsChecked(!isChecked);
+  };
+
   return (
     <div className={style.container}>
       <div className={style.tab}>
@@ -36,6 +52,8 @@ const Navbar = () => {
           name="acc"
           id="chck"
           className={style.accordianInput}
+          checked={isChecked}
+          onChange={handleCheckboxChange}
         />
         <label className={style.tabLabel} htmlFor="chck">
           Resources
@@ -48,7 +66,7 @@ const Navbar = () => {
                   className={`${style.element} ${
                     activeResourceIndex === index ? style.active : ""
                   }`}
-                  onClick={() => handleResourceClick(index)}
+                  onClick={() => setActiveResourceIndex(index)}
                 >
                   {item.label}
                 </li>
@@ -64,7 +82,7 @@ const Navbar = () => {
               className={`${style.element} ${
                 activeMainIndex === index ? style.active : ""
               }`}
-              onClick={() => handleMainClick(index)}
+              onClick={() => setActiveMainIndex(index)}
             >
               {item.label}
             </li>

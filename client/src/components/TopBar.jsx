@@ -4,13 +4,13 @@ import images from "../assets/images";
 import { FaCircleUser } from "react-icons/fa6";
 import { FaSignInAlt } from "react-icons/fa";
 import Profile from "./Profile";
-import { Link,useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 
 const TopBar = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const location = useLocation();
+  const location = useLocation();
 
   useEffect(() => {
     // const user = localStorage.getItem("user");
@@ -72,18 +72,19 @@ const TopBar = () => {
         </label>
 
         {isLoggedIn ? (
-          <FaCircleUser
-            color="white"
-            className={style.profile}
-            onClick={toggleProfileModal}
-          />
+          <Link to="/profile">
+            <FaCircleUser
+              color="white"
+              className={style.profile}
+              onClick={toggleProfileModal}
+            />
+          </Link>
         ) : (
           <Link to="/auth/login">
             <FaSignInAlt color="white" className={style.profile} />
           </Link>
         )}
       </div>
-      {isProfileOpen && <Profile onClose={toggleProfileModal} />}
     </div>
   );
 };

@@ -1,13 +1,14 @@
 import React from "react";
 import styles from "../module/profile.module.css";
 import images from "../assets/images";
+import { Link } from "react-router-dom";
 
-const Profile = ({ onClose }) => {
+const Profile = () => {
   return (
     <div className={styles.container}>
-      <button className={styles.closeButton} onClick={onClose}>
-        &times;
-      </button>
+      <Link to="/">
+        <button className={styles.closeButton}>&times;</button>
+      </Link>
       <div className={styles.wrapper}>
         <div className={styles.avatarUpload}>
           <div className={styles.avatarEdit}>
@@ -41,7 +42,7 @@ const Profile = ({ onClose }) => {
         <div className={styles.tabs}>
           <div className={styles.tab}>
             <input
-              type="radio"
+              type="checkbox"
               name="accordion"
               id="chck1"
               className={styles.accordianInput}
@@ -68,7 +69,7 @@ const Profile = ({ onClose }) => {
           </div>
           <div className={styles.tab}>
             <input
-              type="radio"
+              type="checkbox"
               name="accordion"
               id="chck2"
               className={styles.accordianInput}
@@ -119,6 +120,7 @@ const Profile = ({ onClose }) => {
           <button className={styles.button} type="submit">
             Save
           </button>
+          <button className={`${styles.button}`}>Delete Account</button>
           <button className={styles.button}>Logout</button>
         </div>
       </div>

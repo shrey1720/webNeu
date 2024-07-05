@@ -5,7 +5,6 @@ import Team from "./components/Team";
 import About from "./components/About";
 import Events from "./components/Events";
 import PrevEvents from "./components/PrevEvents";
-import Signup from "./components/Signup";
 import Login from "./components/Login";
 import LendingPage from "./components/LendingPage";
 import Admin from "./components/Admin";
@@ -23,7 +22,6 @@ function App() {
           <Route path="/" element={<LendingPage />} />
           <Route path="/home" element={<Home />} />
           <Route path="/auth/login" element={<Login />} />
-          <Route path="/auth/register" element={<Signup />} />
           <Route path="/events" element={<Events />} />
           <Route path="/events/previous" element={<PrevEvents />} />
           <Route path="/about" element={<About />} />
@@ -32,7 +30,7 @@ function App() {
           <Route path="/admin/*" element={<Admin />} />
           <Route path="/resources/link" element={<Links />} />
           <Route path="/resources/pdf" element={<Pdf />} />
-        <Route path="/profile" element={<Profile />} />
+          <Route path="/profile" element={<Profile />} />
         </Routes>
         <TopBar />
       </div>
