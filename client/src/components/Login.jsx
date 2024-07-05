@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import style from "../module/auth.module.css";
 import { Link } from "react-router-dom";
-import { IoMdEye } from "react-icons/io";
-import { IoEyeOff } from "react-icons/io5";
 import { IoLogoLinkedin } from "react-icons/io";
 import { ImGoogle2 } from "react-icons/im";
 import { FaSquareGithub } from "react-icons/fa6";
@@ -21,41 +19,10 @@ const Login = () => {
           <div className={style.closeBtn}>&times;</div>
         </Link>
         <form>
-          <h2>Login</h2>
-          <div className={style.inputField}>
-            <input type="text" required />
-            <label>Enter your email</label>
-          </div>
-          <div className={style.inputField}>
-            <input
-              type={showPassword ? "text" : "password"}
-              required
-              onCopy={(e) => e.preventDefault()}
-              onPaste={(e) => e.preventDefault()}
-            />
-            <label>Enter your password</label>
-            <span
-              onClick={togglePasswordVisibility}
-              className={style.eyeIcon}
-              style={{
-                position: "absolute",
-                right: "10px",
-                top: "70%",
-                transform: "translateY(-50%)",
-                cursor: "pointer",
-              }}
-            >
-              {!showPassword ? (
-                <IoMdEye color="a2eaff" size={30} />
-              ) : (
-                <IoEyeOff color="a2eaff" size={30} />
-              )}
-            </span>
-          </div>
-          <div className={style.forget}>
-            <a href="./Home.jsx">Forgot password?</a>
-          </div>
-          <button type="submit">Log In</button>
+          <button type="submit" className={style.googleButton}>
+            <ImGoogle2 size={20} className={style.googleIcon} />
+            <span>Log In with Google</span>
+          </button>
         </form>
         <div className={style.line}></div>
 
@@ -64,17 +31,8 @@ const Login = () => {
             <IoLogoLinkedin size={35} />
           </Link>
           <Link to="/" target="_blank" className={style.socialIcon}>
-            <ImGoogle2 size={35} />
-          </Link>
-          <Link to="/" target="_blank" className={style.socialIcon}>
             <FaSquareGithub size={35} />
           </Link>
-        </div>
-        <div className={style.register}>
-          <p>
-            Don't have an account?
-            <Link to="/auth/register">&nbsp;Register</Link>
-          </p>
         </div>
       </div>
     </div>
