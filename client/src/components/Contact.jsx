@@ -9,7 +9,7 @@ import { FaSquareGithub } from "react-icons/fa6";
 const Contact = () => {
   return (
     <section id="contact" className={style.contactBody}>
-      <h1 className={style.sectionHeader}>Contact</h1>
+      <h1 className={style.sectionHeader}>Contact1</h1>
       <div className={style.contactWrapper}>
         <form id="contact-form" className={style.contactForm}>
           <div className={style.formGroup}>
