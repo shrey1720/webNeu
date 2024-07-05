@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import style from "../module/links.module.css";
 
+import { IoSearch } from "react-icons/io5";
 const Links = () => {
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -62,14 +63,16 @@ const Links = () => {
   return (
     <div className={style.body}>
       <div className={style.header}>
-        <div>LINKS!</div>
-        <input
+        
+       <div className={style.inside}><div className={style.title}>LINKS!</div> <input
           type="text"
           className={style.searchBar}
           placeholder="    Search..."
           value={searchQuery}
           onChange={handleSearchChange}
         />
+        <IoSearch  className={style.searchIcon}/>
+        </div>
       </div>
       {filteredLinks.map((link, index) => (
         <div key={index} className={style.element}>
