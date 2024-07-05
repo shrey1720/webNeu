@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import style from "../module/pdf.module.css";
 import pdflogo from "../assets/images/pdficon.jpeg";
+import { FaSearch } from "react-icons/fa";
+import { CiSearch } from "react-icons/ci";
+import { IoSearch } from "react-icons/io5";
 
 const Pdf = () => {
   const [isGridView, setIsGridView] = useState(false);
@@ -23,13 +26,16 @@ const Pdf = () => {
     <div className={style.body}>
       <div className={style.header}>
         <div>PDF</div>
-        <input
-          type="text"
-          className={style.searchBar}
-          placeholder="    Search..."
-          value={searchQuery}
-          onChange={handleSearchChange}
-        />
+        <div className={style.inside}>
+          <input
+            type="text"
+            className={style.searchBar}
+            placeholder="Search..."
+            value={searchQuery}
+            onChange={handleSearchChange}
+          />
+          <IoSearch className={style.searchIcon} />
+        </div>
         <button className={style.toggleButton} onClick={toggleView}>
           {isGridView ? "List View" : "Grid View"}
         </button>

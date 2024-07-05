@@ -44,14 +44,19 @@ const TopBar = () => {
 
   return (
     <div className={style.topbarContainer}>
-      <Link to="/">
+      <Link to="/home">
         <img src={images.Logo_color} alt="" className={style.webLogo} />
       </Link>
-      {location.pathname !== "/" && ( 
-        <div className={style.navCon}>
-          <Navbar />
-        </div>
-      )}
+      {location.pathname !== "/" &&
+        location.pathname !== "/home" &&
+        location.pathname !== "/admin/events" &&
+        location.pathname !== "/admin/resources" &&
+        location.pathname !==
+          "/admin/teams" &&(
+            <div className={style.navCon}>
+              <Navbar />
+            </div>
+          )}
       <div className={style.rightComponent}>
         <label className={style.uiswitch}>
           <input

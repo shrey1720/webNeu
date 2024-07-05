@@ -79,7 +79,9 @@ const teamMembers = [
 const Team = () => {
   return (
     <div className={style.teamContainer}>
-      <div className={style.teamTitle}>OUR TEAM</div>
+      <div className={style.teamTitle}>
+        <span className={style.visibility}>OUR TEAM</span>
+      </div>
       <div className={style.teamMembers}>
         {teamMembers.map((member, index) => (
           <div className={style.profileCard} key={index}>

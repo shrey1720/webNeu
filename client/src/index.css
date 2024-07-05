@@ -23,18 +23,18 @@
   --secondary-color: var(--secondary-color-dark);
   --text-color: var(--text-color-dark); */
 
-  --primary-color-dark: #21476c;
-  --secondary-color-dark: #061e3a;
-  --text-color-dark: #a2eaff;
+  --primary-color-dark: #051923;
+  --secondary-color-dark: #0077B6;
+  --text-color-dark: #CAF0F8;
   --primary-color: var(--primary-color-dark);
   --secondary-color: var(--secondary-color-dark);
   --text-color: var(--text-color-dark);
 }
 
 [data-theme="light"] {
-  --primary-color: #2e91a6;
-  --secondary-color: #a2eaff;
-  --text-color: #061e3a;
+  --primary-color: white;
+  --secondary-color: #90E0EF;
+  --text-color: #03045E;
 }
 /* *{
   transition: all 0.3s ease-in-out;
@@ -44,4 +44,11 @@ body {
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+button:hover {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  
 }

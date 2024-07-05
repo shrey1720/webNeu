@@ -32,6 +32,9 @@
   padding: 0 2.5rem;
   color: var(--secondary-color-t);
 }
+.addNew{
+  font-size: 50px;
+}
 
 .profile_card {
   width: 220px;

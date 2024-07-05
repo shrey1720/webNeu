@@ -12,6 +12,8 @@ import Admin from "./components/Admin";
 import TopBar from "./components/TopBar";
 import Links from "./components/Links";
 import Pdf from "./components/Pdf";
+import Profile from "./components/Profile";
+import Home from "./components/Home";
 
 function App() {
   return (
@@ -19,6 +21,7 @@ function App() {
       <div>
         <Routes>
           <Route path="/" element={<LendingPage />} />
+          <Route path="/home" element={<Home />} />
           <Route path="/auth/login" element={<Login />} />
           <Route path="/auth/register" element={<Signup />} />
           <Route path="/events" element={<Events />} />
@@ -29,6 +32,7 @@ function App() {
           <Route path="/admin/*" element={<Admin />} />
           <Route path="/resources/link" element={<Links />} />
           <Route path="/resources/pdf" element={<Pdf />} />
+        <Route path="/profile" element={<Profile />} />
         </Routes>
         <TopBar />
       </div>

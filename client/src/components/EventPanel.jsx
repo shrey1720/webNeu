@@ -56,7 +56,7 @@ const EventPanel = ({ setShowNewComponent }) => {
           onClick={handleBlankCardClick}
         >
           <h3 className={style.addNew}>
-            Add New <IoMdAddCircle />
+             <IoMdAddCircle />
           </h3>
         </div>
         {teamMembers.map((member, index) => (
