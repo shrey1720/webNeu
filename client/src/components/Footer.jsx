@@ -14,7 +14,6 @@ const Footer = () => {
         <div className={style.footerContainer}>
           <div className={style.footerSection}>
             <div className={style.footerHeader}>CONNECT WITH US</div>
-            <div className={style.footerItem}>+91 9898123</div>
             <div className={style.footerItem}>xyz.nueralise@gmail.com</div>
           </div>
           <div className={style.footerSection}>
@@ -79,8 +78,7 @@ const Footer = () => {
         </div>
       </div>
       <div className={style.footerCredits}>
-        <p className="">© website handled by</p>
-        <p className={style.footerCreditsLink}>WEB TEAM'24</p>
+        © website handled by WEB TEAM'24
       </div>
     </footer>
   );

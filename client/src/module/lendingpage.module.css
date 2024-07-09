@@ -57,14 +57,11 @@ canvas {
   align-content: center;
   overflow-y: hidden;
   overflow-x: visible;
-  /* position: fixed; */
   border-radius: 20px;
   font-family: var(--head);
   padding: 1em;
   grid-area: title1;
 
-  /* top: calc(50% - 9em);
-  left: calc(25% - 6em); */
 }
 .title1 span {
   font-size: 60px;
@@ -102,12 +99,7 @@ canvas {
   grid-area: explore;
   align-self: start;
 }
-.explore button {
-  background-color: var(--button-bg-color);
-  color: var(--text-color);
-  border: 2px solid #8eddeb;
-  box-shadow: -1px 1px 6px #8eddeb85, 2px 2px 20px #edfcff57;
-}
+
 
 .boy {
   grid-area: boy;

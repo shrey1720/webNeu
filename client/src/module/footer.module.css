@@ -1,5 +1,5 @@
 .footer {
-  background-image: var(--background-image);
+  background-color: var(--secondary-color);
   font-family: var(--body);
   width: 100vw;
   display: flex;
@@ -78,7 +78,7 @@
 }
 
 .footerLogoMain {
-  padding: 3rem;
+  padding: 5rem;
 }
 
 .footerText {
@@ -143,13 +143,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  padding: 0.5rem;
-}
-
-.footerCreditsLink {
-  padding-left: 0.25rem;
-  font-weight: bold;
+  width: auto;
+  padding: 1rem;
 }
 
 @media (max-width: 768px) {
@@ -163,6 +158,9 @@
 
   .footerLogoMain {
     display: none;
+  }
+  .socialIcon:hover {
+    transform: translateY(0) scale(0);
   }
 
   .footerHeader {
@@ -190,12 +188,8 @@
   }
 
   .footerCredits {
-    flex-direction: column;
     padding: 1rem;
-  }
 
-  .footerCreditsLink {
-    margin-top: 0.25rem;
   }
 }
 @media (max-width: 400px) {

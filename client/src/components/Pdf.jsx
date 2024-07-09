@@ -2,10 +2,13 @@ import React, { useState } from "react";
 import style from "../module/pdf.module.css";
 import pdflogo from "../assets/images/pdficon.jpeg";
 import { IoSearch } from "react-icons/io5";
+import DropdownMenu from "./DropdownMenu";
+import Button from "./Button";
 
 const Pdf = () => {
   const [isGridView, setIsGridView] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [filteredItems, setFilteredItems] = useState([]);
 
   const toggleView = () => {
     setIsGridView(!isGridView);
@@ -15,15 +18,19 @@ const Pdf = () => {
     setSearchQuery(e.target.value);
   };
 
+  const handleSearchClick = () => {
+    const newFilteredItems = pdfItems.filter((item) =>
+      item.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+    setFilteredItems(newFilteredItems);
+  };
+
   const pdfItems = Array.from({ length: 9 }, (_, index) => `Pdf${index + 1}`);
-  const filteredItems = pdfItems.filter((item) =>
-    item.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const displayedItems = filteredItems.length > 0 ? filteredItems : pdfItems;
 
   return (
     <div className={style.body}>
       <div className={style.header}>
-        <div>PDF</div>
         <div className={style.inside}>
           <input
             type="text"
@@ -32,15 +39,17 @@ const Pdf = () => {
             value={searchQuery}
             onChange={handleSearchChange}
           />
-          <IoSearch className={style.searchIcon} />
+          <IoSearch className={style.searchIcon} onClick={handleSearchClick} />
         </div>
-        <button className={style.toggleButton} onClick={toggleView}>
-          {isGridView ? "List View" : "Grid View"}
-        </button>
-        
+        <div>
+          <DropdownMenu />
+        </div>
+        <div onClick={toggleView}>
+          <Button>{isGridView ? "List" : "Grid"}</Button>
+        </div>
       </div>
       <div className={isGridView ? style.gridContainer : style.listContainer}>
-        {filteredItems.map((item, index) => (
+        {displayedItems.map((item, index) => (
           <div
             key={index}
             className={isGridView ? style.gridElement : style.element}
@@ -56,7 +65,6 @@ const Pdf = () => {
           </div>
         ))}
       </div>
-    
     </div>
   );
 };

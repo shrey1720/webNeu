@@ -2,11 +2,14 @@ import React from "react";
 import style from "../module/event.module.css";
 import images from "../assets/images";
 import { Link } from "react-router-dom";
+import Button from "./Button";
 
 const Events = () => {
   return (
     <div className={style.outerDiv}>
-      <div className={style.head}>Events</div>
+      <div className="teamTitle">
+        <span className="visibility">Events</span>
+      </div>
       <div className={style.secondOuter}>
         <div className={style.upcome}>
           <span className={style.utitle}>Upcoming Events</span>
@@ -35,7 +38,9 @@ const Events = () => {
                   itaque ratione laudantium placeat. Sint.
                 </p>
                 <div className={style.bot}>
-                  <button className={style.regBtn}>Register</button>
+                  <div className={style.regBtn}>
+                    <Button>Register</Button>
+                  </div>
                   <div>12:36:54</div>
                 </div>
               </div>
@@ -74,7 +79,9 @@ const Events = () => {
                   itaque ratione laudantium placeat. Sint.
                 </p>
                 <div className={style.bot}>
-                  <button className={style.regBtn}>Register</button>
+                  <div className={style.regBtn}>
+                    <Button>Register</Button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -85,15 +92,15 @@ const Events = () => {
           </div>
         </div>
 
-        <div className={style.previous}>
-          <span className={style.tit}>Previous Events</span>
-          <Link to="/events/previous">
+        <Link to="/events/previous" className={style.linkin}>
+          <div className={style.previous}>
+            <span className={style.tit}>Previous Events</span>
             <button className={style.next}>
               <span className={style.first_n}>❯</span>
               <span className={style.second_n}>❯</span>
             </button>
-          </Link>
-        </div>
+          </div>
+        </Link>
       </div>
     </div>
   );

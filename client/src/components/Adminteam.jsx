@@ -3,7 +3,7 @@ import style from "../module/eventpanel.module.css";
 import images from "../assets/images";
 import { IoMdAddCircle } from "react-icons/io";
 import { MdDeleteOutline } from "react-icons/md";
-
+import Button from "./Button";
 
 const Adminteam = () => {
   const [teamMembers, setTeamMembers] = useState([
@@ -46,16 +46,16 @@ const Adminteam = () => {
   const [isAddingNewMember, setIsAddingNewMember] = useState(false);
 
   const handleBlankCardClick = () => {
-    setIsAddingNewMember((isAddingNewMember)=>!isAddingNewMember);
+    setIsAddingNewMember((isAddingNewMember) => !isAddingNewMember);
   };
 
   const handleAddNewMember = (event) => {
     event.preventDefault();
-    const { name, role, img } = event.target.elements; 
+    const { name, role, img } = event.target.elements;
     const newMember = {
       name: name.value,
       role: role.value,
-      img: img.value, 
+      img: img.value,
     };
     setTeamMembers([...teamMembers, newMember]);
     setIsAddingNewMember(false);
@@ -68,7 +68,9 @@ const Adminteam = () => {
           <input name="name" placeholder="Name" required />
           <input name="role" placeholder="Role" required />
           <input type="file" name="img" accept="image/*" required />
-          <button type="submit">Save</button>
+          <div type="submit">
+            <Button>Save</Button>
+          </div>
         </form>
       )}
       <div className={style.team_members}>

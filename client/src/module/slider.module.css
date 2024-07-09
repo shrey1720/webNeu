@@ -14,10 +14,9 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
 
   object-fit: contain;
-  padding: 2em;
   margin-bottom: 15vh;
   grid-area: event-slider;
-  width: 80vw;
+  width: 90vw;
   height: 80vh;
 }
 
@@ -132,7 +131,7 @@
 }
 
 .card:hover .imageContainerCard img {
-  transform: translateY(-50%);
+  transform: translateY(-55%);
 
   box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.663);
 }
@@ -181,9 +180,9 @@
 }
 @media (max-width: 575px) {
   .eventSlider {
-    width: 100vw;
-    height: 50vh;
-
+    width: 90vw;
+    height: 70vh;
+    padding: 4px;
     font-size: 2vw;
   }
   .card {
@@ -191,6 +190,11 @@
     transform: translateY(30%);
   }
 
+  .card .imageContainerCard img:hover {
+    transform: translateY(-50%);
+
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.663);
+  }
   .card .imageContainerCard img {
     transform: translateY(-50%);
 

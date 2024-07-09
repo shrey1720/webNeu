@@ -1,21 +1,4 @@
-:root {
-  --button-bg-color: #8eddeb50;
-  --text-color-home: #a2eaff;
-  --color1: #0d3856;
-  --color2: #031a3f;
 
-  --glassmorph-color1: #1c5b8773;
-  --glassmorph-color2: rgba(31, 38, 135, 0.37);
-
-  --primary-color-dark: #061e3a;
-  --secondary-color-dark: #21476c;
-
-  --primary-color-light: #a2eaff;
-  --secondary-color-light: #2e91a6;
-
-  --primary-color-home: var(--primary-color-dark);
-  --secondary-color-home: var(--secondary-color-dark);
-}
 .homeOuterDiv {
   width: 100vw;
   height: 100vh;
@@ -34,7 +17,8 @@
 
 .secondPart {
   display: flex;
-  background-color: var(--primary-color-home);
+  background-color: var(--primary-color);
+  color: var(--text-color);
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
@@ -45,7 +29,7 @@
 
 .imageContainer {
   position: relative;
-  width: 70vw;
+  width: 80vw;
   height: 70vh;
   margin-top: 15vh;
 
@@ -59,12 +43,12 @@
   background-size: cover;
   background-attachment: fixed;
   display: grid;
-  grid-template-columns: 0.5fr 3fr 0.5fr 0.5fr;
+  grid-template-columns: 0.5fr 3fr  0.5fr;
   grid-template-rows: 1fr 1fr 1fr;
   grid-template-areas:
-    " . . . ."
-    ". intro . boy "
-    ". . . .";
+    " . .  ."
+    ". intro  boy "
+    ". .  .";
   align-items: center;
   justify-content: center;
 }
@@ -72,8 +56,7 @@
 .textOverlay {
   position: absolute;
   font-size: 20px;
-  color: var(--text-color-home);
-  padding: 20px;
+  color: var(--text-color);
   border-radius: 1em;
   max-width: 100%;
   text-align: center;
@@ -92,7 +75,7 @@
 }
 
 .textOverlay1 {
-  color: var(--text-color-home);
+  color: var(--text-color);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -100,7 +83,7 @@
   text-align: center;
   width: 80vw;
   justify-self: center;
-  margin: 20em 0;
+  margin: 30vh 0;
 }
 
 .textOverlay1 p {
@@ -115,7 +98,6 @@
   flex-direction: row;
   justify-content: space-around;
   align-items: center;
-
   background: var(--glassmorph-color1);
   box-shadow: 0 8px 32px 0 var(--glassmorph-color2);
   backdrop-filter: blur(11px);
@@ -162,21 +144,22 @@
   align-self: center;
   align-content: center;
   align-items: center;
-  background-color: #edfcff0e;
+  background: var(--glassmorph-color1);
+  box-shadow: 0 8px 32px 0 var(--glassmorph-color2);
   backdrop-filter: blur(10px);
   border-radius: 5px;
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.21);
-  padding: 2em;
   border-radius: 1em;
   grid-area: home-slider;
   width: 80vw;
-  height: 80vh;
+  height: 70vh;
+  box-sizing: border-box;
+  padding: 1em;
   margin-bottom: 20em;
 }
 
 .textCon {
   grid-area: text-con;
-  color: var(--text-color-home);
+  color: var(--text-color);
   text-align: center;
   justify-content: center;
   align-items: center;
@@ -240,6 +223,9 @@
     width: 80vw;
     height: 80vh;
   }
+  .textOverlay {
+    font-size: 1.4vw;
+  }
 }
 
 @media (min-width: 768px) and (max-width: 1199px) {
@@ -256,6 +242,9 @@
   }
   .paraImg {
     width: 20em;
+  }
+  .textOverlay {
+    font-size: 1.8vw;
   }
 }
 
@@ -301,6 +290,9 @@
     left: -3px;
     top: -2px;
   }
+  .textOverlay {
+    font-size: 2.5vw;
+  }
 }
 @media (max-width: 575px) {
   .imageContainer {
@@ -317,14 +309,15 @@
   .insideText {
     font-size: 13px;
     height: fit-content;
-    width: 40vw;
+    box-sizing: border-box;
+    width: 50vw;
     justify-content: space-around;
     gap: 40px;
     padding: 10px;
     flex-direction: column;
   }
   .sliderHome {
-    width: 95vw;
+    width: 90vw;
     height: auto;
     padding: auto;
     font-size: 15px;
@@ -334,6 +327,7 @@
       "slide-content"
       "dots";
   }
+
   .dots {
     flex-direction: row;
   }
@@ -371,6 +365,10 @@
   .separatorRight {
     display: none;
   }
+  .textOverlay{
+    font-size: 3vw;
+    padding: 1em;
+  }
 }
 
 .sliderInput {
@@ -388,8 +386,8 @@
     inset hsla(0, 0%, 0%, 0.5) 0 0 0 1px;
   background-color: hsla(0, 0%, 0%, 0.2);
   background-image: -webkit-radial-gradient(
-    hsla(200, 100%, 90%, 1) 0%,
-    rgb(0, 217, 255) 15%,
+   var(--text-color) 0%,
+    var(--text-color) 15%,
     hsla(200, 100%, 60%, 0.3) 28%,
     hsla(200, 100%, 30%, 0) 70%
   );

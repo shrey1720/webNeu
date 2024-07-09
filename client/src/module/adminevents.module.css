@@ -1,5 +1,5 @@
 .wrapper {
-  background-color: var(--secondary-color-dark);
+background-image: var(--background-image);
   font-family: var(--body);
   box-sizing: border-box;
   align-items: center;
@@ -62,19 +62,14 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .sendButton {
   margin-top: 1rem;
   width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   overflow: hidden;
-  transition: all 0.2s ease-in-out;
-  background-color: var(--primary-color);
   color: var(--text-color);
-  border: 2px solid;
   cursor: pointer;
-  border-radius: 1rem;
 }
-.sendButton:hover {
-  background-color: var(--secondary-color);
-  border: 2px solid;
-  color: var(--text-color);
-}
+
 
 .label {
   font-size: 1rem;

@@ -3,6 +3,7 @@ import style from "../module/pdf.module.css";
 import pdflogo from "../assets/images/pdficon.jpeg";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { ImCross } from "react-icons/im";
+import Button from "./Button";
 const ApproveTeam = () => {
   const [isGridView, setIsGridView] = useState(false);
 
@@ -10,17 +11,14 @@ const ApproveTeam = () => {
     setIsGridView(!isGridView);
   };
 
-
-
   const pdfItems = Array.from({ length: 9 }, (_, index) => `Pdf${index + 1}`);
-
 
   return (
     <div className={style.body}>
       <div className={style.header}>
-        <button className={style.toggleButton} onClick={toggleView}>
-          {isGridView ? "List View" : "Grid View"}
-        </button>
+        <div onClick={toggleView}>
+          <Button>{isGridView ? "List" : "Grid"}</Button>
+        </div>
       </div>
       <div className={isGridView ? style.gridContainer : style.listContainer}>
         {pdfItems.map((item, index) => (
@@ -36,8 +34,8 @@ const ApproveTeam = () => {
               />
               <div className={style.texts}>{item}</div>
               <div className={style.logo}>
-                <IoMdCheckmarkCircleOutline  />
-                <ImCross/>
+                <IoMdCheckmarkCircleOutline />
+                <ImCross />
               </div>
             </div>
           </div>

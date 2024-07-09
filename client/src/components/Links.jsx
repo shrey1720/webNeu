@@ -1,12 +1,26 @@
 import React, { useState } from "react";
 import style from "../module/links.module.css";
-
+import DropdownMenu from "./DropdownMenu";
 import { IoSearch } from "react-icons/io5";
+import Button from "./Button";
+
 const Links = () => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [filteredLinks, setFilteredLinks] = useState([]);
+  const [isSearching, setIsSearching] = useState(false);
 
   const handleSearchChange = (e) => {
     setSearchQuery(e.target.value);
+  };
+
+  const handleSearchClick = () => {
+    const newFilteredLinks = links.filter(
+      (link) =>
+        link.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        link.description.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+    setFilteredLinks(newFilteredLinks);
+    setIsSearching(true);
   };
 
   const links = [
@@ -54,39 +68,44 @@ const Links = () => {
     },
   ];
 
-  const filteredLinks = links.filter(
-    (link) =>
-      link.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      link.description.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const displayedLinks = isSearching ? filteredLinks : links;
 
   return (
     <div className={style.body}>
       <div className={style.header}>
         <div className={style.inside}>
-          <div className={style.title}>LINKS!</div>{" "}
-          <input
-            type="text"
-            className={style.searchBar}
-            placeholder="    Search..."
-            value={searchQuery}
-            onChange={handleSearchChange}
-          />
-          <IoSearch className={style.searchIcon} />
+          <div className={style.title}>
+            {/* <DropdownMenu /> */}
+          </div>
+          <div className={style.search}>
+            <input
+              type="text"
+              className={style.searchBar}
+              placeholder="Search..."
+              value={searchQuery}
+              onChange={handleSearchChange}
+            />
+            <IoSearch
+              className={style.searchIcon}
+              onClick={handleSearchClick}
+            />
+             <DropdownMenu />
+          </div>
         </div>
       </div>
-      {filteredLinks.map((link, index) => (
-        <div key={index} className={style.element}>
-          <h3>{link.title}</h3>
-          <p>{link.description}</p>
-          <button
-            className={style.btns}
-            onClick={() => (window.location.href = link.url)}
-          >
-            Explore now
-          </button>
-        </div>
-      ))}
+      <div className={style.parent}>
+        {displayedLinks.map((link, index) => (
+          <div key={index} className={style.element}>
+            <h3>{link.title}</h3>
+            <p>{link.description}</p>
+         <Button>
+
+              Explore now
+         </Button>
+       
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

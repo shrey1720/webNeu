@@ -25,25 +25,16 @@
   position: relative;
   background: var(--secondary-color);
   padding: 20px 30px;
-  padding-top: 60px;
   border-radius: 8px;
   width: 300px;
   text-align: center;
   z-index: 2;
 }
 
-.closeBtn {
-  position: absolute;
-  top: 5px;
-  right: 20px;
-  cursor: pointer;
-  font-size: 40px;
-  color: var(--text-color);
-}
-
 form {
   display: flex;
   flex-direction: column;
+  gap: 20px;
 }
 
 .wrapper a {
@@ -55,69 +46,33 @@ form {
   text-decoration: underline;
 }
 
-button {
-  background-color: var(--primary-color);
-  color: var(--text-color);
-  border: 2px solid;
-  font-weight: 600;
-  padding: 12px 20px;
-  cursor: pointer;
-  border-radius: 3px;
-  font-size: 16px;
-  border: 2px solid transparent;
-  transition: 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: left;
-}
 
-button:hover {
-  background-color: var(--secondary-color);
-  border: 2px solid;
-  color: var(--text-color);
-}
 
-.googleButton {
+.button {
   display: flex;
+  margin: 10px 0;
   align-items: center;
   justify-self: left;
   padding: 12px 20px;
   gap: 10px;
   border-style: solid;
+  border-radius: 10px;
 }
 
-.googleIcon {
+.Icon {
   margin-right: 20px;
 }
 
-.line {
-  position: relative;
-  height: 2px;
-  width: 100%;
-  margin: 36px 0;
-  background-color: var(--text-color);
-}
-
-.line::before {
-  content: "OR";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: var(--secondary-color);
-  color: var(--text-color);
-  padding: 0 15px;
-}
-
-.social {
+.back {
+  cursor: pointer;
   display: flex;
-  justify-content: space-evenly;
+  font-size: 15px;
+  margin: 10px auto;
+  color: var(--text-color);
+  width: 100%;
+  align-items: center;
+  justify-content: center;
 }
-
-.socialIcon {
-  transition: transform 0.3s;
-}
-
-.socialIcon:hover {
-  transform: translateY(-0.5vh) scale(1.1);
+.back span {
+  margin: 0 5px;
 }

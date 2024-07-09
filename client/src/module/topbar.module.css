@@ -1,6 +1,6 @@
 .topbarContainer {
   width: 100%;
-  z-index: 2;
+  z-index: 4;
   position: fixed;
   top: 0;
   display: flex;
@@ -118,6 +118,163 @@
   cursor: pointer;
 }
 
-.navCon{
-  width: 50vw;
+.outer {
+  display: none;
+}
+
+.outer nav {
+  float: right;
+}
+
+.outer nav ul {
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.outer nav ul li {
+  list-style: none;
+}
+
+.outer nav ul li a {
+  height: 50px;
+  line-height: 50px;
+  padding: 0 20px;
+  color: var(--text-color);
+  text-decoration: none;
+  display: block;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.outer nav ul li a:hover,
+.outer nav ul li a.active {
+  color: var(--primary-color);
+  background: var(--secondary-color);
+}
+
+.menuToggle {
+  color: var(--text-color);
+  float: right;
+  line-height: 50px;
+  font-size: 24px;
+  cursor: pointer;
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .outer {
+    display: flex;
+  }
+  .menuToggle {
+    display: flex;
+  }
+  .outer nav {
+    position: absolute;
+    width: 100%;
+    height: calc(100vh - 90px);
+    background: var(--primary-color);
+    top: 90px;
+    left: -100%;
+    transition: 0.5s;
+  }
+  .outer nav.active {
+    left: 0;
+  }
+  .outer nav ul {
+    display: block;
+    text-align: left;
+  }
+  .webLogo {
+    width: 50px;
+    height: 50px;
+    margin-left: 30px;
+    margin-top: 20px;
+    border-radius: 50%;
+  }
+}
+
+.tab {
+  width: auto;
+  color: var(--text-color);
+  overflow: hidden;
+}
+
+.tabLabel {
+  display: flex;
+  justify-content: space-between;
+  padding: 1em;
+  background: var(--primary-color);
+  transition: all 0.2s ease-in-out;
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--text-color);
+}
+
+.tabLabel::after {
+  content: "❯";
+  width: 1em;
+  height: 1em;
+  text-align: center;
+  transition: transform 0.35s, color 0.35s;
+  color: var(--text-color);
+}
+
+.tabContent {
+  max-height: 0;
+  color: var(--text-color);
+  background: var(--primary-color);
+  transition: max-height 0.35s, padding 0.35s, background 0.35s;
+}
+.tabContent p {
+  padding: 0 20px;
+  margin: 0;
+}
+
+.tabClose {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1em;
+  font-size: 0.75em;
+  cursor: pointer;
+}
+
+.accordianInput:checked + .tabLabel::after {
+  transform: rotate(90deg);
+}
+
+.accordianInput:checked ~ .tabContent {
+  max-height: 100vh;
+}
+
+.accordianInput {
+  position: absolute;
+  opacity: 0;
+  z-index: -1;
+}
+
+.activeNavItem {
+  color: var(--primary-color);
+  background: var(--secondary-color);
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modalContainer {
+  background: var(--background-color);
+  border-radius: 8px;
+  max-width: 800px;
+  width: 100%;
+  padding: 2rem;
+  position: relative;
 }
