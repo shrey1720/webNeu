@@ -24,27 +24,27 @@ const Home = () => {
 
   useEffect(() => {
     if (true) {
-      var settings = {
-        pointDensity: 9,
-        connections: 2,
-        sizeVariation: 0.2,
-        velocity: 0.0003,
-        maxMovement: 50,
-        attractionRange: 300,
-        attractionFactor: 0.08,
-        imgWidth: 14,
-        imgHeight: 12,
-        lineColor: "rgba(255,255,255,0.4)",
-        particleDensity: 0.2,
-        particleChance: 0.2,
-        particleVelocity: 40,
-        particleColor: "#8eddeb",
-        ballcolor: "#2E91A6",
-        particleLength: 50,
-        flashRadius: 20,
-        flashOpacity: 0.8,
-        flashDecay: 0.8,
-      };
+         var settings = {
+           pointDensity: 9,
+           connections: 2,
+           sizeVariation: 0.2,
+           velocity: 0.0003,
+           maxMovement: 50,
+           attractionRange: 300,
+           attractionFactor: 0.08,
+           imgWidth: 14,
+           imgHeight: 12,
+           lineColor: "#006494",
+           particleDensity: 0.2,
+           particleChance: 0.2,
+           particleVelocity: 40,
+           particleColor: "#0077B6",
+           ballcolor: "#0077B6",
+           particleLength: 50,
+           flashRadius: 20,
+           flashOpacity: 0.8,
+           flashDecay: 0.8,
+         };
 
       var start = null,
         lasttimestamp = null;
@@ -131,12 +131,12 @@ const Home = () => {
                 }
               }
 
-              for (var k = 0; k < settings.connections; k++) {
+              for (var k1 = 0; k1 < settings.connections; k1++) {
                 if (
                   !placed &&
-                  getDistance(p1, p2) < getDistance(p1, closest[k])
+                  getDistance(p1, p2) < getDistance(p1, closest[k1])
                 ) {
-                  closest[k] = p2;
+                  closest[k1] = p2;
                   placed = true;
                 }
               }
@@ -197,8 +197,8 @@ const Home = () => {
         }
 
         // Move particles
-        for (var i = 0; i < particles.length; i++) {
-          var particle = particles[i];
+        for (var i1 = 0; i1 < particles.length; i1++) {
+          var particle = particles[i1];
 
           var origin = points[particle.origin];
           var target = origin.closest[particle.target];
@@ -219,13 +219,13 @@ const Home = () => {
           particle.y = origin.y + direction.y * particle.traveled;
 
           if (!between(origin, { x: particle.x }, target)) {
-            particles.splice(i, 1);
-            i--;
+            particles.splice(i1, 1);
+            i1--;
           }
         }
 
         // Spawn new particles
-        for (var i = 0; i < settings.particleDensity * points.length; i++) {
+        for (var i2 = 0; i2 < settings.particleDensity * points.length; i2++) {
           if (Math.random() < settings.particleChance * delta) {
             var pOriginNum = Math.floor(Math.random() * points.length);
             var pOrigin = points[pOriginNum];
@@ -262,8 +262,8 @@ const Home = () => {
           drawLines(points[i]);
         }
 
-        for (var i = 0; i < particles.length; i++) {
-          var particle = particles[i];
+        for (var i3 = 0; i3 < particles.length; i3++) {
+          var particle = particles[i3];
           ctx.moveTo(particle.x, particle.y);
           ctx.lineTo(
             particle.x - particle.direction.x * settings.particleLength,
@@ -273,8 +273,8 @@ const Home = () => {
           ctx.stroke();
         }
 
-        for (var i = 0; i < points.length; i++) {
-          var point = points[i];
+        for (var i4 = 0; i4 < points.length; i4++) {
+          var point = points[i4];
           if (point.flashOpacity > 0) {
             ctx.beginPath();
             ctx.rect(
@@ -338,18 +338,22 @@ const Home = () => {
         return (p1.x - p2.x) * (p2.x - t.x) > 0;
       }
     }
-  }, [true]);
+  }, []);
   return (
     <div className={style.homeOuterDiv}>
       <canvas id="canvas" className={style.canvas} />
       <div className={style.secondPart} id="secondPart">
         <div className={style.imageContainer} id="secondImage">
           <div className={style.textOverlay}>
-            <p className={style.paraText}>
-              mann Lorem ipsum dolor, sit amet consectetur adipisicin Lorem
-              ipsum dolor sit amet consectetur, adipisicing elit. Quod autem
-              natus quae, debitis quibusdam eum doloribus aut fugiat repellendus
-              iusto?..
+            <p >
+              Neuralize empowers students to explore and master the realms of
+              Python, Artificial Intelligence and Machine Learning. The
+              community thrives on curiosity, collaboration, and innovation,
+              offering hands-on workshops, insightful seminars, and engaging
+              projects. Suitable for both beginners and advanced learners, we
+              serves as a gateway to becoming a tech expert. Join us to
+              transform your ideas into groundbreaking solutions and shape the
+              future of technology.
             </p>
           </div>
           <img className={style.paraImg} src={images.hacker} alt="" />
@@ -361,17 +365,20 @@ const Home = () => {
         <div className={style.textOverlay1}>
           <div className={style.insideText}>
             <div>
-              <p className={style.paraText}>total user:</p>
+              <p className={style.paraText}>Total user</p>
+              <br />
               <p id="counter1">0</p>
             </div>
             <div className={style.separatorLeft} />
             <div>
-              <p className={style.paraText}>total visitor:</p>
+              <p className={style.paraText}>Total visitor</p>
+              <br />
               <p id="counter2">0</p>
             </div>
             <div className={style.separatorRight} />
             <div>
-              <p className={style.paraText}>total members:</p>
+              <p className={style.paraText}>Total members</p>
+              <br />
               <p id="counter3">0</p>
             </div>
           </div>

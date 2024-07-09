@@ -6,10 +6,13 @@ import { IoLogoInstagram } from "react-icons/io";
 import { IoLogoLinkedin } from "react-icons/io";
 import { FaXTwitter } from "react-icons/fa6";
 import { FaSquareGithub } from "react-icons/fa6";
+import Button from "./Button";
 const Contact = () => {
   return (
     <section id="contact" className={style.contactBody}>
-      <h1 className={style.sectionHeader}>Contact1</h1>
+      <div className="teamTitle">
+        <span className="visibility">Contact</span>
+      </div>
       <div className={style.contactWrapper}>
         <form id="contact-form" className={style.contactForm}>
           <div className={style.formGroup}>
@@ -46,26 +49,12 @@ const Contact = () => {
             required=""
             defaultValue={""}
           />
-          <button
-            className={style.sendButton}
-            id="submit"
-            type="submit"
-            value="SEND"
-          >
-            SEND
-          </button>
+          <Button>SEND</Button>
         </form>
         <div className={style.directContactContainer}>
           <ul className={style.contactList}>
             <li className={style.listItem}>
               <span className={style.contactText}>City, State</span>
-            </li>
-            <li className={style.listItem}>
-              <span className={style.contactText}>
-                <a href="tel:1-212-555-5555" title="Give me a call">
-                  (212) 555-2368
-                </a>
-              </span>
             </li>
             <li className={style.listItem}>
               <span className={style.contactText}>
@@ -78,29 +67,29 @@ const Contact = () => {
           <hr />
           <ul className={style.socialMediaList}>
             <li>
-            <Link to="/" target="_blank" className={style.socialIcon}>
-              <FaSquareGithub size={35} />
-            </Link>
+              <Link to="/" target="_blank" className={style.socialIcon}>
+                <FaSquareGithub size={35} />
+              </Link>
             </li>
             <li>
-            <Link to="/" target="_blank" className={style.socialIcon}>
-              <IoLogoFacebook size={35} />
-            </Link>
+              <Link to="/" target="_blank" className={style.socialIcon}>
+                <IoLogoFacebook size={35} />
+              </Link>
             </li>
             <li>
-            <Link to="/" target="_blank" className={style.socialIcon}>
-              <IoLogoInstagram size={35} />
-            </Link>
+              <Link to="/" target="_blank" className={style.socialIcon}>
+                <IoLogoInstagram size={35} />
+              </Link>
             </li>
             <li>
-            <Link to="/" target="_blank" className={style.socialIcon}>
-              <IoLogoLinkedin size={35} />
-            </Link>
+              <Link to="/" target="_blank" className={style.socialIcon}>
+                <IoLogoLinkedin size={35} />
+              </Link>
             </li>
             <li>
-            <Link to="/" target="_blank" className={style.socialIcon}>
-              <FaXTwitter size={35} />
-            </Link>
+              <Link to="/" target="_blank" className={style.socialIcon}>
+                <FaXTwitter size={35} />
+              </Link>
             </li>
           </ul>
           <hr />

@@ -5,12 +5,32 @@
   font-weight: normal;
   font-style: normal;
 }
- 
+@import url("https://fonts.googleapis.com/css2?family=Arsenal+SC:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Arsenal+SC:ital,wght@0,400;0,700;1,400;1,700&family=Bebas+Neue&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Arsenal+SC:ital,wght@0,400;0,700;1,400;1,700&family=Bebas+Neue&family=Exo:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Arsenal+SC:ital,wght@0,400;0,700;1,400;1,700&family=Bebas+Neue&family=Exo:ital,wght@0,100..900;1,100..900&family=Marcellus&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Arsenal+SC:ital,wght@0,400;0,700;1,400;1,700&family=Bebas+Neue&family=Exo:ital,wght@0,100..900;1,100..900&family=Marcellus&family=Playfair+Display+SC:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap");
 :root {
   --body: "Neue Haas Unica";
-  --head: "Baskervville";
-  --background-image: linear-gradient(to right, #061e3a, #0d3856, #061e3a);
+  --head: "Arsenal SC", sans-serif;
+  --background-image-d: linear-gradient(
+    to right,
+    #051923,
+    #003554,
+    #003554,
+    #051923
+  );
+  /* Light mode background gradient */
+  --background-image-l: linear-gradient(
+    to right,
+    #006494,
+    #b5d6ff,
+    #b5d6ff,
+    #006494
+  );
 
+  --bg-glass-l: #00355438;
+  --bg-glass-d: #ffffff13;
   /* --primary-color-dark: #21476c;
   --secondary-color-dark: #061e3a;
   --text-color-dark: #a2eaff;
@@ -22,31 +42,157 @@
   --primary-color: var(--primary-color-dark);
   --secondary-color: var(--secondary-color-dark);
   --text-color: var(--text-color-dark); */
-
-  --primary-color-dark: #051923;
-  --secondary-color-dark: #0077B6;
-  --text-color-dark: #CAF0F8;
+  --button-bg-d: #8eddeb50;
+  --button-bg-l: #00355447;
+  --primary-color-dark: #051123;
+  --secondary-color-dark: #061e3a;
+  --text-color-dark: #a2eaff;
   --primary-color: var(--primary-color-dark);
   --secondary-color: var(--secondary-color-dark);
   --text-color: var(--text-color-dark);
+  --background-image: var(--background-image-d);
+  --button-bg: var(--button-bg-d);
+  --bg-glass: var(--bg-glass-d);
 }
 
 [data-theme="light"] {
-  --primary-color: white;
-  --secondary-color: #90E0EF;
-  --text-color: #03045E;
+  --primary-color: #b5d6ff;
+  --secondary-color: #2b82ae;
+  --text-color: #061e3a;
+  --background-image: var(--background-image-l);
+  --button-bg: var(--button-bg-l);
+  --bg-glass: var(--bg-glass-l);
 }
-/* *{
-  transition: all 0.3s ease-in-out;
-} */
 body {
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-button:hover {
+
+
+.teamTitle {
+  height: 12vh;
+  margin-bottom: 3rem;
+  font-size: 3rem;
+  background-image: linear-gradient(
+    100deg,
+    var(--secondary-color) 0%,
+    var(--text-color) 50%,
+    var(--secondary-color) 100%
+  );
+  position: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-color);
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: 50% 100%;
+  font-family: var(--head);
+  width: 100%;
+  z-index: 3;
+  background-color: var(--heading-color);
+  box-shadow: 0 8px 32px 0 var(--glassmorph-color2);
+  backdrop-filter: blur(40px);
+}
+.visibility {
+  z-index: 5;
+  visibility: hidden;
+}
+
+@media screen and (max-width: 1024px) {
+  .visibility {
+    visibility: visible;
+    font-size: 6vw;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .teamTitle {
+    padding-top: 3.5rem;
+    height: 12vh;
+ 
+   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+  .visibility {
+    font-size: 40px;
+  }
+}
+
+.button {
+  position: relative;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+  padding-block: 0.5rem;
+  padding-inline: 1.25rem;
+  background-color: var(--text-color);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  border: none;
-  background: transparent;
+  color: var(--primary-color);
+  gap: 10px;
+  font-weight: bold;
+  border: 3px solid #ffffff4d;
+  outline: none;
+  overflow: hidden;
+  font-size: 15px;
+  z-index: 4;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  transition: all 0.3s ease-in-out;
+}
+
+.button:hover {
+  transform: scale(1.05);
+  border-color: #fff9;
+  color: var(--primary-color);
+  background-color: var(--text-color);
+}
+
+.button:hover .icon {
+  transform: translate(4px);
+}
+
+.button:hover::before {
+  animation: shine 1.5s ease-out infinite;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100%;
+  background-image: linear-gradient(
+    120deg,
+  var(--text-color) 30%,
+    var(--primary-color),
+    var(--text-color) 70%
+  );
+  top: 0;
+  left: -100px;
+  opacity: 0.6;
+}
+
+@keyframes shine {
+  0% {
+    left: -100px;
+  }
+
+  60% {
+    left: 100%;
+  }
+
+  to {
+    left: 100%;
+  }
 }

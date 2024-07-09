@@ -1,39 +1,35 @@
-import React, { useState } from "react";
+import React from "react";
 import style from "../module/auth.module.css";
 import { Link } from "react-router-dom";
-import { IoLogoLinkedin } from "react-icons/io";
-import { ImGoogle2 } from "react-icons/im";
-import { FaSquareGithub } from "react-icons/fa6";
-
+import { FaSquareGithub, FaLinkedin, FaGoogle } from "react-icons/fa6";
+import { IoIosReturnLeft } from "react-icons/io";
+import Button from "./Button";
 const Login = () => {
-  const [showPassword, setShowPassword] = useState(false);
-
-  const togglePasswordVisibility = () => {
-    setShowPassword((prevShowPassword) => !prevShowPassword);
-  };
-
   return (
     <div className={style.outer}>
       <div className={style.wrapper}>
-        <Link to="/">
-          <div className={style.closeBtn}>&times;</div>
-        </Link>
         <form>
-          <button type="submit" className={style.googleButton}>
-            <ImGoogle2 size={20} className={style.googleIcon} />
+          <Button className={style.button} type="submit">
+          
+              <FaLinkedin size={30} className={style.Icon} />
+              <span>Log In with LinkedIn</span>
+      
+          </Button>
+          <Button type="submit" className={style.button}>
+            <FaSquareGithub size={30} className={style.Icon} />
+            <span>Log In with GitHub</span>
+          </Button>
+          <Button type="submit" className={style.button}>
+            <FaGoogle size={30} className={style.Icon} />
             <span>Log In with Google</span>
-          </button>
+          </Button>
         </form>
-        <div className={style.line}></div>
-
-        <div className={style.social}>
-          <Link to="/" target="_blank" className={style.socialIcon}>
-            <IoLogoLinkedin size={35} />
-          </Link>
-          <Link to="/" target="_blank" className={style.socialIcon}>
-            <FaSquareGithub size={35} />
-          </Link>
-        </div>
+        <Link to="/home">
+          <div type="submit" className={style.back}>
+            <IoIosReturnLeft size={25} />
+            <span>Return Home</span>
+          </div>
+        </Link>
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import Logo_color from "./logo-color.png";
+import Logo_color from "./neuralize-favicon-color-with-background.png";
 import Logo_no_bg from "./logo-no-background.png";
 import BG from "./artistic-blurry-colorful-wallpaper-background.jpg";
 import hacker from "./21004063-removebg-preview.png";

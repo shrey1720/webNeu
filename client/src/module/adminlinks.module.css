@@ -67,16 +67,11 @@
 }
 
 .btns {
-  background-color: var(--primary-color-a-dark);
-  color: #b2fcfb;
   align-items: center;
   justify-content: center;
   border-radius: 1rem;
 }
-.btns:hover {
-  background-color: #b2fcfb;
-  color: #031a3f;
-}
+
 
 /* Responsive styles */
 @media (max-width: 768px) {
@@ -96,4 +91,11 @@
     padding-left: 1rem;
     margin: 0.5rem;
   }
+}
+
+.editButtons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1rem;
 }

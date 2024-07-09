@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styles from "../module/adminevents.module.css";
 import { IoChevronBackCircle } from "react-icons/io5";
+import Button from "./Button";
 const AdminEvents = ({ setShowNewComponent }) => {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -107,14 +108,14 @@ const AdminEvents = ({ setShowNewComponent }) => {
             required
           />
         </div>
-        <button
+        <div
           className={styles.sendButton}
           id="submit"
           type="submit"
           value="SAVE"
         >
-          SAVE
-        </button>
+          <Button>SAVE</Button>
+        </div>
       </form>
     </div>
   );

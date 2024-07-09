@@ -1,19 +1,22 @@
 import React from "react";
 import styles from "../module/profile.module.css";
 import images from "../assets/images";
-import { Link } from "react-router-dom";
-
+import Button from "./Button";
+import { FaEdit } from "react-icons/fa";
 const Profile = () => {
   return (
     <div className={styles.container}>
-      <Link to="/">
-        <button className={styles.closeButton}>&times;</button>
-      </Link>
+      {/* <button className={styles.closeButton} onClick={onClose}>
+        &times;
+      </button> */}
+
       <div className={styles.wrapper}>
         <div className={styles.avatarUpload}>
           <div className={styles.avatarEdit}>
             <input type="file" id="imageUpload" accept=".png, .jpg, .jpeg" />
-            <label htmlFor="imageUpload" />
+            <label htmlFor="imageUpload">
+              <FaEdit className={styles.pen} />
+            </label>
           </div>
           <div className={styles.avatarPreview}>
             <div id="imagePreview">
@@ -117,11 +120,15 @@ const Profile = () => {
           </div>
         </div>
         <div className={styles.btnContainer}>
-          <button className={styles.button} type="submit">
-            Save
-          </button>
-          <button className={`${styles.button}`}>Delete Account</button>
-          <button className={styles.button}>Logout</button>
+          <div className={styles.button} type="submit">
+            <Button>Save</Button>
+          </div>
+          <div className={`${styles.button}`}>
+            <Button>Delete Account</Button>
+          </div>
+          <div className={styles.button}>
+            <Button>Logout</Button>
+          </div>
         </div>
       </div>
     </div>

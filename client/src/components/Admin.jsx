@@ -5,18 +5,35 @@ import styles from "../module/admin.module.css";
 import Events from "./EventPanel";
 import Form from "./AdminEvents";
 import Resources from "./AdminLinks";
-import ResForm from "./UpResources"
+import ResForm from "./UpResources";
 import Teams from "./Adminteam";
 import Approveteam from "./Approveteam";
 
 const Admin = () => {
   const [showNewComponent, setShowNewComponent] = useState(false);
   const [showNewComponent1, setShowNewComponent1] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  const toggleDropdown = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+  };
+
+    const handleMenuItemClick = () => {
+      setIsDropdownOpen(false); 
+    };
+
   return (
     <div className={styles.outerContainer}>
       <div className={styles.adminContainer}>
         <div className={styles.sidebar}>
-          <ul className={styles.sidebarList}>
+          <button className={styles.dropdownButton} onClick={toggleDropdown}>
+            Menu
+          </button>
+          <ul
+            className={`${styles.sidebarList} ${
+              isDropdownOpen ? styles.show : ""
+            }`}
+          >
             <li className={styles.sidebarItem}>
               <NavLink
                 className={({ isActive }) =>
@@ -24,6 +41,7 @@ const Admin = () => {
                     ? `${styles.sidebarLink} ${styles.active}`
                     : styles.sidebarLink
                 }
+                onClick={handleMenuItemClick}
                 to="/admin/events"
               >
                 Events
@@ -31,6 +49,7 @@ const Admin = () => {
             </li>
             <li className={styles.sidebarItem}>
               <NavLink
+                onClick={handleMenuItemClick}
                 className={({ isActive }) =>
                   isActive
                     ? `${styles.sidebarLink} ${styles.active}`
@@ -41,9 +60,9 @@ const Admin = () => {
                 Resources
               </NavLink>
             </li>
-
             <li className={styles.sidebarItem}>
               <NavLink
+                onClick={handleMenuItemClick}
                 className={({ isActive }) =>
                   isActive
                     ? `${styles.sidebarLink} ${styles.active}`
@@ -56,6 +75,7 @@ const Admin = () => {
             </li>
             <li className={styles.sidebarItem}>
               <NavLink
+                onClick={handleMenuItemClick}
                 className={({ isActive }) =>
                   isActive
                     ? `${styles.sidebarLink} ${styles.active}`
@@ -83,7 +103,6 @@ const Admin = () => {
             />
             <Route
               path="/resources"
-
               element={
                 showNewComponent1 ? (
                   <ResForm setShowNewComponent1={setShowNewComponent1} />

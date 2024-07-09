@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import style from "../module/lendingpage.module.css";
 import images from "../assets/images";
 import Home from "./Home";
+import Button from "./Button";
 
 const LendingPage = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -31,7 +32,6 @@ const LendingPage = () => {
       };
 
       var start = null,
-        delta = 0,
         lasttimestamp = null;
 
       var points = [],
@@ -116,12 +116,12 @@ const LendingPage = () => {
                 }
               }
 
-              for (var k = 0; k < settings.connections; k++) {
+              for (var k1 = 0; k1 < settings.connections; k1++) {
                 if (
                   !placed &&
-                  getDistance(p1, p2) < getDistance(p1, closest[k])
+                  getDistance(p1, p2) < getDistance(p1, closest[k1])
                 ) {
-                  closest[k] = p2;
+                  closest[k1] = p2;
                   placed = true;
                 }
               }
@@ -182,8 +182,8 @@ const LendingPage = () => {
         }
 
         // Move particles
-        for (var i = 0; i < particles.length; i++) {
-          var particle = particles[i];
+        for (var i1 = 0; i1 < particles.length; i1++) {
+          var particle = particles[i1];
 
           var origin = points[particle.origin];
           var target = origin.closest[particle.target];
@@ -204,13 +204,13 @@ const LendingPage = () => {
           particle.y = origin.y + direction.y * particle.traveled;
 
           if (!between(origin, { x: particle.x }, target)) {
-            particles.splice(i, 1);
-            i--;
+            particles.splice(i1, 1);
+            i1--;
           }
         }
 
         // Spawn new particles
-        for (var i = 0; i < settings.particleDensity * points.length; i++) {
+        for (var i2 = 0; i2 < settings.particleDensity * points.length; i2++) {
           if (Math.random() < settings.particleChance * delta) {
             var pOriginNum = Math.floor(Math.random() * points.length);
             var pOrigin = points[pOriginNum];
@@ -247,8 +247,8 @@ const LendingPage = () => {
           drawLines(points[i]);
         }
 
-        for (var i = 0; i < particles.length; i++) {
-          var particle = particles[i];
+        for (var i3 = 0; i3 < particles.length; i3++) {
+          var particle = particles[i3];
           ctx.moveTo(particle.x, particle.y);
           ctx.lineTo(
             particle.x - particle.direction.x * settings.particleLength,
@@ -258,8 +258,8 @@ const LendingPage = () => {
           ctx.stroke();
         }
 
-        for (var i = 0; i < points.length; i++) {
-          var point = points[i];
+        for (var i4 = 0; i4 < points.length; i4++) {
+          var point = points[i4];
           if (point.flashOpacity > 0) {
             ctx.beginPath();
             ctx.rect(
@@ -323,7 +323,7 @@ const LendingPage = () => {
         return (p1.x - p2.x) * (p2.x - t.x) > 0;
       }
     }
-  }, [true]);
+  }, []);
 
   return (
     <>
@@ -335,19 +335,17 @@ const LendingPage = () => {
               <span>Welcome to</span> <br />
               <b className={style.title2}>Neuralize</b>
             </div>
-            <div className={style.explore}>
-              <button
-                className={style.buttonExplore}
-                id="explore"
-                onClick={() => setIsVisible(true)}
-              >
-                Explore →
-              </button>
+            <div 
+            className={style.explore} 
+            onClick={() => setIsVisible(true)}>
+      
+                <Button>Explore →</Button>
+  
             </div>
             <div className={style.boy} id="boy">
               <img
                 src={images.robot}
-                alt="image"
+                alt="robot"
                 className={style.image}
                 id="boy-image"
               />

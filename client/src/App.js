@@ -30,7 +30,7 @@ function App() {
           <Route path="/admin/*" element={<Admin />} />
           <Route path="/resources/link" element={<Links />} />
           <Route path="/resources/pdf" element={<Pdf />} />
-          <Route path="/profile" element={<Profile />} />
+          {/* <Route path="/profile" element={<Profile />} /> */}
         </Routes>
         <TopBar />
       </div>

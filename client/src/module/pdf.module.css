@@ -1,30 +1,35 @@
 .body {
   background-image: var(--background-image);
   font-family: var(--body);
-  color: var(--primary-color);
+  color: var(--text-color);
   padding: 2rem;
-  min-height: 100%;
-  padding-bottom: 5rem; 
+  min-height: 100vh;
+  padding-top: 5rem;
+}
+.logo {
+  font-size: 20px;
+  margin-left: 3rem; 
+  color: white;
+  display: flex;
+  gap: 25px;
+  margin: auto;
+  cursor: pointer;
 }
 
 .element {
+  background: var(--bg-glass);
   padding: 1.5rem;
-  border-radius: 1rem;
-  padding-left: 7rem;
+  border-radius: 2rem;
   margin: 1rem;
   width: 38%;
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.288);
-  background-color: rgba(245, 245, 245, 0.105);
 }
 
 .gridElement {
+  background: var(--bg-glass);
   padding: 1rem;
   border-radius: 1rem;
   margin: 1rem;
   flex-basis: calc(19%);
-  
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.288);
-  background-color: rgba(245, 245, 245, 0.105);
 }
 
 .header {
@@ -37,6 +42,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-direction: row;
 }
 
 .imgs {
@@ -62,60 +68,43 @@
 
 .texts {
   margin-top: 1rem;
-  margin-left: 1rem;
 }
 
 .listContainer {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 .gridContainer {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-
 }
 
-.toggleButton {
-  padding:0.8rem;
-  font-size: 1rem;
-  cursor: pointer;
-  border: none;
-  background-color: var(--primary-color);
-  color: var(--text-color);
-  border-radius: 0.5rem;
-}
 .searchBar {
   width: 100%;
-  padding: 0.5rem; 
+  padding: 0.5rem;
   font-size: 1rem;
   border: 1px solid gray;
-  border-radius: 4px;
+  border-radius: 1rem;
   margin-right: 1rem;
   outline: none;
   margin: 1rem;
-  background-color: var(--secondary-color);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  letter-spacing: 0.0625rem;
+  border: 0.0625rem solid var(--text-color);
 }
 .searchBar:focus {
   border: 1px solid var(--primary-color);
 }
-.inside{
+.inside {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 70%;
-}
-
-
-.logo{
-  font-size: 20px;
-  margin-left: 3rem;
-  color: white;
-  display: flex;
-  gap: 10px;
-  margin: auto;
-  margin-top: 10px;
+  width: 80%;
+  margin-left: 4rem;
 }
 
 @media (max-width: 1024px) {
@@ -160,6 +149,8 @@
   .header {
     font-size: medium;
     padding: 1rem;
+    display: flex;
+    margin-top: 3rem;
   }
   .imgs,
   .gridImgs {
@@ -171,5 +162,15 @@
   }
   .gridElement {
     flex-basis: calc(40%);
+  }
+  .searchIcon {
+    translate: -0.5rem;
+    font-size: x-large;
+  }
+  .searchBar{
+    margin-left: 0px;
+  }
+  .inside{
+    margin-left: 0px;
   }
 }

@@ -1,77 +1,75 @@
-
 .body {
   background-image: var(--background-image);
   font-family: var(--body);
-  color: var(--secondary-color);
-  padding: 5rem;
+  color: var(--text-color);
+  border: 1px solid rgba(255, 0, 0, 0);
 }
 
 .element {
+  position: relative;
+  background: var(--bg-glass);
   padding: 1rem;
   border-radius: 2rem;
   padding-left: 5rem;
   margin: 2rem;
   align-items: center;
   justify-content: center;
-  color: var(--text-color);
-  
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.288);
-  background-color: rgba(245, 245, 245, 0.105);
 }
 
 .header {
   color: var(--text-color);
   text-align: center;
-  padding: 2.5rem;
+  /* padding: 2.5rem; */
   font-size: x-large;
   font-weight: 600;
   font-family: var(--head);
+  padding-top: 20vh;
 }
-.inside{
+.inside {
   display: flex;
+  flex-direction: row;
   justify-content: center;
   align-items: center;
 }
-.inside{
-  display: flex;
-  justify-content: center;
+.search {
   align-items: center;
+  justify-content: center;
+  display: flex;
 }
 .searchBar {
-  padding: 0.5rem; 
-  padding: 0.5rem; 
+  padding: 0.5rem;
   font-size: 1rem;
   border: 1px solid gray;
-  border-radius: 4px;
-  margin-right: 1rem;
+  border-radius: 1rem;
   outline: none;
-  margin: 1rem;
-  width: 70%;
-  width: 70%;
+  margin: 0 1rem;
+  width: 60vw;
   background-color: var(--secondary-color);
 }
 .searchBar:focus {
   border: 1px solid var(--primary-color);
 }
 
+.searchBar::placeholder {
+  color: var(--text-color);
+  opacity: 1;
+}
+.searchIcon {
+  width: 40px;
+}
 .btns {
-  background-color: var(--primary-color);
-  color: var(--secondary-color);
+  background-color: var(--button-bg);
+  box-shadow: -1px 1px 6px var(--button-bg), 2px 2px 20px var(--button-bg);
+  color: var(--text-color);
+  border: 2px solid var(--button-bg);
   align-items: center;
   justify-content: center;
   border-radius: 1rem;
 }
 .btns:hover {
   background-color: var(--secondary-color);
-  color: var(--primary-color);
-}
-
-.title{
-  margin-right: 4rem;
-}
-
-.title{
-  margin-right: 4rem;
+  border: 2px solid;
+  color: var(--text-color);
 }
 
 /* Responsive styles */
@@ -88,11 +86,15 @@
     font-size: large;
     padding: 1.5rem;
   }
-  .title{
+  .title {
     margin-right: 2rem;
   }
-  .title{
-    margin-right: 2rem;
+  .inside {
+    display: flex;
+    flex-direction: column;
+  }
+  .searchBar {
+    width: 70%;
   }
 }
 
@@ -106,12 +108,18 @@
     font-size: medium;
     padding: 1rem;
   }
-  
-.title{
-  margin-right: 1rem;
-}
+
+  .title {
+    margin-right: 1rem;
   }
-  
-.title{
-  margin-right: 1rem;
+
+  h3 {
+    margin-left: 40%;
+  }
+  .btns {
+    margin-left: 25%;
+  }
+  .header {
+    margin-top: 10vh;
+  }
 }
