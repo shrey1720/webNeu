@@ -39,24 +39,24 @@ router.post(
 
     const transporter = await createTransporter();
 
-    const authormailOptions = {
+    /*const authormailOptions = {
       from: process.env.NEURALIZE_EMAIL,
       to: process.env.NEURALIZE_EMAIL,
       subject: `New Query from <${name}>`,
       text: query,
       html: `<p>${query}</p>`,
-    };
+    };*/
 
     const acknowledgmentMailOptions = {
       from: process.env.NEURALIZE_EMAIL,
       to: email,
       subject: "We have received your query",
-      text: `Hello ${name},\n\nThank you for reaching out. We have received your query and will get back to you shortly.\n\nBest regards,\nTeam Neuralize`,
-      html: `<p>Hello ${name},</p><p>Thank you for reaching out. We have received your query and will get back to you shortly.</p><p>Best regards,<br>Team Neuralize</p>`,
+      text: `Hello ${name},\n\nThank you for reaching out. We have received your query and will get back to you shortly.\n\nThis is what we have received : \n\n${query}\n\nBest regards,\nTeam Neuralize`,
+      html: `<p>Hello ${name},</p><p>Thank you for reaching out. We have received your query and will get back to you shortly.</p><br><br>This is what we have received : <br><br>${query}<p>Best regards,<br>Team Neuralize</p>`,
     };
 
     try {
-      await transporter.sendMail(authormailOptions);
+      //await transporter.sendMail(authormailOptions);
       await transporter.sendMail(acknowledgmentMailOptions);
       res.json({
         success: true,
