@@ -27,7 +27,7 @@ import ScrollSet from "./components/ScrollSet";
 
 function App() {
   const [isVisible, setIsVisible] = useState(true);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const dispatch = useDispatch();
   const { isLoggedIn, isAdmin } = useSelector((state) => state.user);
 
@@ -51,7 +51,7 @@ function App() {
 
   const AccessRoute = ({ element }) => {
     if (loading) {
-      return <div>Loading...</div>;
+      return;
     }
     if (isLoggedIn) {
       return element;
@@ -61,15 +61,17 @@ function App() {
   };
 
   const PrivateRoute = ({ element }) => {
-    // const { isLoggedIn, isAdmin } = useSelector((state) => state.user);
+    const { isLoggedIn, isAdmin } = useSelector((state) => state.user);
 
     if (loading) {
-      return <div>Loading...</div>;
+      return;
     }
     if (isLoggedIn) {
       if (isAdmin) {
+        console.log("inside isAdmin");
         return element;
       } else if (!isAdmin) {
+        console.log("inside !isAdmin");
         return <Navigate to="/" />;
       }
       // return element;
