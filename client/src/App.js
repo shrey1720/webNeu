@@ -25,15 +25,15 @@ import "react-toastify/dist/ReactToastify.css";
 import Sandbox from "./components/Sandbox";
 import ScrollSet from "./components/ScrollSet";
 
-import Events from "./EventPanel";
-import Form from "./AdminEvents";
-import Resources from "./AdminLinks";
-import ResForm from "./UpResources";
-import Teams from "./Adminteam";
-import Approveteam from "./Approveteam";
-import AdminUser from "./AdminUser";
-import AdminFeedback from "./AdminFeedback";
-import AdminNewsLetter from "./AdminNewsLetter";
+import Events from "./components/EventPanel";
+import Form from "./components/AdminEvents";
+import Resources from "./components/AdminLinks";
+import ResForm from "./components/UpResources";
+import Teams from "./components/Adminteam";
+import Approveteam from "./components/Approveteam";
+import AdminUser from "./components/AdminUser";
+import AdminFeedback from "./components/AdminFeedback";
+import AdminNewsLetter from "./components/AdminNewsLetter";
 
 function App() {
   const [isVisible, setIsVisible] = useState(true);
