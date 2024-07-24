@@ -18,7 +18,7 @@ import TopBar from "./components/TopBar";
 import Links from "./components/Links";
 import Pdf from "./components/Pdf";
 import Home from "./components/Home";
-import NotFound from "./components/NotFound";
+// import NotFound from "./components/NotFound";
 import { useSelector, useDispatch } from "react-redux";
 import { setUser } from "./features/user/userSlice";
 import "react-toastify/dist/ReactToastify.css";
@@ -120,7 +120,7 @@ function App() {
             />
             <Route path="/admin" element={<Navigate to="/admin/events" />} />
 
-            <Route path="*" element={<NotFound />} />
+            {/* <Route path="*" element={<NotFound />} /> */}
           </Routes>
           <TopBar setIsVisible={setIsVisible} />
         </div>
