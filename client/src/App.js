@@ -116,7 +116,7 @@ function App() {
               element={<AccessRoute element={<Pdf />} />}
             />
 
-                <Route path="/admin" element={<PrivateRoute element={<Navigate to="/admin/events"/>} />}/>
+                <Route path="/admin" element={<PrivateRoute element={<Admin />} />}/>
                 <Route
                path="/admin/*"
                element={<PrivateRoute element={<Admin />} />}
