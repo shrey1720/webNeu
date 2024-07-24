@@ -6,6 +6,10 @@ import {
   Route,
   Navigate,
 } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { setUser } from "./features/user/userSlice";
+import "react-toastify/dist/ReactToastify.css";
+
 import Contact from "./components/Contact";
 import Team from "./components/Team";
 import About from "./components/About";
@@ -19,12 +23,8 @@ import Links from "./components/Links";
 import Pdf from "./components/Pdf";
 import Home from "./components/Home";
 import NotFound from "./components/NotFound";
-import { useSelector, useDispatch } from "react-redux";
-import { setUser } from "./features/user/userSlice";
-import "react-toastify/dist/ReactToastify.css";
 import Sandbox from "./components/Sandbox";
 import ScrollSet from "./components/ScrollSet";
-
 import EventPanel from "./components/EventPanel";
 import Form from "./components/AdminEvents";
 import Resources from "./components/AdminLinks";
@@ -40,19 +40,17 @@ function App() {
   const [loading, setLoading] = useState(true);
   const dispatch = useDispatch();
   const { isLoggedIn, isAdmin } = useSelector((state) => state.user);
-
   const [showNewComponent, setShowNewComponent] = useState(false);
   const [showNewComponent1, setShowNewComponent1] = useState(false);
 
-  //getProfile in topbar
   useEffect(() => {
     axios
       .get(`${process.env.REACT_APP_BASE_URL}users/api/v1/getProfile`, {
         withCredentials: true,
       })
       .then((response) => {
-        const { name, email, profilePicture, isAdmin ,_id } = response.data.data;
-        dispatch(setUser({ name, email, profilePicture, isAdmin ,_id}));
+        const { name, email, profilePicture, isAdmin, _id } = response.data.data;
+        dispatch(setUser({ name, email, profilePicture, isAdmin, _id }));
         setLoading(false);
       })
       .catch((error) => {
@@ -74,8 +72,6 @@ function App() {
   };
 
   const PrivateRoute = ({ element }) => {
-    const { isLoggedIn, isAdmin } = useSelector((state) => state.user);
-
     if (loading) {
       return <div>Loading...</div>;
     }
@@ -85,7 +81,6 @@ function App() {
       } else if (!isAdmin) {
         return <Navigate to="/" />;
       }
-      return element;
     } else {
       return <Navigate to="/auth/login" />;
     }
@@ -96,68 +91,39 @@ function App() {
       <ScrollSet>
         <div>
           <Routes>
-            {isVisible ? (
-              <Route
-                path="/"
-                element={<LendingPage setIsVisible={setIsVisible} />}
-              />
-            ) : (
-              <Route path="/" element={<Home />} />
-            )}
-
+            <Route path="/" element={isVisible ? <LendingPage setIsVisible={setIsVisible} /> : <Home />} />
             <Route path="/auth/login" element={<Login />} />
             <Route path="/about" element={<About />} />
             <Route path="/team" element={<Team />} />
-
             <Route path="/events" element={<Events />} />
             <Route path="/events/previous" element={<PrevEvents />} />
             <Route path="/contact" element={<Contact />} />
-            <Route
-              path="/resources/sandbox"
-              element={<AccessRoute element={<Sandbox />} />}
-            />
+            <Route path="/resources/sandbox" element={<AccessRoute element={<Sandbox />} />} />
+            <Route path="/resources/link" element={<AccessRoute element={<Links />} />} />
+            <Route path="/resources/pdf" element={<AccessRoute element={<Pdf />} />} />
 
-            <Route
-              path="/resources/link"
-              element={<AccessRoute element={<Links />} />}
-            />
-
-            <Route
-              path="/resources/pdf"
-              element={<AccessRoute element={<Pdf />} />}
-            />
-
-            <Route
-              path="/admin"
-              element={<PrivateRoute element={<Admin />} />}
-            >
-              <Route
-              path="events"
-              element={
+            <Route path="/admin/*" element={<PrivateRoute element={<Admin />}>
+              <Route path="events" element={
                 showNewComponent ? (
                   <Form setShowNewComponent={setShowNewComponent} />
                 ) : (
                   <EventPanel setShowNewComponent={setShowNewComponent} />
                 )
-              }
-            />
-            <Route
-              path="resources"
-              element={
+              }/>
+              <Route path="resources" element={
                 showNewComponent1 ? (
                   <ResForm setShowNewComponent1={setShowNewComponent1} />
                 ) : (
                   <Resources setShowNewComponent1={setShowNewComponent1} />
                 )
-              }
-            />
-            <Route path="teams" element={<Teams />} />
-            <Route path="approve" element={<Approveteam />} />
-            <Route path="user" element={<AdminUser />} />
-            <Route path="feedback" element={<AdminFeedback />} />
-            <Route path="newsletter" element={<AdminNewsLetter />} />
-            // <Route path="/" element={<Navigate replace to="/admin/events" />} />
-            </Route>
+              }/>
+              <Route path="teams" element={<Teams />} />
+              <Route path="approve" element={<Approveteam />} />
+              <Route path="user" element={<AdminUser />} />
+              <Route path="feedback" element={<AdminFeedback />} />
+              <Route path="newsletter" element={<AdminNewsLetter />} />
+              <Route path="/" element={<Navigate replace to="/admin/events" />} />
+            </PrivateRoute>} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>
