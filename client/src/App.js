@@ -87,11 +87,11 @@ function App() {
           <Routes>
             {isVisible ? (
               <Route
-                path="/"
+                path="/home"
                 element={<LendingPage setIsVisible={setIsVisible} />}
               />
             ) : (
-              <Route path="/" element={<Home />} />
+              <Route path="/home" element={<Home />} />
             )}
 
             <Route path="/auth/login" element={<Login />} />
