@@ -118,6 +118,7 @@ function App() {
               path="/admin/*"
               element={<PrivateRoute element={<Admin />} />}
             />
+            <Route path="/admin" element={<Navigate to="/admin/events" />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>
