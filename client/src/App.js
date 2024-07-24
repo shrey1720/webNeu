@@ -25,7 +25,7 @@ import "react-toastify/dist/ReactToastify.css";
 import Sandbox from "./components/Sandbox";
 import ScrollSet from "./components/ScrollSet";
 
-import Events from "./components/EventPanel";
+import EventPanel from "./components/EventPanel";
 import Form from "./components/AdminEvents";
 import Resources from "./components/AdminLinks";
 import ResForm from "./components/UpResources";
@@ -137,7 +137,7 @@ function App() {
                 showNewComponent ? (
                   <Form setShowNewComponent={setShowNewComponent} />
                 ) : (
-                  <Events setShowNewComponent={setShowNewComponent} />
+                  <EventPanel setShowNewComponent={setShowNewComponent} />
                 )
               }
             />
