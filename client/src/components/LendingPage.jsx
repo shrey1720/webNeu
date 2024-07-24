@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import style from "../module/lendingpage.module.css";
 import images from "../assets/images";
-import Home from "./Home";
 import Button from "./Button";
 
-const LendingPage = () => {
-  const [isVisible, setIsVisible] = useState(false);
+
+const LendingPage = ({setIsVisible}) => {
+
 
   useEffect(() => {
     if (true) {
@@ -326,36 +326,26 @@ const LendingPage = () => {
   }, []);
 
   return (
-    <>
-      {!isVisible && (
-        <div className={style.homeCon}>
-          <canvas id="canvas" />
-          <div className={style.containerHome}>
-            <div className={style.title1} id="title1">
-              <span>Welcome to</span> <br />
-              <b className={style.title2}>Neuralize</b>
-            </div>
-            <div 
-            className={style.explore} 
-            onClick={() => setIsVisible(true)}>
-      
-                <Button>Explore →</Button>
-  
-            </div>
-            <div className={style.boy} id="boy">
-              <img
-                src={images.robot}
-                alt="robot"
-                className={style.image}
-                id="boy-image"
-              />
-            </div>
-          </div>
+    <div className={style.homeCon}>
+      <canvas id="canvas" />
+      <div className={style.containerHome}>
+        <div className={style.title1} id="title1">
+          <span>Welcome to</span> <br />
+          <b className={style.title2}>Neuralize</b>
         </div>
-      )}
-
-      {isVisible && <Home />}
-    </>
+        <div className={style.explore} onClick={() => setIsVisible(false)}>
+          <Button>Explore →</Button>
+        </div>
+        <div className={style.boy} id="boy">
+          <img
+            src={images.robot}
+            alt="robot"
+            className={style.image}
+            id="boy-image"
+          />
+        </div>
+      </div>
+    </div>
   );
 };
 

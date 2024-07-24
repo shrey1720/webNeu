@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
-import style from "../module/topbar.module.css";
+import React, { useEffect, useState } from "react";
+import styles from "../module/topbar.module.css";
 import images from "../assets/images";
 import { FaCircleUser } from "react-icons/fa6";
 import { Link, useLocation } from "react-router-dom";
@@ -7,57 +7,90 @@ import Navbar from "./Navbar";
 import { RiMenu3Fill, RiCloseFill } from "react-icons/ri";
 import { MdLogin } from "react-icons/md";
 import Profile from "./Profile";
+import axios from "axios";
+import { useDispatch, useSelector } from "react-redux";
+import { setUser } from "../features/user/userSlice";
 
-const TopBar = () => {
+const TopBar = ({ setIsVisible  }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const menuToggleRef = useRef(null);
-  const navRef = useRef(null);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const [isChecked, setIsChecked] = useState(false);
+  const dispatch = useDispatch();
+  const { profilePicture, isLoggedIn, authType } = useSelector(
+    (state) => state.user
+  );
+
+  const location = useLocation();
+  // if (authType === "linkedin") {
+  //   // window.location.reload();
+  // }
+  useEffect(() => {
+    const fetchUserProfile = async () => {
+      try {
+        const response = await axios.get(
+          `${process.env.REACT_APP_BASE_URL}users/api/v1/getProfile`,
+          {
+            withCredentials: true,
+          }
+        );
+
+        const { name, email, profilePicture, isAdmin, authType,_id } =
+          response?.data?.data;
+
+        dispatch(setUser({ name, email, profilePicture, isAdmin, authType,_id }));
+
+        setLoading(false);
+      } catch (error) {
+        console.error("Failed to fetch user details", error);
+        setLoading(false);
+      }
+    };
+
+    fetchUserProfile();
+
+    // setLoading(false);
+  }, [dispatch]);
 
   useEffect(() => {
-    const menuToggle = menuToggleRef.current;
-    const nav = navRef.current;
-
-    if (menuToggle && nav) {
-      const toggleNav = () => {
-        nav.classList.toggle(style.active);
-        setIsOpen((prevIsOpen) => !prevIsOpen);
-      };
-
-      menuToggle.addEventListener("click", toggleNav);
-      return () => {
-        menuToggle.removeEventListener("click", toggleNav);
-      };
+    const selectedTheme = localStorage.getItem("selectedTheme");
+    if (selectedTheme === "dark") {
+      setDarkMode();
+    } else {
+      setLightMode();
     }
+    setIsDarkMode(selectedTheme === "dark");
+  }, []);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setWindowWidth(window.innerWidth);
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
   const closeNav = () => {
-    if (navRef.current.classList.contains(style.active)) {
-      navRef.current.classList.remove(style.active);
-      setIsOpen(false);
-    }
+    setIsOpen(false);
   };
-
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const location = useLocation();
-
-  useEffect(() => {
-    const user = localStorage.getItem("user");
-    setIsLoggedIn(!user);
-  }, []);
 
   const setDarkMode = () => {
     document.querySelector("body").setAttribute("data-theme", "dark");
     localStorage.setItem("selectedTheme", "dark");
+    setIsDarkMode(true);
   };
 
   const setLightMode = () => {
     document.querySelector("body").setAttribute("data-theme", "light");
     localStorage.setItem("selectedTheme", "light");
+    setIsDarkMode(false);
   };
 
-  const selectedTheme = localStorage.getItem("selectedTheme");
-  if (selectedTheme === "light") setLightMode();
   const toggleTheme = (e) => {
     if (e.target.checked) setDarkMode();
     else setLightMode();
@@ -73,6 +106,7 @@ const TopBar = () => {
   const resourcesItems = [
     { path: "/resources/link", label: "Links" },
     { path: "/resources/pdf", label: "PDFs" },
+    { path: "/resources/sandbox", label: "SandBox" },
   ];
 
   const handleProfileClick = () => {
@@ -84,85 +118,116 @@ const TopBar = () => {
   };
 
   const handleOutsideClick = (e) => {
-    if (e.target.className === style.modalOverlay) {
+    if (e.target.className === styles.modalOverlay) {
       setIsModalOpen(false);
     }
   };
 
+  const handleMenuToggle = () => {
+    setIsOpen((prevIsOpen) => !prevIsOpen);
+  };
+
+  const handleCheckboxChange = (e) => {
+    if (
+      location.pathname !== "/resources/link" &&
+      location.pathname !== "/resources/pdf"
+    ) {
+      setIsChecked(e.target.checked);
+    }
+  };
+
   return (
-    <div className={style.topbarContainer}>
-      <Link to="/home">
-        <img src={images.Logo_color} alt="Logo" className={style.webLogo} />
+    <div
+      className={`${styles.topbarContainer} ${
+        windowWidth <= 1024 && isOpen ? styles.bg : ""
+      }`}
+    >
+      <Link to="/">
+        <img src={images.Logo_color} alt="Logo" className={styles.webLogo} />
       </Link>
+
       {location.pathname !== "/" &&
         location.pathname !== "/home" &&
+        location.pathname !== "/admin" &&
         location.pathname !== "/admin/events" &&
         location.pathname !== "/admin/resources" &&
         location.pathname !== "/admin/teams" &&
         location.pathname !== "/auth/login" &&
-        location.pathname !== "/admin/approve" && <Navbar />}
-      {window.innerWidth > 1024 ? (
-        <div className={style.rightComponent}>
-          <label className={style.uiswitch}>
+        location.pathname !== "/admin/approve" &&
+        location.pathname !== "/admin/user" &&
+        location.pathname !== "/admin/feedback" &&
+        location.pathname !== "/admin/newsletter" && <Navbar />}
+
+      {windowWidth > 1024 ? (
+        <div className={styles.rightComponent}>
+          <label className={styles.uiswitch}>
             <input
               type="checkbox"
-              defaultChecked={selectedTheme === "dark"}
+              checked={isDarkMode}
               onChange={toggleTheme}
             />
-            <div className={style.slider}>
-              <div className={style.circle}></div>
+            <div className={styles.slider}>
+              <div className={styles.circle}></div>
             </div>
           </label>
 
           {isLoggedIn ? (
             <div onClick={handleProfileClick}>
-              <FaCircleUser color="white" className={style.profile} />
+              {!profilePicture ? (
+                <FaCircleUser className={styles.profile} />
+              ) : (
+                <img src={profilePicture} className={styles.profile} />
+              )}
             </div>
           ) : (
             <Link to="/auth/login">
-              <MdLogin color="white" className={style.profile} />
+              <MdLogin className={styles.profile} />
             </Link>
           )}
         </div>
       ) : (
-        <div className={style.rightComponent}>
-          <label className={style.uiswitch}>
+        <div className={styles.rightComponent}>
+          <label className={styles.uiswitch}>
             <input
               type="checkbox"
-              defaultChecked={selectedTheme === "dark"}
+              checked={isDarkMode}
               onChange={toggleTheme}
             />
-            <div className={style.slider}>
-              <div className={style.circle}></div>
+            <div className={styles.slider}>
+              <div className={styles.circle}></div>
             </div>
           </label>
 
-          <div className={style.outer}>
-            <nav ref={navRef}>
+          <div className={styles.outer}>
+            <nav className={isOpen ? styles.active : ""}>
               <ul>
                 {navItems.map((item) => (
                   <li
                     key={item.path}
                     onClick={closeNav}
                     className={
-                      location.pathname === item.path ? style.activeNavItem : ""
+                      location.pathname === item.path
+                        ? styles.activeNavItem
+                        : ""
                     }
                   >
                     <Link to={item.path}>{item.label}</Link>
                   </li>
                 ))}
                 <li>
-                  <div className={style.tab}>
+                  <div className={styles.tab}>
                     <input
                       type="checkbox"
                       name="accordion"
                       id="chck1"
-                      className={style.accordianInput}
+                      className={styles.accordianInput}
+                      checked={isChecked}
+                      onChange={handleCheckboxChange}
                     />
-                    <label className={style.tabLabel} htmlFor="chck1">
+                    <label className={styles.tabLabel} htmlFor="chck1">
                       Resources
                     </label>
-                    <div className={style.tabContent}>
+                    <div className={styles.tabContent}>
                       {resourcesItems.map((item) => (
                         <Link
                           key={item.path}
@@ -170,7 +235,7 @@ const TopBar = () => {
                           onClick={closeNav}
                           className={
                             location.pathname === item.path
-                              ? style.activeNavItem
+                              ? styles.activeNavItem
                               : ""
                           }
                         >
@@ -189,7 +254,7 @@ const TopBar = () => {
                 </li>
               </ul>
             </nav>
-            <div ref={menuToggleRef} className={style.menuToggle}>
+            <div className={styles.menuToggle} onClick={handleMenuToggle}>
               {isOpen ? <RiCloseFill /> : <RiMenu3Fill />}
             </div>
           </div>
@@ -197,9 +262,9 @@ const TopBar = () => {
       )}
 
       {isModalOpen && (
-        <div className={style.modalOverlay} onClick={handleOutsideClick}>
-          <div className={style.modalContainer}>
-            <Profile onClose={handleCloseModal} />
+        <div className={styles.modalOverlay} onClick={handleOutsideClick}>
+          <div className={styles.modalContainer}>
+            <Profile onClose={handleCloseModal} setIsVisible={setIsVisible} />
           </div>
         </div>
       )}

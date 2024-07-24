@@ -1,82 +1,110 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import style from "../module/links.module.css";
 import DropdownMenu from "./DropdownMenu";
 import { IoSearch } from "react-icons/io5";
 import Button from "./Button";
+import { useDispatch, useSelector } from "react-redux";
+import axios from "axios";
+import { setResources } from "../features/resources/resourceSlice";
+import { Link } from "react-router-dom";
+import Loader from "./Loader";
+import { FaLink } from "react-icons/fa";
 
 const Links = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [filteredLinks, setFilteredLinks] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState("all");
 
-  const handleSearchChange = (e) => {
-    setSearchQuery(e.target.value);
+  const dispatch = useDispatch();
+  const links = useSelector((state) => state.resource.resources) || [];
+
+  const headers = {
+    "Content-Type": "application/json",
   };
 
-  const handleSearchClick = () => {
+  useEffect(() => {
+    const fetchLinks = async () => {
+      setLoading(true);
+      try {
+        const res = await axios.post(
+          `${process.env.REACT_APP_BASE_URL}resources/api/v1/filterResources`,
+          { category: "link" },
+          { withCredentials: true, headers }
+        );
+        dispatch(setResources(res.data.data));
+        setLoading(false);
+      } catch (error) {
+        console.error("Error fetching links:", error);
+        setLoading(false);
+      }
+    };
+
+    fetchLinks();
+  }, [dispatch]);
+
+  const handleSearchChange = (e) => {
+    const query = e.target.value;
+    setSearchQuery(query);
+    searchLinks(query);
+  };
+
+  const handleFilterChange = (filter) => {
+    setFilter(filter);
+  };
+
+  const searchLinks = (query) => {
     const newFilteredLinks = links.filter(
       (link) =>
-        link.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        link.description.toLowerCase().includes(searchQuery.toLowerCase())
+        link.title.toLowerCase().includes(query.toLowerCase()) ||
+        link.description.toLowerCase().includes(query.toLowerCase())
     );
     setFilteredLinks(newFilteredLinks);
     setIsSearching(true);
   };
 
-  const links = [
-    {
-      title: "Title 1",
-      description:
-        "Description 1 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo co",
-      url: "https://material/neuralize/xyz/abc1",
-    },
-    {
-      title: "Title 2",
-      description:
-        "Description 2 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo co",
-      url: "https://material/neuralize/xyz/abc2",
-    },
-    {
-      title: "Title 3",
-      description:
-        "Description 3 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo co",
-      url: "https://material/neuralize/xyz/abc3",
-    },
-    {
-      title: "Title 4",
-      description:
-        "Description 4 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo co",
-      url: "https://material/neuralize/xyz/abc4",
-    },
-    {
-      title: "Title 5",
-      description:
-        "Description 5 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo co",
-      url: "https://material/neuralize/xyz/abc5",
-    },
-    {
-      title: "Title 6",
-      description:
-        "Description 6 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo co",
-      url: "https://material/neuralize/xyz/abc6",
-    },
-    {
-      title: "Title 7",
-      description:
-        "Description 7 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo co",
-      url: "https://material/neuralize/xyz/abc7",
-    },
-  ];
+  const handleKeyPress = (e) => {
+    if (e.key === "Enter") {
+      searchLinks(searchQuery);
+    }
+  };
 
-  const displayedLinks = isSearching ? filteredLinks : links;
+  const filterItems = (items) => {
+    const currentDate = new Date();
+    if (filter === "currentMonth") {
+      const currentMonth = currentDate.getMonth();
+      const currentYear = currentDate.getFullYear();
+      return items.filter((item) => {
+        const itemDate = new Date(item.createdAt);
+        return (
+          itemDate.getMonth() === currentMonth &&
+          itemDate.getFullYear() === currentYear
+        );
+      });
+    } else if (filter === "last6Months") {
+      const sixMonthsAgo = new Date();
+      sixMonthsAgo.setMonth(currentDate.getMonth() - 6);
+      return items.filter((item) => {
+        const itemDate = new Date(item.createdAt);
+        return itemDate >= sixMonthsAgo && itemDate <= currentDate;
+      });
+    } else if (filter === "lastYear") {
+      const lastYear = currentDate.getFullYear() - 1;
+      return items.filter((item) => {
+        const itemDate = new Date(item.createdAt);
+        return itemDate.getFullYear() === lastYear;
+      });
+    }
+    return items;
+  };
+
+  const displayedLinks = isSearching ? filteredLinks : filterItems(links);
 
   return (
     <div className={style.body}>
       <div className={style.header}>
         <div className={style.inside}>
-          <div className={style.title}>
-            {/* <DropdownMenu /> */}
-          </div>
           <div className={style.search}>
             <input
               type="text"
@@ -84,28 +112,36 @@ const Links = () => {
               placeholder="Search..."
               value={searchQuery}
               onChange={handleSearchChange}
+              onKeyPress={handleKeyPress}
             />
             <IoSearch
               className={style.searchIcon}
-              onClick={handleSearchClick}
+              onClick={() => searchLinks(searchQuery)}
             />
-             <DropdownMenu />
+            <DropdownMenu onFilterChange={handleFilterChange} />
           </div>
         </div>
       </div>
-      <div className={style.parent}>
-        {displayedLinks.map((link, index) => (
-          <div key={index} className={style.element}>
-            <h3>{link.title}</h3>
-            <p>{link.description}</p>
-         <Button>
-
-              Explore now
-         </Button>
-       
-          </div>
-        ))}
-      </div>
+      {loading ? (
+        <Loader />
+      ) : displayedLinks.length === 0 ? (
+        <div className={style.noResults}>
+          <p>No resources found</p>
+        </div>
+      ) : (
+        <div className={style.parent}>
+          {displayedLinks.map((link, index) => (
+            <div key={index} className={style.element}>
+              <FaLink />
+              <h3>{link.title}</h3>
+              <p>{link.description}</p>
+              <Link to={link.link} target="_blank" rel="noopener noreferrer">
+                <Button>Explore now</Button>
+              </Link>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

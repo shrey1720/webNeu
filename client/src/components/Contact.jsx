@@ -1,102 +1,158 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import style from "../module/contact.module.css";
 import { Link } from "react-router-dom";
-import { IoLogoFacebook } from "react-icons/io";
-import { IoLogoInstagram } from "react-icons/io";
-import { IoLogoLinkedin } from "react-icons/io";
-import { FaXTwitter } from "react-icons/fa6";
+import { IoLogoInstagram, IoLogoLinkedin } from "react-icons/io";
+import { FaWhatsapp, FaDiscord } from "react-icons/fa";
 import { FaSquareGithub } from "react-icons/fa6";
 import Button from "./Button";
+import axios from "axios";
+import Loader from "./Loader";
+import { toast, ToastContainer } from "react-toastify";
+
 const Contact = () => {
+  const [loading, setLoading] = useState(false);
+  const nameRef = useRef("");
+  const emailRef = useRef("");
+  const messageRef = useRef("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    const name = nameRef.current.value;
+    const email = emailRef.current.value;
+    const message = messageRef.current.value;
+
+    axios
+      .post(`${process.env.REACT_APP_BASE_URL}contact/api/v1/sendQuery`, {
+        name,
+        email,
+        query: message,
+      })
+      .then((res) => {
+        setLoading(false);
+        if (res.data.success) {
+          toast.success(res.data.message, {
+            autoClose: 1500,
+            closeButton: false,
+          });
+        } else {
+          toast.error(res.data.message, {
+            autoClose: 1500,
+            closeButton: false,
+          });
+        }
+      })
+      .catch((error) => {
+        setLoading(false);
+         toast.error(error.response.data.message, {
+           autoClose: 1500,
+           closeButton: false,
+         });
+      });
+  };
+
+  if (loading) {
+    return <Loader />;
+  }
+
   return (
-    <section id="contact" className={style.contactBody}>
-      <div className="teamTitle">
-        <span className="visibility">Contact</span>
-      </div>
-      <div className={style.contactWrapper}>
-        <form id="contact-form" className={style.contactForm}>
-          <div className={style.formGroup}>
-            <div className={style.formControlWrapper}>
-              <input
-                type="text"
-                className={style.formControl}
-                id="name"
-                placeholder="NAME"
-                name="name"
-                defaultValue=""
-                required=""
-              />
-            </div>
-          </div>
-          <div className={style.formGroup}>
-            <div className={style.formControlWrapper}>
-              <input
-                type="email"
-                className={style.formControl}
-                id="email"
-                placeholder="EMAIL"
-                name="email"
-                defaultValue=""
-                required=""
-              />
-            </div>
-          </div>
-          <textarea
-            className={style.formControl}
-            rows={10}
-            placeholder="MESSAGE"
-            name="message"
-            required=""
-            defaultValue={""}
-          />
-          <Button>SEND</Button>
-        </form>
-        <div className={style.directContactContainer}>
-          <ul className={style.contactList}>
-            <li className={style.listItem}>
-              <span className={style.contactText}>City, State</span>
-            </li>
-            <li className={style.listItem}>
-              <span className={style.contactText}>
-                <a href="mailto:#" title="Send me an email">
-                  hitmeup@gmail.com
-                </a>
-              </span>
-            </li>
-          </ul>
-          <hr />
-          <ul className={style.socialMediaList}>
-            <li>
-              <Link to="/" target="_blank" className={style.socialIcon}>
-                <FaSquareGithub size={35} />
-              </Link>
-            </li>
-            <li>
-              <Link to="/" target="_blank" className={style.socialIcon}>
-                <IoLogoFacebook size={35} />
-              </Link>
-            </li>
-            <li>
-              <Link to="/" target="_blank" className={style.socialIcon}>
-                <IoLogoInstagram size={35} />
-              </Link>
-            </li>
-            <li>
-              <Link to="/" target="_blank" className={style.socialIcon}>
-                <IoLogoLinkedin size={35} />
-              </Link>
-            </li>
-            <li>
-              <Link to="/" target="_blank" className={style.socialIcon}>
-                <FaXTwitter size={35} />
-              </Link>
-            </li>
-          </ul>
-          <hr />
-          <div className={style.copyright}>© ALL OF THE RIGHTS RESERVED</div>
+    <>
+      <ToastContainer />
+
+      <section id="contact" className={style.contactBody}>
+        <div className="teamTitle">
+          <span className="visibility">Contact</span>
         </div>
-      </div>
-    </section>
+        <div className={style.contactWrapper}>
+          <form
+            id="contact-form"
+            className={style.contactForm}
+            onSubmit={handleSubmit}
+          >
+            <div className={style.formGroup}>
+              <div className={style.formControlWrapper}>
+                <input
+                  type="text"
+                  className={style.formControl}
+                  ref={nameRef}
+                  id="name"
+                  placeholder="NAME"
+                  name="name"
+                  required
+                />
+              </div>
+            </div>
+            <div className={style.formGroup}>
+              <div className={style.formControlWrapper}>
+                <input
+                  type="email"
+                  className={style.formControl}
+                  id="email"
+                  ref={emailRef}
+                  placeholder="EMAIL"
+                  name="email"
+                  required
+                />
+              </div>
+            </div>
+            <textarea
+              className={style.formControl}
+              rows={10}
+              placeholder="MESSAGE"
+              name="message"
+              ref={messageRef}
+              required
+            />
+            <Button>SEND</Button>
+          </form>
+          <div className={style.directContactContainer}>
+            <ul className={style.contactList}>
+              <li className={style.listItem}>
+                <span className={style.contactText}>Vadodara,Gujarat</span>
+              </li>
+              <li className={style.listItem}>
+                <span className={style.contactText}>
+
+                    neuralize@msubaroda.ac.in
+
+                </span>
+              </li>
+            </ul>
+            <hr />
+            <ul className={style.socialMediaList}>
+              <li>
+                <Link to="/" target="_blank" className={style.socialIcon}>
+                  <FaSquareGithub size={35} />
+                </Link>
+              </li>
+              <li>
+                <Link to="/" target="_blank" className={style.socialIcon}>
+                  <FaWhatsapp size={35} />
+                </Link>
+              </li>
+              <li>
+                <Link to="/" target="_blank" className={style.socialIcon}>
+                  <IoLogoInstagram size={35} />
+                </Link>
+              </li>
+              <li>
+                <Link to="/" target="_blank" className={style.socialIcon}>
+                  <IoLogoLinkedin size={35} />
+                </Link>
+              </li>
+              <li>
+                <Link to="/" target="_blank" className={style.socialIcon}>
+                  <FaDiscord size={35} />
+                </Link>
+              </li>
+            </ul>
+            <hr />
+            <div className={style.copyright}>© ALL OF THE RIGHTS RESERVED</div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 };
 

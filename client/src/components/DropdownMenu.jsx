@@ -1,11 +1,17 @@
 import React, { useState } from "react";
 import styles from "../module/dropdown.module.css";
 import { FaFilter } from "react-icons/fa";
-const DropdownMenu = () => {
+
+const DropdownMenu = ({ onFilterChange }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
+  };
+
+  const handleFilterChange = (filter) => {
+    onFilterChange(filter);
+    setIsOpen(false);
   };
 
   return (
@@ -18,17 +24,37 @@ const DropdownMenu = () => {
           aria-orientation="vertical"
           aria-labelledby="menu-button"
         >
-          <a href="#option1" className={styles.menuItem} role="menuitem">
-            Option 1
+          <a
+            href="#all"
+            className={styles.menuItem}
+            role="menuitem"
+            onClick={() => handleFilterChange("all")}
+          >
+            All Resources
           </a>
-          <a href="#option2" className={styles.menuItem} role="menuitem">
-            Option 2
+          <a
+            href="#currentMonth"
+            className={styles.menuItem}
+            role="menuitem"
+            onClick={() => handleFilterChange("currentMonth")}
+          >
+            Current Month
           </a>
-          <a href="#option3" className={styles.menuItem} role="menuitem">
-            Option 3
+          <a
+            href="#last6Months"
+            className={styles.menuItem}
+            role="menuitem"
+            onClick={() => handleFilterChange("last6Months")}
+          >
+            Last 6 Months
           </a>
-          <a href="#option4" className={styles.menuItem} role="menuitem">
-            Option 4
+          <a
+            href="#lastYear"
+            className={styles.menuItem}
+            role="menuitem"
+            onClick={() => handleFilterChange("lastYear")}
+          >
+            Last Year
           </a>
         </div>
       )}

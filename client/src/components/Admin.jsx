@@ -8,6 +8,9 @@ import Resources from "./AdminLinks";
 import ResForm from "./UpResources";
 import Teams from "./Adminteam";
 import Approveteam from "./Approveteam";
+import AdminUser from "./AdminUser";
+import AdminFeedback from "./AdminFeedback";
+import AdminNewsLetter from "./AdminNewsLetter";
 
 const Admin = () => {
   const [showNewComponent, setShowNewComponent] = useState(false);
@@ -18,9 +21,9 @@ const Admin = () => {
     setIsDropdownOpen(!isDropdownOpen);
   };
 
-    const handleMenuItemClick = () => {
-      setIsDropdownOpen(false); 
-    };
+  const handleMenuItemClick = () => {
+    setIsDropdownOpen(false);
+  };
 
   return (
     <div className={styles.outerContainer}>
@@ -81,11 +84,50 @@ const Admin = () => {
                     ? `${styles.sidebarLink} ${styles.active}`
                     : styles.sidebarLink
                 }
+                to="/admin/user"
+              >
+                Users
+              </NavLink>
+            </li>
+            <li className={styles.sidebarItem}>
+              <NavLink
+                onClick={handleMenuItemClick}
+                className={({ isActive }) =>
+                  isActive
+                    ? `${styles.sidebarLink} ${styles.active}`
+                    : styles.sidebarLink
+                }
+                to="/admin/feedback"
+              >
+                Feedback
+              </NavLink>
+            </li>
+            <li className={styles.sidebarItem}>
+              <NavLink
+                onClick={handleMenuItemClick}
+                className={({ isActive }) =>
+                  isActive
+                    ? `${styles.sidebarLink} ${styles.active}`
+                    : styles.sidebarLink
+                }
+                to="/admin/newsletter"
+              >
+                Newsletter
+              </NavLink>
+            </li>
+            {/* <li className={styles.sidebarItem}>
+              <NavLink
+                onClick={handleMenuItemClick}
+                className={({ isActive }) =>
+                  isActive
+                    ? `${styles.sidebarLink} ${styles.active}`
+                    : styles.sidebarLink
+                }
                 to="/admin/approve"
               >
                 ApproveTeam
               </NavLink>
-            </li>
+            </li> */}
           </ul>
         </div>
 
@@ -113,6 +155,9 @@ const Admin = () => {
             />
             <Route path="/teams" element={<Teams />} />
             <Route path="/approve" element={<Approveteam />} />
+            <Route path="/user" element={<AdminUser />} />
+            <Route path="/feedback" element={<AdminFeedback />} />
+            <Route path="/newsletter" element={<AdminNewsLetter />} />
             <Route path="/" element={<Navigate replace to="/admin/events" />} />
           </Routes>
         </div>

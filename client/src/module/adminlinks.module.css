@@ -31,6 +31,7 @@
   font-family: var(--body);
   color: var(--secondary-color-a-dark);
   padding: 1.5rem;
+  min-height: 100%;
 }
 
 .element {
@@ -63,6 +64,7 @@
   margin: 10px 0;
   width: 80%;
   height: fit-content;
+  background-color: white;
   
 }
 

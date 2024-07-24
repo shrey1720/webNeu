@@ -2,18 +2,23 @@
   background-image: var(--background-image);
   font-family: var(--body);
   color: var(--text-color);
-  padding: 2rem;
-  min-height: 100vh;
+  min-height: calc(100vh - 5rem);
   padding-top: 5rem;
 }
 .logo {
   font-size: 20px;
-  margin-left: 3rem; 
+  margin-left: 3rem;
   color: white;
   display: flex;
   gap: 25px;
   margin: auto;
   cursor: pointer;
+}
+.noResults {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 18px;
+  color: var(--text-color);
 }
 
 .element {
@@ -167,10 +172,10 @@
     translate: -0.5rem;
     font-size: x-large;
   }
-  .searchBar{
+  .searchBar {
     margin-left: 0px;
   }
-  .inside{
+  .inside {
     margin-left: 0px;
   }
 }

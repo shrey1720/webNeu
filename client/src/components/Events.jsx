@@ -1,107 +1,247 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import style from "../module/event.module.css";
 import images from "../assets/images";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import Button from "./Button";
+import { useDispatch, useSelector } from "react-redux";
+import axios from "axios";
+import { setRecentEvent, setUpcomingEvent } from "../features/event/eventSlice";
+import Loader from "./Loader";
 
 const Events = () => {
+  const dispatch = useDispatch();
+  const isLoggedIn = useSelector((state) => state.user.isLoggedIn);
+
+  const upcomingEvent = useSelector((state) => state.event.upcomingEvent) || [];
+  const recentEvent = useSelector((state) => state.event.recentEvent) || [];
+
+  const [currentUpcomingSlideIndex, setCurrentUpcomingSlideIndex] = useState(0);
+  const [currentRecentSlideIndex, setCurrentRecentSlideIndex] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [remainingTime, setRemainingTime] = useState(null);
+
+  const headers = {
+    "Content-Type": "application/json",
+  };
+
+  useEffect(() => {
+    const fetchEvents = async () => {
+      setLoading(true);
+      try {
+        const upcomingEventsResponse = await axios.post(
+          `${process.env.REACT_APP_BASE_URL}events/api/v1/getEventsByType`,
+          { type: "upcoming" },
+          { headers, withCredentials: true }
+        );
+        dispatch(setUpcomingEvent(upcomingEventsResponse.data.data));
+
+        const recentEventsResponse = await axios.post(
+          `${process.env.REACT_APP_BASE_URL}events/api/v1/getEventsByType`,
+          { type: "current" },
+          { headers, withCredentials: true }
+        );
+        dispatch(setRecentEvent(recentEventsResponse.data.data));
+        setLoading(false);
+      } catch (error) {
+        console.error("Error fetching events:", error);
+        setLoading(false);
+      }
+    };
+
+    fetchEvents();
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (upcomingEvent.length > 0) {
+      const eventDate = new Date(upcomingEvent[currentUpcomingSlideIndex].date);
+      const now = new Date();
+      const difference = eventDate.getTime() - now.getTime();
+
+      const interval = setInterval(() => {
+        const updatedDifference = eventDate.getTime() - new Date().getTime();
+        if (updatedDifference <= 0) {
+          clearInterval(interval);
+          setRemainingTime(null);
+        } else {
+          setRemainingTime(updatedDifference);
+        }
+      }, 1000);
+
+      return () => clearInterval(interval);
+    }
+  }, [currentUpcomingSlideIndex, upcomingEvent]);
+
+  const nextUpcomingSlide = () => {
+    setCurrentUpcomingSlideIndex((prevIndex) =>
+      prevIndex === upcomingEvent.length - 1 ? 0 : prevIndex + 1
+    );
+  };
+
+  const prevUpcomingSlide = () => {
+    setCurrentUpcomingSlideIndex((prevIndex) =>
+      prevIndex === 0 ? upcomingEvent.length - 1 : prevIndex - 1
+    );
+  };
+
+  const nextRecentSlide = () => {
+    setCurrentRecentSlideIndex((prevIndex) =>
+      prevIndex === recentEvent.length - 1 ? 0 : prevIndex + 1
+    );
+  };
+
+  const prevRecentSlide = () => {
+    setCurrentRecentSlideIndex((prevIndex) =>
+      prevIndex === 0 ? recentEvent.length - 1 : prevIndex - 1
+    );
+  };
+
+  const formatTime = (time) => {
+    if (time === null) return "Event Ended";
+
+    const seconds = Math.floor((time / 1000) % 60);
+    const minutes = Math.floor((time / (1000 * 60)) % 60);
+    const hours = Math.floor((time / (1000 * 60 * 60)) % 24);
+    const days = Math.floor(time / (1000 * 60 * 60 * 24));
+
+    return `${days}:${hours}:${minutes}:${seconds}`;
+  };
+
+  const navigate = useNavigate();
+  const handleRegister = (event) => {
+    if (isLoggedIn) {
+      if (event === "upcoming") {
+        window.open(
+          upcomingEvent[currentUpcomingSlideIndex].registrationLink,
+          "_blank"
+        );
+      } else {
+        window.open(
+          recentEvent[currentRecentSlideIndex].registrationLink,
+          "_blank"
+        );
+      }
+    } else {
+      navigate("/auth/login");
+    }
+  };
+
   return (
     <div className={style.outerDiv}>
-      <div className="teamTitle">
-        <span className="visibility">Events</span>
-      </div>
-      <div className={style.secondOuter}>
-        <div className={style.upcome}>
-          <span className={style.utitle}>Upcoming Events</span>
-          <div className={style.uslider}>
-            <button className={style.prev} onclick="plusSlides(-1)">
-              <span className={style.first}>❮</span>
-              <span className={style.second}> ❮</span>
-            </button>
-            <div className={style.slider}>
-              <img src={images.event} alt="" className={style.eventImg} />
-              <div className={style.details}>
-                <div>Learn AI/ML</div>
-                <p>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi
-                  ad quaerat necessitatibus dolor aliquam quibusdam! Sapiente
-                  necessitatibus ab beatae molestias, alias provident similique,
-                  assumenda, enim iure facilis officia laboriosam est. Voluptas
-                  nisi, atque optio ipsam laboriosam temporibus praesentium
-                  nobis libero impedit voluptate expedita iste tempore cum
-                  officiis, molestiae, rem eaque! Odio provident voluptates
-                  eveniet pariatur repellat, molestias repellendus possimus
-                  cupiditate. Eum exercitationem laborum quaerat, suscipit iste
-                  minima temporibus obcaecati libero reprehenderit explicabo
-                  deserunt. Error accusamus temporibus perspiciatis? Nam
-                  perspiciatis omnis, laboriosam aut ipsam possimus consequatur
-                  itaque ratione laudantium placeat. Sint.
-                </p>
-                <div className={style.bot}>
-                  <div className={style.regBtn}>
-                    <Button>Register</Button>
-                  </div>
-                  <div>12:36:54</div>
-                </div>
-              </div>
-            </div>
-            <button className={style.next} onclick="plusSlides(1)">
-              <span className={style.first_n}>❯</span>
-              <span className={style.second_n}>❯</span>
-            </button>
+      {loading ? (
+        <Loader />
+      ) : (
+        <>
+          <div className="teamTitle">
+            <span className="visibility">Events</span>
           </div>
-        </div>
-
-        <div className={style.recent}>
-          <span className={style.rtitle}>Recent Events</span>
-          <div className={style.rslider}>
-            <button className={style.prev} onclick="plusSlides(-1)">
-              <span className={style.first}>❮</span>
-              <span className={style.second}> ❮</span>
-            </button>
-            <div className={style.slider}>
-              <img src={images.event} alt="" className={style.eventImg} />
-              <div className={style.details}>
-                <div>Learn AI/ML</div>
-                <p>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi
-                  ad quaerat necessitatibus dolor aliquam quibusdam! Sapiente
-                  necessitatibus ab beatae molestias, alias provident similique,
-                  assumenda, enim iure facilis officia laboriosam est. Voluptas
-                  nisi, atque optio ipsam laboriosam temporibus praesentium
-                  nobis libero impedit voluptate expedita iste tempore cum
-                  officiis, molestiae, rem eaque! Odio provident voluptates
-                  eveniet pariatur repellat, molestias repellendus possimus
-                  cupiditate. Eum exercitationem laborum quaerat, suscipit iste
-                  minima temporibus obcaecati libero reprehenderit explicabo
-                  deserunt. Error accusamus temporibus perspiciatis? Nam
-                  perspiciatis omnis, laboriosam aut ipsam possimus consequatur
-                  itaque ratione laudantium placeat. Sint.
-                </p>
-                <div className={style.bot}>
-                  <div className={style.regBtn}>
-                    <Button>Register</Button>
+          <div className={style.secondOuter}>
+            {upcomingEvent.length > 0 || recentEvent.length > 0 ? (
+              <>
+                <div className={style.upcome}>
+                  <span className={style.utitle}>Upcoming Events</span>
+                  <div className={style.uslider}>
+                    <button className={style.prev} onClick={prevUpcomingSlide}>
+                      <span className={style.first}>❮</span>
+                      <span className={style.second}>❮</span>
+                    </button>
+                    {upcomingEvent.length > 0 ? (
+                      <div className={style.slider}>
+                        <img
+                          src={
+                            upcomingEvent[currentUpcomingSlideIndex].thumbnail
+                          }
+                          alt=""
+                          className={style.eventImg}
+                        />
+                        <div className={style.details}>
+                          <div>
+                            {upcomingEvent[currentUpcomingSlideIndex].title}
+                          </div>
+                          <p>
+                            {
+                              upcomingEvent[currentUpcomingSlideIndex]
+                                .description
+                            }
+                          </p>
+                          <div
+                            className={style.bot}
+                            onClick={() => handleRegister("upcoming")}
+                          >
+                            <div className={style.regBtn}>
+                              <Button>Register</Button>
+                            </div>
+                            <div>{formatTime(remainingTime)}</div>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <h1>No upcoming Events</h1>
+                    )}
+                    <button className={style.next} onClick={nextUpcomingSlide}>
+                      <span className={style.first_n}>❯</span>
+                      <span className={style.second_n}>❯</span>
+                    </button>
                   </div>
                 </div>
-              </div>
-            </div>
-            <button className={style.next} onclick="plusSlides(1)">
-              <span className={style.first_n}>❯</span>
-              <span className={style.second_n}>❯</span>
-            </button>
-          </div>
-        </div>
 
-        <Link to="/events/previous" className={style.linkin}>
-          <div className={style.previous}>
-            <span className={style.tit}>Previous Events</span>
-            <button className={style.next}>
-              <span className={style.first_n}>❯</span>
-              <span className={style.second_n}>❯</span>
-            </button>
+                <div className={style.recent}>
+                  <span className={style.rtitle}>Recent Events</span>
+                  <div className={style.rslider}>
+                    <button className={style.prev} onClick={prevRecentSlide}>
+                      <span className={style.first}>❮</span>
+                      <span className={style.second}>❮</span>
+                    </button>
+                    {recentEvent.length > 0 ? (
+                      <div className={style.slider}>
+                        <img
+                          src={recentEvent[currentRecentSlideIndex].thumbnail}
+                          alt=""
+                          className={style.eventImg}
+                        />
+                        <div className={style.details}>
+                          <div>
+                            {recentEvent[currentRecentSlideIndex].title}
+                          </div>
+                          <p>
+                            {recentEvent[currentRecentSlideIndex].description}
+                          </p>
+                          <div
+                            className={style.bot}
+                            onClick={() => handleRegister("recent")}
+                          >
+                            <div className={style.regBtn}>
+                              <Button>Register</Button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <h1>No recent Events</h1>
+                    )}
+                    <button className={style.next} onClick={nextRecentSlide}>
+                      <span className={style.first_n}>❯</span>
+                      <span className={style.second_n}>❯</span>
+                    </button>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className={style.comingSoon}>
+                <h1>coming soon...</h1>
+              </div>
+            )}
+            <Link to="/events/previous" className={style.linkin}>
+              <div className={style.previous}>
+                <span className={style.tit}>Previous Events</span>
+                <button className={style.next}>
+                  <span className={style.first_n}>❯</span>
+                  <span className={style.second_n}>❯</span>
+                </button>
+              </div>
+            </Link>
           </div>
-        </Link>
-      </div>
+        </>
+      )}
     </div>
   );
 };

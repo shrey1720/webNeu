@@ -6,7 +6,7 @@
   align-items: center;
   border-radius: 16px;
 
-  background: var(--glassmorph-color1);
+  /* background: var(--glassmorph-color1); */
   box-shadow: 0 8px 32px 0 var(--glassmorph-color2);
   backdrop-filter: blur(11px);
   -webkit-backdrop-filter: blur(11px);
@@ -17,7 +17,7 @@
   margin-bottom: 15vh;
   grid-area: event-slider;
   width: 90vw;
-  height: 80vh;
+  height: 100vh;
 }
 
 .prev,
@@ -114,7 +114,7 @@
 }
 
 .textContainerCard {
-  width: 80%;
+  width: 70%;
   text-align: center;
   transition: opacity 2s ease, transform 1s ease;
   opacity: 0;
@@ -148,7 +148,7 @@
 @media (min-width: 768px) and (max-width: 1199px) {
   .eventSlider {
     width: 90vw;
-    height: 60vh;
+    height: 90vh;
 
     font-size: 13px;
   }

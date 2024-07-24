@@ -5,7 +5,7 @@ const loggedIn = require("../middleware/loggedIn.js");
 const catchAsync = require("../utils/catchAsync.js");
 const DeletedUser = require("../models/deletedUser.js");
 const axios = require("axios");
-const { incrementUserCount } = require("../utils/counts.js");
+// const { incrementUserCount } = require("../utils/counts.js");
 const User = require("../models/user.js");
 
 router.get("/register", passport.authenticate("linkedin"));
@@ -110,7 +110,7 @@ router.get(
         const savedUser = await newUser.save();
 
         req.user = savedUser;
-        await incrementUserCount();
+        // await incrementUserCount();
       } else {
         req.user = foundUser;
       }

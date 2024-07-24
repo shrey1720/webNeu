@@ -1,27 +1,143 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import axios from "axios";
 import styles from "../module/profile.module.css";
 import images from "../assets/images";
 import Button from "./Button";
-import { FaEdit } from "react-icons/fa";
-const Profile = () => {
+import Loader from "./Loader";
+import { setUser, logoutUser } from "../features/user/userSlice";
+import { useNavigate } from "react-router-dom";
+import {toast, ToastContainer} from "react-toastify";
+
+const Profile = ({ onClose, setIsVisible }) => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [isActive, setIsActive] = useState(false);
+  const { name, email, profilePicture } = useSelector((state) => state.user);
+  const [loading, setLoading] = useState(true);
+
+  const handleDeleteAccount = () => {
+    axios
+      .delete(`${process.env.REACT_APP_BASE_URL}users/api/v1/deleteProfile`, {
+        withCredentials: true,
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
+      .then((response) => {
+        console.log(response);
+        if (response.data.success) {
+          window.location.href = "/";
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to delete user account");
+      });
+  };
+
+  useEffect(() => {
+    axios
+      .get(`${process.env.REACT_APP_BASE_URL}users/api/v1/getProfile`, {
+        withCredentials: true,
+      })
+      .then((response) => {
+        const { name, email, profilePicture, isAdmin, _id } =
+          response.data.data;
+        dispatch(setUser({ name, email, profilePicture, isAdmin, _id }));
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error(error);
+        console.error("Failed to fetch user details");
+        setLoading(false);
+      });
+  }, [dispatch]);
+
+  useEffect(() => {
+    axios
+      .get(`${process.env.REACT_APP_BASE_URL}newsLetter/api/v1/getStatus`, {
+        withCredentials: true,
+      })
+      .then((response) => {
+        console.log(response);
+        setIsActive(response.data.data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error(error);
+        console.error("Failed to fetch newsletter status");
+        setLoading(false);
+      });
+  }, [dispatch]);
+
+  const handleLogout = () => {
+    axios
+      .post(
+        `${process.env.REACT_APP_BASE_URL}auth/api/v1/google/logout`,
+        {},
+        { withCredentials: true }
+      )
+      .then((response) => {
+        if (response.data.success) {
+          window.location.href = "/auth/login";
+          dispatch(logoutUser());
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  };
+
+  const handleRedirectAndScroll = () => {
+    navigate("/");
+    onClose(true);
+    setIsVisible(false);
+    setTimeout(() => {
+      const footerElement = document.getElementById("footer");
+      if (footerElement) {
+        footerElement.scrollIntoView({ behavior: "smooth" });
+      }
+    }, 100);
+  };
+
+  const handleToggle = async () => {
+    setIsActive(!isActive);
+    axios
+      .put(
+        `${process.env.REACT_APP_BASE_URL}newsletter/api/v1/updatenewsletter`,
+        {},
+        { withCredentials: true }
+      )
+      .then((res) => {
+        console.log(res);
+        if (!res.data.success) {
+           toast.info(res.data.message, {
+            autoClose: 1500,
+            closeButton: false,
+          })
+        }
+        else{
+          toast.success(res.data.message,{
+            autoClose:1500,
+            closeButton:false,
+          })
+        }
+      });
+  };
+
+  if (loading) {
+    return <Loader />;
+  }
+
   return (
     <div className={styles.container}>
-      {/* <button className={styles.closeButton} onClick={onClose}>
-        &times;
-      </button> */}
-
+      <ToastContainer />
       <div className={styles.wrapper}>
         <div className={styles.avatarUpload}>
-          <div className={styles.avatarEdit}>
-            <input type="file" id="imageUpload" accept=".png, .jpg, .jpeg" />
-            <label htmlFor="imageUpload">
-              <FaEdit className={styles.pen} />
-            </label>
-          </div>
           <div className={styles.avatarPreview}>
             <div id="imagePreview">
               <img
-                src={images.Logo_color}
+                src={profilePicture || images.Logo_color}
                 className={`${styles.photo}`}
                 alt=""
               />
@@ -31,45 +147,24 @@ const Profile = () => {
         <div className={styles.formContainer}>
           <div className={`${styles.passwordUser}`}>
             <div className={styles.inputField}>
-              <input type="text" required value={"shubh21"} />
+              <input type="text" required value={name} readOnly />
               <label>UserName</label>
             </div>
-            <div className={styles.inputField}>
-              <input type="text" required value={"shubhdoshi21@gmail.com"} />
-              <label>EmailId</label>
-            </div>
+            {email && (
+              <div className={styles.inputField}>
+                <input type="text" required value={email} readOnly />
+                <label>EmailId</label>
+              </div>
+            )}
           </div>
         </div>
       </div>
       <div className={styles.wrapper}>
         <div className={styles.tabs}>
-          <div className={styles.tab}>
-            <input
-              type="checkbox"
-              name="accordion"
-              id="chck1"
-              className={styles.accordianInput}
-            />
-            <label className={styles.tabLabel} htmlFor="chck1">
-              Change Password
-            </label>
-            <div className={styles.tabContent}>
-              <div className={`${styles.password}`}>
-                <div className={styles.inputField}>
-                  <input type="password" required />
-                  <label>Current Password</label>
-                </div>
-                <div className={styles.inputField}>
-                  <input type="password" required />
-                  <label>New Password</label>
-                </div>
-                <div className={styles.inputField}>
-                  <input type="password" required />
-                  <label>Confirm Password</label>
-                </div>
-              </div>
-            </div>
-          </div>
+          <p>To start the Newsletter click here and add email</p>
+          <button onClick={handleRedirectAndScroll} className="button">
+            Subscribe
+          </button>
           <div className={styles.tab}>
             <input
               type="checkbox"
@@ -82,37 +177,19 @@ const Profile = () => {
             </label>
             <div className={styles.tabContent}>
               <div className={`${styles.news}`}>
-                <div className={``}>
-                  <input
-                    type="checkbox"
-                    className={`${styles.check}`}
-                    id="notifications-blog"
-                    defaultChecked=""
-                  />
+                <div className={`${styles.newsletter}`}>
+                  <label className={styles.uiswitch}>
+                    <input
+                      type="checkbox"
+                      checked={isActive}
+                      onChange={handleToggle}
+                    />
+                    <div className={styles.slider}>
+                      <div className={styles.circle}></div>
+                    </div>
+                  </label>
                   <label className={``} htmlFor="notifications-blog">
-                    Blog posts
-                  </label>
-                </div>
-                <div className={``}>
-                  <input
-                    type="checkbox"
-                    className={`${styles.check}`}
-                    id="notifications-news"
-                    defaultChecked=""
-                  />
-                  <label className={``} htmlFor="notifications-news">
                     Newsletter
-                  </label>
-                </div>
-                <div className={``}>
-                  <input
-                    type="checkbox"
-                    className={`${styles.check}`}
-                    id="notifications-offers"
-                    defaultChecked=""
-                  />
-                  <label className={``} htmlFor="notifications-offers">
-                    Personal Offers
                   </label>
                 </div>
               </div>
@@ -123,10 +200,10 @@ const Profile = () => {
           <div className={styles.button} type="submit">
             <Button>Save</Button>
           </div>
-          <div className={`${styles.button}`}>
+          <div className={`${styles.button}`} onClick={handleDeleteAccount}>
             <Button>Delete Account</Button>
           </div>
-          <div className={styles.button}>
+          <div className={styles.button} onClick={handleLogout}>
             <Button>Logout</Button>
           </div>
         </div>

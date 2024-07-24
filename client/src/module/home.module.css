@@ -10,7 +10,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
+  width: 99.5%;
   height: 100%;
   pointer-events: none;
 }
@@ -33,10 +33,10 @@
   height: 70vh;
   margin-top: 15vh;
 
-  background: var(--glassmorph-color1);
+  /* background: var(--glassmorph-color1); */
   box-shadow: 0 8px 32px 0 var(--glassmorph-color2);
-  backdrop-filter: blur(11px);
-  -webkit-backdrop-filter: blur(11px);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.18);
 
@@ -55,7 +55,7 @@
 
 .textOverlay {
   position: absolute;
-  font-size: 20px;
+  font-size: 30px;
   color: var(--text-color);
   border-radius: 1em;
   max-width: 100%;
@@ -98,7 +98,7 @@
   flex-direction: row;
   justify-content: space-around;
   align-items: center;
-  background: var(--glassmorph-color1);
+  /* background: var(--glassmorph-color1); */
   box-shadow: 0 8px 32px 0 var(--glassmorph-color2);
   backdrop-filter: blur(11px);
   -webkit-backdrop-filter: blur(11px);
@@ -138,13 +138,16 @@
 .sliderHome {
   display: grid;
   grid-template-columns: 2fr 0.1fr;
-  grid-template-areas: "slide-content dots";
+  grid-template-rows:0.1fr 1fr;
+  grid-template-areas:
+  "header header"
+  "slide-content dots";
   gap: 2em;
   justify-items: center;
   align-self: center;
   align-content: center;
   align-items: center;
-  background: var(--glassmorph-color1);
+  /* background: var(--glassmorph-color1); */
   box-shadow: 0 8px 32px 0 var(--glassmorph-color2);
   backdrop-filter: blur(10px);
   border-radius: 5px;
@@ -157,6 +160,9 @@
   margin-bottom: 20em;
 }
 
+.header{
+  grid-area: header;
+}
 .textCon {
   grid-area: text-con;
   color: var(--text-color);
@@ -166,21 +172,24 @@
   align-self: center;
   width: 100%;
   opacity: 1;
-  font-size: 20px;
+  font-size: 40px;
+  font-weight: bold;
   transition: opacity 0.5s ease-in-out;
   font-family: var(--body);
 }
 
 .imgCon {
-  width: 100%;
-  height: 100%;
+  width: 70%;
+  height: 70%;
   grid-area: img-con;
+  border-radius: 1em;
   align-self: center;
-  object-fit: contain;
+  object-fit: cover;
   justify-self: center;
   opacity: 1;
   transition: opacity 0.5s ease-in-out;
 }
+
 
 .sliderContent {
   text-align: center;
@@ -224,7 +233,8 @@
     height: 80vh;
   }
   .textOverlay {
-    font-size: 1.4vw;
+    font-size: 1.5vw;
+    text-align: center;
   }
 }
 
@@ -321,9 +331,10 @@
     height: auto;
     padding: auto;
     font-size: 15px;
-    grid-template-rows: 2fr 0.1fr;
+    grid-template-rows:0.1fr 1fr 0.1fr;
     grid-template-columns: 1fr;
     grid-template-areas:
+    "header"
       "slide-content"
       "dots";
   }
@@ -333,7 +344,7 @@
   }
   .imgCon {
     width: 70%;
-    height: 70%;
+    height: auto;
     grid-area: img-con;
     object-fit: scale-down;
     opacity: 1;
@@ -345,8 +356,7 @@
     grid-template-areas: "img-con" "text-con";
     gap: 1em;
     width: 100%;
-    height: fit-content;
-    max-height: 70vh;
+    height: 60%;
   }
 
   .textCon {
@@ -369,6 +379,10 @@
     font-size: 3vw;
     padding: 1em;
   }
+  .header{
+    font-size: 1.5em;
+  
+  }
 }
 
 .sliderInput {
@@ -384,7 +398,7 @@
 
   box-shadow: hsla(0, 0%, 100%, 0.15) 0 1px 1px,
     inset hsla(0, 0%, 0%, 0.5) 0 0 0 1px;
-  background-color: hsla(0, 0%, 0%, 0.2);
+  background-color: rgba(255, 255, 255, 0.352);
   background-image: -webkit-radial-gradient(
    var(--text-color) 0%,
     var(--text-color) 15%,
@@ -419,4 +433,10 @@
 .sliderInput:checked ~ .sliderInput,
 .sliderInput:checked ~ .sliderInput:active {
   background-position: 0 -24px;
+}
+
+.counterNumber {
+  font-size: 3rem;
+  color: var(--text-color);
+  font-weight: bold;
 }

@@ -9,6 +9,7 @@ router.use(loggedIn);
 const newsLetterSchema = new mongoose.Schema({
   userId: {
     type: String,
+    required: true,
   },
   email: {
     type: String,
@@ -22,12 +23,81 @@ const newsLetterSchema = new mongoose.Schema({
 
 const Newsletter = mongoose.model("Newsletter", newsLetterSchema);
 
+router.get("/getStatus", async (req, res) => {
+  try {
+    let userId;
+
+    if (req.user && req.user.user) {
+      userId = req.user.user._id;
+    } else if (req.session && req.session.user) {
+      userId = req.session.user._id;
+    } else {
+      return res.json({
+        success: false,
+        status: 404,
+        message: "User not found",
+      });
+    }
+
+    const newsletters = await Newsletter.find({ userId });
+
+    res.json({
+      success: true,
+      status: 200,
+      message: "Status found successfully",
+      data: newsletters[0].isActive,
+    });
+  } catch (error) {
+    res.json({
+      success: false,
+      status: 500,
+      message: "Server error",
+      data: null,
+    });
+  }
+});
+
 router.post(
   "/newsletter",
   catchAsync(async (req, res) => {
-    const userId = req.user.userId;
+    let userId;
+    const schema = Joi.object({
+      email: Joi.string()
+        .email({ tlds: { allow: false } })
+        .required(),
+    });
+    
+    const { error } = schema.validate(req.body);
+    if (error)
+      return res.json({
+        status: 400,
+        success: false,
+        message: error.details[0].message,
+      });
+
     const email = req.body.email;
 
+    if (req.user && req.user.user) {
+      userId = req.user.user._id;
+    } else if (req.session && req.session.user) {
+      userId = req.session.user._id;
+    } else {
+      return res.json({
+        success: false,
+        status: 404,
+        message: "User not found",
+      });
+    }
+    const newsletters = await Newsletter.findOne({ userId });
+    if (newsletters) {
+      newsletters.email = email;
+      await newsletters.save();
+      return res.json({
+        success: true,
+        status: 200,
+        message: "Newsletter email changed successfully",
+      });
+    }
     if (!email) {
       return res.json({
         success: false,
@@ -57,26 +127,63 @@ router.post(
 router.put(
   "/updatenewsletter",
   catchAsync(async (req, res) => {
-    const userId = req.user.id;
+    let userId;
+
+    if (req.user && req.user.user) {
+      userId = req.user.user._id;
+    } else if (req.session && req.session.user) {
+      userId = req.session.user._id;
+    } else {
+      return res.json({
+        success: false,
+        status: 404,
+        message: "User not found",
+      });
+    }
 
     const newsletterEntry = await Newsletter.findOne({ userId });
     if (!newsletterEntry) {
       return res.json({
         success: false,
         status: 400,
-        message: "Newsletter entry not found",
+        message: "Please subscribe to newsletter first",
       });
     }
 
-    newsletterEntry.isActive = false;
+    newsletterEntry.isActive = !newsletterEntry.isActive;
     await newsletterEntry.save();
 
     res.json({
       success: true,
-      message: "Newsletter entry deactivated successfully",
+      message: newsletterEntry.isActive
+        ? "Newsletter entry activated successfully"
+        : "Newsletter entry deactivated successfully",
       data: newsletterEntry,
     });
   })
 );
+
+router.get("/getAllEmails", async (req, res) => {
+  try {
+    const newsletters = await Newsletter.find({ isActive: true });
+    const emails = newsletters.map((newsletter) => ({
+      userid: newsletter.userId, // ensure the keys are as desired
+      email: newsletter.email,
+    }));
+    res.json({
+      success: true,
+      status: 200,
+      message: "Emails found successfully",
+      data: emails,
+    });
+  } catch (error) {
+    res.json({
+      success: false,
+      status: 500,
+      message: "Server error",
+      data: null,
+    });
+  }
+});
 
 module.exports = router;

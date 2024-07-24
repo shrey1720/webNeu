@@ -1,0 +1,22 @@
+.notFound {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 4rem;
+}
+
+.message {
+  font-size: 1.5rem;
+}
+
+.button {
+  font-size: 1.2rem;
+  padding: 10px 20px;
+  margin-top: 20px;
+}

@@ -5,7 +5,7 @@ const User = require("../models/user.js");
 const bcrypt = require("bcrypt");
 const loggedIn = require("../middleware/loggedIn.js");
 const DeletedUser = require("../models/deletedUser.js");
-const { incrementUserCount } = require("../utils/counts.js");
+// const { incrementUserCount } = require("../utils/counts.js");
 const passport = require("passport");
 const Joi = require("joi");
 
@@ -62,7 +62,7 @@ router.post(
       password: await bcrypt.hash(password, salt),
     });
     await user.save();
-    await incrementUserCount();
+    // await incrementUserCount();
 
     req.logIn(user, (error) => {
       if (error) return next(error);

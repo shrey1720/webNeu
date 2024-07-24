@@ -37,7 +37,6 @@ app.use(
     saveUninitialized: false,
     store: MongoStore.create({ mongoUrl: process.env.MONGO_URI }),
     cookie: { maxAge: 1000 * 60 * 60 * 24 * 7 }, // 1 week
-    rolling: true, //redefining cookie age
   })
 );
 app.use(passport.initialize());

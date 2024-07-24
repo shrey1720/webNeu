@@ -3,6 +3,7 @@
   font-family: var(--body);
   color: var(--text-color);
   border: 1px solid rgba(255, 0, 0, 0);
+  min-height: 100vh;
 }
 
 .element {
@@ -48,6 +49,7 @@
 }
 .searchBar:focus {
   border: 1px solid var(--primary-color);
+  color: var(--text-color);
 }
 
 .searchBar::placeholder {
@@ -69,6 +71,12 @@
 .btns:hover {
   background-color: var(--secondary-color);
   border: 2px solid;
+  color: var(--text-color);
+}
+.noResults {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 18px;
   color: var(--text-color);
 }
 

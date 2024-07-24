@@ -7,11 +7,11 @@ const bcrypt = require("bcrypt");
 const joiSchema = require("../utils/joiSchema");
 const loggedIn = require("../middleware/loggedIn");
 const isAdmin = require("../middleware/isAdmin");
-const {
-  incrementDeletedUserCount,
-  decrementUserCount,
-  incrementUserCount,
-} = require("../utils/counts.js");
+// const {
+//   incrementDeletedUserCount,
+//   decrementUserCount,
+//   incrementUserCount,
+// } = require("../utils/counts.js");
 // const isAdminOrOwner = require("../middleware/isAdminOrOwner");
 
 router.use(loggedIn);
@@ -71,7 +71,7 @@ router.post(
     });
 
     const savedUser = await newUser.save();
-    await incrementUserCount();
+    // await incrementUserCount();
     res.json({
       success: true,
       status: 201,
@@ -304,7 +304,7 @@ router.delete(
     });
 
     await deletedUser.save();
-    await incrementDeletedUserCount();
+    // await incrementDeletedUserCount();
     console.log("reached after saving deleted user");
     let authType;
     if (req.user && req.user.user) {
@@ -393,10 +393,10 @@ router.delete(
     // console.log(req.user.user);
     if (req.user && req.user.user) {
       await User.findByIdAndDelete(req.user.user._id);
-      await decrementUserCount();
+      // await decrementUserCount();
     } else if (req.session && req.session.user) {
       await User.findByIdAndDelete(req.session.user._id);
-      await decrementUserCount();
+      // await decrementUserCount();
     }
 
     req.logout((err) => {

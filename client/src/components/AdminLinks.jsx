@@ -1,64 +1,62 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import style from "../module/adminlinks.module.css";
 import Button from "./Button";
+import { useDispatch, useSelector } from "react-redux";
+import axios from "axios";
+import { setResources } from "../features/resources/resourceSlice";
+import Loader from "./Loader";
+import { toast, ToastContainer } from "react-toastify";
 
 const AdminLinks = ({ setShowNewComponent1 }) => {
-  const [links, setLinks] = useState([
-    {
-      title: "Title 1",
-      description:
-        "Description 1 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo co",
-      url: "https://material/neuralize/xyz/abc1",
-    },
-    {
-      title: "Title 2",
-      description:
-        "Description 2 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo co",
-      url: "https://material/neuralize/xyz/abc2",
-    },
-    {
-      title: "Title 3",
-      description:
-        "Description 3 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo co",
-      url: "https://material/neuralize/xyz/abc3",
-    },
-    {
-      title: "Title 4",
-      description:
-        "Description 4 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo co",
-      url: "https://material/neuralize/xyz/abc4",
-    },
-    {
-      title: "Title 5",
-      description:
-        "Description 5 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo co",
-      url: "https://material/neuralize/xyz/abc5",
-    },
-    {
-      title: "Title 6",
-      description:
-        "Description 6 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo co",
-      url: "https://material/neuralize/xyz/abc6",
-    },
-    {
-      title: "Title 7",
-      description:
-        "Description 7 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo co",
-      url: "https://material/neuralize/xyz/abc7",
-    },
-  ]);
+  const dispatch = useDispatch();
+  const links = useSelector((state) => state.resource.resources);
+
+  const headers = {
+    "Content-Type": "application/json",
+  };
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchLinks = async () => {
+      setLoading(true);
+      try {
+        const res = await axios.get(
+          `${process.env.REACT_APP_BASE_URL}resources/api/v1/getResources`,
+          {
+            withCredentials: true,
+            headers: headers,
+          }
+        );
+        dispatch(setResources(res.data.data));
+        setLoading(false);
+      } catch (error) {
+       
+        setLoading(false);
+      }
+    };
+
+    fetchLinks();
+  }, [dispatch]);
+
   const [editingIndex, setEditingIndex] = useState(-1);
   const [editData, setEditData] = useState({
+    id: "",
     title: "",
     description: "",
-    url: "",
+    link: "",
   });
 
   const handleEditClick = (index) => {
     setEditingIndex(index);
-    setEditData(
-      index >= 0 ? links[index] : { title: "", description: "", url: "" }
-    );
+    const link = links[index];
+    setEditData({
+      id: link._id,
+      title: link.title,
+      description: link.description,
+      category: link.category,
+      link: link.link,
+    });
   };
 
   const handleChange = (e) => {
@@ -66,76 +64,166 @@ const AdminLinks = ({ setShowNewComponent1 }) => {
     setEditData({ ...editData, [name]: value });
   };
 
-  const handleSave = () => {
-    let updatedLinks = [...links];
-
-    updatedLinks[editingIndex] = editData;
-
-    setLinks(updatedLinks);
-    setEditingIndex(-1);
-    setEditData({ title: "", description: "", url: "" });
+  const handleSave = async () => {
+    setLoading(true);
+    try {
+      const res = await axios.put(
+        `${process.env.REACT_APP_BASE_URL}resources/api/v1/updateResource`,
+        { ...editData },
+        {
+          withCredentials: true,
+          headers: headers,
+        }
+      );
+      dispatch(
+        setResources(
+          links.map((link, index) =>
+            index === editingIndex ? res.data.data : link
+          )
+        )
+      );
+      setEditingIndex(-1);
+      setLoading(false);
+       if (res.data.success) {
+         toast.success(res.data.message, {
+           autoClose: 1500,
+           closeButton: false,
+         });
+       } else {
+         toast.error(res.data.message, {
+           autoClose: 1500,
+           closeButton: false,
+         });
+       }
+    } catch (error) {
+      setLoading(false);
+       toast.error(error.response.data.message, {
+         autoClose: 1500,
+         closeButton: false,
+       });
+    }
   };
+
+  const handleDelete = async (id) => {
+    setLoading(true);
+    try {
+      const res = await axios.delete(
+        `${process.env.REACT_APP_BASE_URL}resources/api/v1/deleteResource`,
+        {
+          data: { id },
+
+          withCredentials: true,
+          headers: headers,
+        }
+      );
+      console.log(res);
+      dispatch(setResources(links.filter((link) => link._id !== id)));
+      setLoading(false);
+       if (res.data.success) {
+         toast.success(res.data.message, {
+           autoClose: 1500,
+           closeButton:false
+         });
+       } else {
+         toast.error(res.data.message, {
+           autoClose: 1500,
+           closeButton: false,
+         });
+       }
+    } catch (error) {
+      setLoading(false);
+      toast.error(error.response.data.message, {
+        autoClose: 1500,
+        closeButton: false,
+      });
+    }
+  };
+
   const handleBlankCardClick = () => {
     setShowNewComponent1((showNewComponent1) => !showNewComponent1);
   };
 
-  const handleDelete = (indexToDelete) => {
-    const filteredLinks = links.filter((_, index) => index !== indexToDelete);
-    setLinks(filteredLinks);
+  const handleCancel = () => {
+    setEditingIndex(-1);
   };
-
   return (
+    <>
+    <ToastContainer />
+
     <div className={style.body}>
-      <div className={style.btnAdd} onClick={handleBlankCardClick}>
-        <Button>Add New Link</Button>
-      </div>
-      {links.map((link, index) => (
-        <div key={index} className={style.element}>
-          {editingIndex === index ? (
-            <>
-              <input
-                name="title"
-                value={editData.title}
-                onChange={handleChange}
-                className={style.title}
-              />
-              <textarea
-                name="description"
-                value={editData.description}
-                onChange={handleChange}
-                className={style.description}
-              />
-              <input
-                name="url"
-                value={editData.url}
-                className={style.urlLink}
-                onChange={handleChange}
-              />
-              <div className={style.btns} onClick={handleSave}>
-                <Button>Save</Button>
+      {loading ? (
+        <Loader />
+      ) : (
+        <>
+          <div className={style.btnAdd} onClick={handleBlankCardClick}>
+            <Button>Add New Resource</Button>
+          </div>
+          {links &&
+            links.map((link, index) => (
+              <div key={index} className={style.element}>
+                {editingIndex === index ? (
+                  <>
+                    <input
+                      name="title"
+                      value={editData.title}
+                      onChange={handleChange}
+                      className={style.title}
+                    />
+                    <textarea
+                      name="description"
+                      value={editData.description}
+                      onChange={handleChange}
+                      className={style.description}
+                    />
+                    <input
+                      name="category"
+                      value={editData.category}
+                      className={style.urlLink}
+                      onChange={handleChange}
+                    />
+                    {editData.category !== "pdf" && (
+                      <input
+                        name="link"
+                        value={editData.link}
+                        className={style.urlLink}
+                        onChange={handleChange}
+                      />
+                    )}
+                    <div className={style.editButtons}>
+                      <div onClick={handleSave}>
+                        <Button>Save</Button>
+                      </div>
+                      <div onClick={handleCancel}>
+                        <Button>Cancel</Button>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <h3>{link.title}</h3>
+                    <p>{link.description}</p>
+                    <p>{link.url}</p>
+                    <p>{link.category}</p>
+                    <div className={style.editButtons}>
+                      <div onClick={() => handleEditClick(index)}>
+                        <Button>Edit</Button>
+                      </div>
+
+                      <div
+                        className={style.btnDelete}
+                        onClick={() => handleDelete(link._id)}
+                      >
+                        <Button>Delete</Button>
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
-            </>
-          ) : (
-            <>
-              <h3>{link.title}</h3>
-              <p>{link.description}</p>
-              <p>{link.url}</p>
-              <div className={style.editButtons}>
-                <div onClick={() => handleEditClick(index)}>
-                  <Button>Edit</Button>
-                </div>
-                <div
-                  className={style.btnDelete}
-                  onClick={() => handleDelete(index)}
-                >
-                  <Button>Delete</Button>
-                </div>
-              </div>
-            </>
-          )}
-        </div>
-      ))}
+            ))}
+        </>
+      )}
     </div>
+    </>
   );
 };
 

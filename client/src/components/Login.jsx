@@ -3,28 +3,53 @@ import style from "../module/auth.module.css";
 import { Link } from "react-router-dom";
 import { FaSquareGithub, FaLinkedin, FaGoogle } from "react-icons/fa6";
 import { IoIosReturnLeft } from "react-icons/io";
-import Button from "./Button";
+
 const Login = () => {
+  const handleSubmit = (type) => {
+    window.open(
+      `${process.env.REACT_APP_BASE_URL}auth/api/v1/${type}/register`,
+      "_self"
+    );
+   
+  };
   return (
     <div className={style.outer}>
       <div className={style.wrapper}>
-        <form>
-          <Button className={style.button} type="submit">
-          
-              <FaLinkedin size={30} className={style.Icon} />
-              <span>Log In with LinkedIn</span>
-      
-          </Button>
-          <Button type="submit" className={style.button}>
-            <FaSquareGithub size={30} className={style.Icon} />
-            <span>Log In with GitHub</span>
-          </Button>
-          <Button type="submit" className={style.button}>
+        <form className={style.form}>
+          <button
+            className="button"
+            onClick={(e) => {
+              e.preventDefault();
+              handleSubmit("google");
+            }}
+          >
             <FaGoogle size={30} className={style.Icon} />
             <span>Log In with Google</span>
-          </Button>
+          </button>
+          <button
+            className="button"
+            onClick={(e) => {
+              e.preventDefault();
+
+              handleSubmit("linkedin");
+            }}
+          >
+            <FaLinkedin size={30} className={style.Icon} />
+            <span>Log In with LinkedIn</span>
+          </button>
+          <button
+            className="button"
+            onClick={(e) => {
+              e.preventDefault();
+
+              handleSubmit("github");
+            }}
+          >
+            <FaSquareGithub size={30} className={style.Icon} />
+            <span>Log In with GitHub</span>
+          </button>
         </form>
-        <Link to="/home">
+        <Link to="/">
           <div type="submit" className={style.back}>
             <IoIosReturnLeft size={25} />
             <span>Return Home</span>

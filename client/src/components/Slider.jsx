@@ -1,22 +1,19 @@
 import React, { useState } from "react";
 import style from "../module/slider.module.css";
-import images from "../assets/images";
+import {  useSelector } from "react-redux";
+
 
 function Slider() {
-  const data = [
-    {
-      image: images.BGLive,
-      text: "Your text here",
-    },
-    {
-      image: images.Logo_color,
-      text: "Your text here",
-    },
-    {
-      image: images.BGLive,
-      text: "Your text here",
-    },
-  ];
+
+  const upcomingEvent = useSelector((state) => state.event.upcomingEvent) || [];
+
+
+  const data = upcomingEvent.map((event) => {
+    return {
+      image: event.thumbnail,
+      text: event.title,
+    };
+  });
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -27,20 +24,22 @@ function Slider() {
 
   return (
     <div className={style.eventSlider}>
-      <div className={style.card}>
-        <div className={style.imageContainerCard}>
-          <img
-            src={data[currentIndex].image}
-            alt="Your Image"
-            className={style.imgCon2}
-          />
+      {upcomingEvent.length > 0 && (
+        <div className={style.card}>
+          <div className={style.imageContainerCard}>
+            <img
+              src={data[currentIndex].image}
+              alt="Event Thumbnail"
+              className={style.imgCon2}
+            />
+          </div>
+          <div className={style.textContainerCard}>
+            <p className={`${style.textCon2} ${style.paraText}`}>
+              {data[currentIndex].text}
+            </p>
+          </div>
         </div>
-        <div className={style.textContainerCard}>
-          <p className={`${style.textCon2} ${style.paraText}`}>
-            {data[currentIndex].text}
-          </p>
-        </div>
-      </div>
+      )}
       <button className={style.prev} onClick={() => plusSlides(-1)}>
         <span className={style.first}>❮</span>
         <span className={style.second}> ❮</span>

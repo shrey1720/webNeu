@@ -10,6 +10,7 @@
   align-items: center;
   border-radius: 5rem;
   box-sizing: border-box;
+  z-index: 8;
 }
 
 .navlinks {
@@ -53,7 +54,7 @@
 .tabLabel {
   display: flex;
   justify-content: space-between;
-  padding: 1rem 1.5rem;
+  padding: 1rem;
   cursor: pointer;
   border-radius: 5rem;
 }

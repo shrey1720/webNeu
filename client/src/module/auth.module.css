@@ -31,7 +31,7 @@
   z-index: 2;
 }
 
-form {
+.form {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -50,11 +50,11 @@ form {
 
 .button {
   display: flex;
-  margin: 10px 0;
   align-items: center;
   justify-self: left;
   padding: 12px 20px;
   gap: 10px;
+  width: 100%;
   border-style: solid;
   border-radius: 10px;
 }

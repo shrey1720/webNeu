@@ -5,10 +5,10 @@ const LinkedinStrategy = require("passport-linkedin-oauth2").Strategy;
 const User = require("../models/user.js");
 const DeletedUser = require("../models/deletedUser.js");
 const passport = require("passport");
-const {
-  incrementUserCount,
-  decrementDeletedUserCount,
-} = require("../utils/counts.js");
+// const {
+//   incrementUserCount,
+//   decrementDeletedUserCount,
+// } = require("../utils/counts.js");
 require("dotenv").config();
 
 passport.use(
@@ -36,7 +36,7 @@ passport.use(
     {
       clientID: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-      callbackURL: "/auth/api/v1/google/register/callback",
+      callbackURL: process.env.GOOGLE_CALLBACK_URL,
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
@@ -51,7 +51,7 @@ passport.use(
             await DeletedUser.findOneAndDelete({
               authId: profile.id,
             });
-            await decrementDeletedUserCount();
+            // await decrementDeletedUserCount();
           }
           const user = new User({
             authId: profile.id,
@@ -61,7 +61,7 @@ passport.use(
             authType: "google",
           });
           await user.save();
-          await incrementUserCount();
+          // await incrementUserCount();
           return done(null, { user, accessToken });
         }
       } catch (error) {
@@ -76,7 +76,7 @@ passport.use(
     {
       clientID: process.env.GITHUB_CLIENT_ID,
       clientSecret: process.env.GITHUB_CLIENT_SECRET,
-      callbackURL: "/auth/api/v1/github/register/callback",
+      callbackURL: process.env.GITHUB_CALLBACK_URL,
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
@@ -94,7 +94,7 @@ passport.use(
             await DeletedUser.findOneAndDelete({
               authId: profile.id,
             });
-            await decrementDeletedUserCount();
+            // await decrementDeletedUserCount();
           }
 
           const user = new User({
@@ -106,7 +106,7 @@ passport.use(
             authType: "github",
           });
           await user.save();
-          await incrementUserCount();
+          // await incrementUserCount();
           // newUser.token = accessToken;
           //req.session.token = accessToken;
           return done(null, { user, accessToken });
@@ -123,7 +123,7 @@ passport.use(
     {
       clientID: process.env.LINKEDIN_CLIENT_ID,
       clientSecret: process.env.LINKEDIN_CLIENT_SECRET,
-      callbackURL: "/auth/api/v1/linkedin/register/callback",
+      callbackURL: process.env.LINKEDIN_REDIRECT_URI_FOR_PASS,
       scope: ["openid", "profile", "w_member_social", "email"],
       state: true,
     },

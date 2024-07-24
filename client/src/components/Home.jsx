@@ -4,47 +4,160 @@ import images from "../assets/images";
 import Navbar from "./Navbar";
 import Slider from "./Slider";
 import Footer from "./Footer";
+import { useDispatch, useSelector } from "react-redux";
+import { setCounter } from "../features/counter/counterSlice";
+import axios from "axios";
+import { setAllEvent, setUpcomingEvent } from "../features/event/eventSlice";
 const Home = () => {
+  const dispatch = useDispatch();
+  // const counter = useSelector((state) => state.counter.counter);
+  const {userCount, deletedUserCount} = useSelector((state) => state.counter);
+  const events = useSelector((state) => state.event.upcomingEvent);
+  const allEvents = useSelector((state) => state.event.allEvent);
+
+  const headers = {
+    "Content-Type": "application/json",
+  };
+
+  useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        const upcomingEventsResponse = await axios.post(
+          `${process.env.REACT_APP_BASE_URL}events/api/v1/getEventsByType`,
+          { type: "upcoming" },
+          { headers, withCredentials: true }
+        );
+
+        dispatch(setUpcomingEvent(upcomingEventsResponse.data.data));
+      } catch (error) {
+        console.error("Error fetching events:", error);
+      }
+    };
+    const fetchCounter = async () => {
+      try {
+        const res = await axios.get(
+          `${process.env.REACT_APP_BASE_URL}api/v1/getUserCount`
+        );
+        console.log(res);
+        dispatch(setCounter(res.data));
+      } catch (error) {
+        console.error("Error fetching counters:", error);
+      }
+    };
+
+    const fetchEvents1 = async () => {
+      try {
+        const allEventsResponse = await axios.get(
+          `${process.env.REACT_APP_BASE_URL}events/api/v1/getEvents`,
+          { withCredentials: true }
+        );
+        dispatch(setAllEvent(allEventsResponse.data.data));
+      } catch (error) {
+        console.error("Error fetching events:", error);
+      }
+    };
+
+    fetchEvents1();
+
+    fetchCounter();
+
+    fetchEvents();
+  }, [dispatch]);
+
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const items = [
     {
-      text: "mann Lorem ipsum dolor, sit amet consectetur adipisicin Loremipsum dolor sit amet consectetur, adipisicing elit. Quod autem natus quae, debitis quibusdam eum doloribus aut fugiat repellendus",
-      images: images.hacker,
+      text: "Python",
+      images: images.python,
     },
     {
-      text: "wow Lorem ipsum dolor, sit amet consectetur adipisicin Loremipsum dolor sit amet consectetur, adipisicing elit. Quod autem natus quae, debitis quibusdam eum doloribus aut fugiat repellendus",
-      images: images.Logo_color,
+      text: "Machine Learning",
+      images: images.machineLearning,
     },
     {
-      text: "hey Lorem ipsum dolor, sit amet consectetur adipisicin Loremipsum dolor sit amet consectetur, adipisicing elit. Quod autem natus quae, debitis quibusdam eum doloribus aut fugiat repellendus",
-      images: images.robot,
+      text: "Deep Learning",
+      images: images.deepLearning,
     },
   ];
 
   useEffect(() => {
+    const observerOptions = {
+      threshold: 0.1,
+    };
+
+    const observerCallback = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(
+            "counter1",
+            userCount + deletedUserCount
+          );
+          animateCounter("counter2", userCount);
+          animateCounter("counter3", allEvents.length);
+          observer.disconnect();
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      observerCallback,
+      observerOptions
+    );
+    const target = document.getElementById("counterDiv");
+    if (target) {
+      observer.observe(target);
+    }
+
+    return () => observer.disconnect();
+  }, [userCount, deletedUserCount, allEvents.length]);
+
+  const animateCounter = (id, value) => {
+    let start = 0;
+    const end = parseInt(value, 10);
+    if (start === end) return;
+
+    let current = start;
+    const duration = 2000;
+    const stepTime = Math.abs(Math.floor(duration / (end - start)));
+
+    const step = () => {
+      current += 1;
+      const element = document.getElementById(id);
+      if (element) {
+        element.innerText = current;
+      }
+      if (current < end) {
+        setTimeout(step, stepTime);
+      }
+    };
+
+    step();
+  };
+
+  useEffect(() => {
     if (true) {
-         var settings = {
-           pointDensity: 9,
-           connections: 2,
-           sizeVariation: 0.2,
-           velocity: 0.0003,
-           maxMovement: 50,
-           attractionRange: 300,
-           attractionFactor: 0.08,
-           imgWidth: 14,
-           imgHeight: 12,
-           lineColor: "#006494",
-           particleDensity: 0.2,
-           particleChance: 0.2,
-           particleVelocity: 40,
-           particleColor: "#0077B6",
-           ballcolor: "#0077B6",
-           particleLength: 50,
-           flashRadius: 20,
-           flashOpacity: 0.8,
-           flashDecay: 0.8,
-         };
+      var settings = {
+        pointDensity: 9,
+        connections: 2,
+        sizeVariation: 0.2,
+        velocity: 0.0003,
+        maxMovement: 50,
+        attractionRange: 300,
+        attractionFactor: 0.08,
+        imgWidth: 14,
+        imgHeight: 12,
+        lineColor: "#006494",
+        particleDensity: 0.2,
+        particleChance: 0.2,
+        particleVelocity: 40,
+        particleColor: "#0077B6",
+        ballcolor: "#0077B6",
+        particleLength: 50,
+        flashRadius: 20,
+        flashOpacity: 0.8,
+        flashDecay: 0.8,
+      };
 
       var start = null,
         lasttimestamp = null;
@@ -339,13 +452,14 @@ const Home = () => {
       }
     }
   }, []);
+
   return (
     <div className={style.homeOuterDiv}>
       <canvas id="canvas" className={style.canvas} />
       <div className={style.secondPart} id="secondPart">
         <div className={style.imageContainer} id="secondImage">
           <div className={style.textOverlay}>
-            <p >
+            <p>
               Neuralize empowers students to explore and master the realms of
               Python, Artificial Intelligence and Machine Learning. The
               community thrives on curiosity, collaboration, and innovation,
@@ -362,28 +476,35 @@ const Home = () => {
           <Navbar />
         </div>
 
-        <div className={style.textOverlay1}>
+        <div className={style.textOverlay1} id="counterDiv">
           <div className={style.insideText}>
             <div>
-              <p className={style.paraText}>Total user</p>
+              <p className={style.paraText}>Total Users</p>
               <br />
-              <p id="counter1">0</p>
+              <p className={style.counterNumber} id="counter1">
+                0
+              </p>
             </div>
             <div className={style.separatorLeft} />
             <div>
-              <p className={style.paraText}>Total visitor</p>
+              <p className={style.paraText}>Current Users</p>
               <br />
-              <p id="counter2">0</p>
+              <p className={style.counterNumber} id="counter2">
+                0
+              </p>
             </div>
             <div className={style.separatorRight} />
             <div>
-              <p className={style.paraText}>Total members</p>
+              <p className={style.paraText}>Total Events</p>
               <br />
-              <p id="counter3">0</p>
+              <p className={style.counterNumber} id="counter3">
+                0
+              </p>
             </div>
           </div>
         </div>
         <div className={style.sliderHome}>
+          <h1 className={style.header}>Learn with Neuralize</h1>
           <div className={style.sliderContent}>
             <p className={`${style.textCon} ${style.paraText}`}>
               {items[currentIndex].text}
@@ -418,8 +539,7 @@ const Home = () => {
             />
           </div>
         </div>
-
-        <Slider />
+        {events && <Slider />}
         <Footer />
       </div>
     </div>

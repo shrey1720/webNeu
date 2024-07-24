@@ -1,108 +1,107 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import style from "../module/team.module.css";
-import images from "../assets/images";
 import { IoLogoLinkedin } from "react-icons/io";
 import { FaSquareGithub } from "react-icons/fa6";
-const teamMembers = [
-  {
-    name: "Shubh Doshi",
-    role: "Web Developer",
-    github: "images.Github",
-    linkedin: "images.Linkedin",
-    img: images.Logo_color,
-  },
-  {
-    name: "Riddhi",
-    role: "UI/UX Designer",
-    github: "images.Github",
-    linkedin: "images.Linkedin",
-    img: images.Logo_color,
-  },
-  {
-    name: "Priyal",
-    role: "Backend Developer",
-    github: "images.Github",
-    linkedin: "images.Linkedin",
-    img: images.Logo_color,
-  },
-  {
-    name: "Megh",
-    role: "Frontend Developer",
-    github: "images.Github",
-    linkedin: "images.Linkedin",
-    img: images.Logo_color,
-  },
-  {
-    name: "Mann",
-    role: "Full Stack Developer",
-    github: "images.Github",
-    linkedin: "images.Linkedin",
-    img: images.Logo_color,
-  },
-  {
-    name: "Shubh Doshi",
-    role: "Web Developer",
-    github: "images.Github",
-    linkedin: "images.Linkedin",
-    img: images.Logo_color,
-  },
-  {
-    name: "Riddhi",
-    role: "UI/UX Designer",
-    github: "images.Github",
-    linkedin: "images.Linkedin",
-    img: images.Logo_color,
-  },
-  {
-    name: "Priyal",
-    role: "Backend Developer",
-    github: "images.Github",
-    linkedin: "images.Linkedin",
-    img: images.Logo_color,
-  },
-  {
-    name: "Megh",
-    role: "Frontend Developer",
-    github: "images.Github",
-    linkedin: "images.Linkedin",
-    img: images.Logo_color,
-  },
-  {
-    name: "Mann",
-    role: "Full Stack Developer",
-    github: "images.Github",
-    linkedin: "images.Linkedin",
-    img: images.Logo_color,
-  },
-];
+import { useDispatch, useSelector } from "react-redux";
+import axios from "axios";
+import { setTeamMembers } from "../features/team/teamSlice";
+import Loader from "./Loader";
 
 const Team = () => {
+  const dispatch = useDispatch();
+  const teamMembers = useSelector((state) => state.team.teamMembers) || [];
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchTeamMembers = async () => {
+      setLoading(true);
+      try {
+        const res = await axios.get(
+          `${process.env.REACT_APP_BASE_URL}teams/api/v1/getAllTeamMembers`
+        );
+        dispatch(setTeamMembers(res.data.data));
+        setLoading(false);
+      } catch (error) {
+        console.error("Error fetching team members:", error);
+        setLoading(false);
+      }
+    };
+
+    fetchTeamMembers();
+  }, [dispatch]);
+
+  const teamHeads = teamMembers.filter(
+    (member) => member.job_role === "teamHead"
+  );
+  const webTeam = teamMembers.filter((member) => member.job_role === "webTeam");
+  const aiTeam = teamMembers.filter((member) => member.job_role === "aiTeam");
+
+  const renderTeamMembers = (members) => {
+    return members.map((member, index) => (
+      <div className={style.profileCard} key={index}>
+        <div className={style.img}>
+          <img src={member.profile_photo} alt={member.name} />
+        </div>
+        <div className={style.caption}>
+          <h3>{member.fullname}</h3>
+          <p>{member.job_role}</p>
+          <div className={style.socialLinks}>
+            <a
+              href={member.linkedinLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <IoLogoLinkedin size={35} />
+            </a>
+            <a
+              href={member.githubLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaSquareGithub size={35} />
+            </a>
+          </div>
+        </div>
+      </div>
+    ));
+  };
+
   return (
     <div className={style.teamContainer}>
       <div className="teamTitle">
         <span className="visibility">OUR TEAM</span>
       </div>
-      <div className={style.teamMembers}>
-        {teamMembers.map((member, index) => (
-          <div className={style.profileCard} key={index}>
-            <div className={style.img}>
-              <img src={member.img} alt={member.name} />
-            </div>
-            <div className={style.caption}>
-              <h3>{member.name}</h3>
-              <p>{member.role}</p>
-              <div className={style.socialLinks}>
-                <a href={member.linkedin} target="_blank">
-                  <IoLogoLinkedin size={35} />
-                </a>
-                <a href={member.github} target="_blank">
-                  <FaSquareGithub size={35} />
-                </a>
+      {loading ? (
+        <Loader />
+      ) : (
+        <div className={style.outerteamMembers}>
+          {teamHeads.length > 0 && (
+            <>
+              <h2>Team Head</h2>
+              <div className={style.teamMembers}>
+                {renderTeamMembers(teamHeads)}
               </div>
-            </div>
-          </div>
-        ))}
-      </div>
+            </>
+          )}
+          {webTeam.length > 0 && (
+            <>
+              <h2>Web Team</h2>
+              <div className={style.teamMembers}>
+                {renderTeamMembers(webTeam)}
+              </div>
+            </>
+          )}
+          {aiTeam.length > 0 && (
+            <>
+              <h2>AI Team</h2>
+              <div className={style.teamMembers}>
+                {renderTeamMembers(aiTeam)}
+              </div>
+            </>
+          )}
+          {teamMembers.length === 0 && <p>No team members found</p>}
+        </div>
+      )}
     </div>
   );
 };

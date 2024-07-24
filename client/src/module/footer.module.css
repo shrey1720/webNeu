@@ -109,6 +109,7 @@
   border: 2px solid var(--text-color);
 }
 
+
 .footerInput {
   background-color: var(--primary-color);
   outline: none;
@@ -132,6 +133,7 @@
   width: 33%;
   border-top-right-radius: 0.125rem;
   border-bottom-right-radius: 0.125rem;
+  cursor: pointer;
 }
 .footerButton:hover {
   background-color: var(--secondary-color);
