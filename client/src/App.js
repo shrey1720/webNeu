@@ -68,7 +68,7 @@ function App() {
     }
     if (isLoggedIn) {
       if (isAdmin) {
-        return <Navigate to="/admin/events" />;
+        return element;
       } else if (!isAdmin) {
         return <Navigate to="/" />;
       }
