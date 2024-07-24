@@ -115,7 +115,7 @@ function App() {
             />
 
             <Route
-              path="/admin/*"
+              path="/admin"
               element={<PrivateRoute element={<Admin />} />}
             />
 
