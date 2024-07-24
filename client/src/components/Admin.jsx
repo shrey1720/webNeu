@@ -121,9 +121,9 @@ const Admin = () => {
           </ul>
         </div>
 
-        {/* <div className={styles.mainContent}> */}
+        <div className={styles.mainContent}>
           <Outlet/>
-        {/* </div> */}
+        </div>
       </div>
     </div>
   );
