@@ -322,7 +322,7 @@ router.delete(
     res.json({
       success: true,
       status: 200,
-      message: "Event deleted successfully",
+      message: "Member deleted successfully",
       data: deletedTeam,
     });
   })
