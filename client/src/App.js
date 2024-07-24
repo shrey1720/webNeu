@@ -1,169 +1,131 @@
-import React, { useState } from "react";
-import { Route, Routes, NavLink, Navigate } from "react-router-dom";
-import styles from "../module/admin.module.css";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+import Contact from "./components/Contact";
+import Team from "./components/Team";
+import About from "./components/About";
+import Events from "./components/Events";
+import PrevEvents from "./components/PrevEvents";
+import Login from "./components/Login";
+import LendingPage from "./components/LendingPage";
+import Admin from "./components/Admin";
+import TopBar from "./components/TopBar";
+import Links from "./components/Links";
+import Pdf from "./components/Pdf";
+import Home from "./components/Home";
+import NotFound from "./components/NotFound";
+import { useSelector, useDispatch } from "react-redux";
+import { setUser } from "./features/user/userSlice";
+import "react-toastify/dist/ReactToastify.css";
+import Sandbox from "./components/Sandbox";
+import ScrollSet from "./components/ScrollSet";
 
-import Events from "./EventPanel";
-import Form from "./AdminEvents";
-import Resources from "./AdminLinks";
-import ResForm from "./UpResources";
-import Teams from "./Adminteam";
-import Approveteam from "./Approveteam";
-import AdminUser from "./AdminUser";
-import AdminFeedback from "./AdminFeedback";
-import AdminNewsLetter from "./AdminNewsLetter";
+function App() {
+  const [isVisible, setIsVisible] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const dispatch = useDispatch();
+  const { isLoggedIn, isAdmin } = useSelector((state) => state.user);
 
-const Admin = () => {
-  const [showNewComponent, setShowNewComponent] = useState(false);
-  const [showNewComponent1, setShowNewComponent1] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  //getProfile in topbar
+  useEffect(() => {
+    axios
+      .get(`${process.env.REACT_APP_BASE_URL}users/api/v1/getProfile`, {
+        withCredentials: true,
+      })
+      .then((response) => {
+        const { name, email, profilePicture, isAdmin ,_id } = response.data.data;
+        dispatch(setUser({ name, email, profilePicture, isAdmin ,_id}));
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error(error);
+        console.error("Failed to fetch user details");
+        setLoading(false);
+      });
+  }, [dispatch]);
 
-  const toggleDropdown = () => {
-    setIsDropdownOpen(!isDropdownOpen);
+  const AccessRoute = ({ element }) => {
+    if (loading) {
+      return <div>Loading...</div>;
+    }
+    if (isLoggedIn) {
+      return element;
+    } else {
+      return <Navigate to="/auth/login" />;
+    }
   };
 
-  const handleMenuItemClick = () => {
-    setIsDropdownOpen(false);
+  const PrivateRoute = ({ element }) => {
+    // const { isLoggedIn, isAdmin } = useSelector((state) => state.user);
+
+    if (loading) {
+      return <div>Loading...</div>;
+    }
+    if (isLoggedIn) {
+      if (isAdmin) {
+        return element;
+      } else if (!isAdmin) {
+        return <Navigate to="/" />;
+      }
+      // return element;
+    } else {
+      return <Navigate to="/auth/login" />;
+    }
   };
 
   return (
-    <div className={styles.outerContainer}>
-      <div className={styles.adminContainer}>
-        <div className={styles.sidebar}>
-          <button className={styles.dropdownButton} onClick={toggleDropdown}>
-            Menu
-          </button>
-          <ul
-            className={`${styles.sidebarList} ${
-              isDropdownOpen ? styles.show : ""
-            }`}
-          >
-            <li className={styles.sidebarItem}>
-              <NavLink
-                className={({ isActive }) =>
-                  isActive
-                    ? `${styles.sidebarLink} ${styles.active}`
-                    : styles.sidebarLink
-                }
-                onClick={handleMenuItemClick}
-                to="/admin/events"
-              >
-                Events
-              </NavLink>
-            </li>
-            <li className={styles.sidebarItem}>
-              <NavLink
-                onClick={handleMenuItemClick}
-                className={({ isActive }) =>
-                  isActive
-                    ? `${styles.sidebarLink} ${styles.active}`
-                    : styles.sidebarLink
-                }
-                to="/admin/resources"
-              >
-                Resources
-              </NavLink>
-            </li>
-            <li className={styles.sidebarItem}>
-              <NavLink
-                onClick={handleMenuItemClick}
-                className={({ isActive }) =>
-                  isActive
-                    ? `${styles.sidebarLink} ${styles.active}`
-                    : styles.sidebarLink
-                }
-                to="/admin/teams"
-              >
-                Teams
-              </NavLink>
-            </li>
-            <li className={styles.sidebarItem}>
-              <NavLink
-                onClick={handleMenuItemClick}
-                className={({ isActive }) =>
-                  isActive
-                    ? `${styles.sidebarLink} ${styles.active}`
-                    : styles.sidebarLink
-                }
-                to="/admin/user"
-              >
-                Users
-              </NavLink>
-            </li>
-            <li className={styles.sidebarItem}>
-              <NavLink
-                onClick={handleMenuItemClick}
-                className={({ isActive }) =>
-                  isActive
-                    ? `${styles.sidebarLink} ${styles.active}`
-                    : styles.sidebarLink
-                }
-                to="/admin/feedback"
-              >
-                Feedback
-              </NavLink>
-            </li>
-            <li className={styles.sidebarItem}>
-              <NavLink
-                onClick={handleMenuItemClick}
-                className={({ isActive }) =>
-                  isActive
-                    ? `${styles.sidebarLink} ${styles.active}`
-                    : styles.sidebarLink
-                }
-                to="/admin/newsletter"
-              >
-                Newsletter
-              </NavLink>
-            </li>
-            {/* <li className={styles.sidebarItem}>
-              <NavLink
-                onClick={handleMenuItemClick}
-                className={({ isActive }) =>
-                  isActive
-                    ? `${styles.sidebarLink} ${styles.active}`
-                    : styles.sidebarLink
-                }
-                to="/admin/approve"
-              >
-                ApproveTeam
-              </NavLink>
-            </li> */}
-          </ul>
-        </div>
-
-        <div className={styles.mainContent}>
+    <Router>
+      <ScrollSet>
+        <div>
           <Routes>
-            <Route
-              path="/events"
-              element={
-                showNewComponent ? (
-                  <Form setShowNewComponent={setShowNewComponent} />
-                ) : (
-                  <Events setShowNewComponent={setShowNewComponent} />
-                )
-              }
-            />
-            <Route
-              path="/resources"
-              element={
-                showNewComponent1 ? (
-                  <ResForm setShowNewComponent1={setShowNewComponent1} />
-                ) : (
-                  <Resources setShowNewComponent1={setShowNewComponent1} />
-                )
-              }
-            />
-            <Route path="/teams" element={<Teams />} />
-            <Route path="/approve" element={<Approveteam />} />
-            <Route path="/user" element={<AdminUser />} />
-            <Route path="/feedback" element={<AdminFeedback />} />
-            <Route path="/newsletter" element={<AdminNewsLetter />} />
-            <Route path="/" element={<Navigate replace to="/admin/events" />} />
-          </Routes>
-        </div>
-      </div>
-    </div>
-  );
-};
+            {isVisible ? (
+              <Route
+                path="/"
+                element={<LendingPage setIsVisible={setIsVisible} />}
+              />
+            ) : (
+              <Route path="/" element={<Home />} />
+            )}
 
-export default Admin;
+            <Route path="/auth/login" element={<Login />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/team" element={<Team />} />
+
+            <Route path="/events" element={<Events />} />
+            <Route path="/events/previous" element={<PrevEvents />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route
+              path="/resources/sandbox"
+              element={<AccessRoute element={<Sandbox />} />}
+            />
+
+            <Route
+              path="/resources/link"
+              element={<AccessRoute element={<Links />} />}
+            />
+
+            <Route
+              path="/resources/pdf"
+              element={<AccessRoute element={<Pdf />} />}
+            />
+
+            <Route
+              path="/admin/*"
+              element={<PrivateRoute element={<Admin />} />}
+            />
+
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          <TopBar setIsVisible={setIsVisible} />
+        </div>
+      </ScrollSet>
+    </Router>
+  );
+}
+
+export default App;
