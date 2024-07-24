@@ -134,7 +134,7 @@ const Admin = () => {
         <div className={styles.mainContent}>
           <Routes>
             <Route
-              path="/events"
+              path="events"
               element={
                 showNewComponent ? (
                   <Form setShowNewComponent={setShowNewComponent} />
@@ -144,7 +144,7 @@ const Admin = () => {
               }
             />
             <Route
-              path="/resources"
+              path="resources"
               element={
                 showNewComponent1 ? (
                   <ResForm setShowNewComponent1={setShowNewComponent1} />
@@ -153,12 +153,12 @@ const Admin = () => {
                 )
               }
             />
-            <Route path="/teams" element={<Teams />} />
-            <Route path="/approve" element={<Approveteam />} />
-            <Route path="/user" element={<AdminUser />} />
-            <Route path="/feedback" element={<AdminFeedback />} />
-            <Route path="/newsletter" element={<AdminNewsLetter />} />
-            <Route path="/" element={<Navigate replace to="/admin/events" />} />
+            <Route path="teams" element={<Teams />} />
+            <Route path="approve" element={<Approveteam />} />
+            <Route path="user" element={<AdminUser />} />
+            <Route path="feedback" element={<AdminFeedback />} />
+            <Route path="newsletter" element={<AdminNewsLetter />} />
+            <Route path="" element={<Navigate replace to="/admin/events" />} />
           </Routes>
         </div>
       </div>
