@@ -132,11 +132,6 @@ const Admin = () => {
         </div>
 
         <div className={styles.mainContent}>
-        showNewComponent ? (
-                  <Form setShowNewComponent={setShowNewComponent} />
-                ) : (
-                  <Events setShowNewComponent={setShowNewComponent} />
-                )
           <Routes>
             <Route
               path="/admin/events"
