@@ -158,7 +158,10 @@ const Admin = () => {
             <Route path="user" element={<AdminUser />} />
             <Route path="feedback" element={<AdminFeedback />} />
             <Route path="newsletter" element={<AdminNewsLetter />} />
-            <Route path="" element={<Navigate replace to="/admin/events" />} />
+            <Route
+              path="*"
+              element={<Navigate to="/admin/events" replace />}
+            />
           </Routes>
         </div>
       </div>
