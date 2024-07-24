@@ -68,7 +68,7 @@ function App() {
     }
     if (isLoggedIn) {
       if (isAdmin) {
-        return element;
+        return <Navigate to="/admin/events" />;
       } else if (!isAdmin) {
         return <Navigate to="/" />;
       }
@@ -118,7 +118,7 @@ function App() {
               path="/admin/*"
               element={<PrivateRoute element={<Admin />} />}
             />
-            <Route path="/admin" element={<Navigate to="/admin/events" />} />
+            <Route path="/admin" element={<PrivateRoute element={<Admin />} />} />
 
             <Route path="*" element={<NotFound/>} />
           </Routes>
