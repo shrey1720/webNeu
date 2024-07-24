@@ -25,11 +25,24 @@ import "react-toastify/dist/ReactToastify.css";
 import Sandbox from "./components/Sandbox";
 import ScrollSet from "./components/ScrollSet";
 
+import Events from "./EventPanel";
+import Form from "./AdminEvents";
+import Resources from "./AdminLinks";
+import ResForm from "./UpResources";
+import Teams from "./Adminteam";
+import Approveteam from "./Approveteam";
+import AdminUser from "./AdminUser";
+import AdminFeedback from "./AdminFeedback";
+import AdminNewsLetter from "./AdminNewsLetter";
+
 function App() {
   const [isVisible, setIsVisible] = useState(true);
   const [loading, setLoading] = useState(true);
   const dispatch = useDispatch();
   const { isLoggedIn, isAdmin } = useSelector((state) => state.user);
+
+  const [showNewComponent, setShowNewComponent] = useState(false);
+  const [showNewComponent1, setShowNewComponent1] = useState(false);
 
   //getProfile in topbar
   useEffect(() => {
@@ -115,9 +128,36 @@ function App() {
             />
 
             <Route
-              path="/admin"
+              path="/admin/*"
               element={<PrivateRoute element={<Admin />} />}
+            >
+              <Route
+              path="events"
+              element={
+                showNewComponent ? (
+                  <Form setShowNewComponent={setShowNewComponent} />
+                ) : (
+                  <Events setShowNewComponent={setShowNewComponent} />
+                )
+              }
             />
+            <Route
+              path="resources"
+              element={
+                showNewComponent1 ? (
+                  <ResForm setShowNewComponent1={setShowNewComponent1} />
+                ) : (
+                  <Resources setShowNewComponent1={setShowNewComponent1} />
+                )
+              }
+            />
+            <Route path="teams" element={<Teams />} />
+            <Route path="approve" element={<Approveteam />} />
+            <Route path="user" element={<AdminUser />} />
+            <Route path="feedback" element={<AdminFeedback />} />
+            <Route path="newsletter" element={<AdminNewsLetter />} />
+            {/* <Route path="/" element={<Navigate replace to="/admin/events" />} /> */}
+            </Route>
 
             <Route path="*" element={<NotFound />} />
           </Routes>
