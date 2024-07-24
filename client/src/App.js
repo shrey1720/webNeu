@@ -128,7 +128,7 @@ function App() {
             />
 
             <Route
-              path="/admin/*"
+              path="/admin"
               element={<PrivateRoute element={<Admin />} />}
             >
               <Route
@@ -156,7 +156,7 @@ function App() {
             <Route path="user" element={<AdminUser />} />
             <Route path="feedback" element={<AdminFeedback />} />
             <Route path="newsletter" element={<AdminNewsLetter />} />
-            {/* <Route path="/" element={<Navigate replace to="/admin/events" />} /> */}
+            <Route path="/" element={<Navigate replace to="/admin/events" />} />
             </Route>
 
             <Route path="*" element={<NotFound />} />
