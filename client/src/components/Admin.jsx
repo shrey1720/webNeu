@@ -1,10 +1,20 @@
 import React, { useState } from "react";
-import { Route, Routes, NavLink, Navigate,Outlet } from "react-router-dom";
+import { Route, Routes, NavLink, Navigate } from "react-router-dom";
 import styles from "../module/admin.module.css";
 
-
+import Events from "./EventPanel";
+import Form from "./AdminEvents";
+import Resources from "./AdminLinks";
+import ResForm from "./UpResources";
+import Teams from "./Adminteam";
+import Approveteam from "./Approveteam";
+import AdminUser from "./AdminUser";
+import AdminFeedback from "./AdminFeedback";
+import AdminNewsLetter from "./AdminNewsLetter";
 
 const Admin = () => {
+  const [showNewComponent, setShowNewComponent] = useState(false);
+  const [showNewComponent1, setShowNewComponent1] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const toggleDropdown = () => {
@@ -122,7 +132,34 @@ const Admin = () => {
         </div>
 
         <div className={styles.mainContent}>
-          <Outlet/>
+          <Routes>
+            <Route
+              path="/events"
+              element={
+                showNewComponent ? (
+                  <Form setShowNewComponent={setShowNewComponent} />
+                ) : (
+                  <Events setShowNewComponent={setShowNewComponent} />
+                )
+              }
+            />
+            <Route
+              path="/resources"
+              element={
+                showNewComponent1 ? (
+                  <ResForm setShowNewComponent1={setShowNewComponent1} />
+                ) : (
+                  <Resources setShowNewComponent1={setShowNewComponent1} />
+                )
+              }
+            />
+            <Route path="/teams" element={<Teams />} />
+            <Route path="/approve" element={<Approveteam />} />
+            <Route path="/user" element={<AdminUser />} />
+            <Route path="/feedback" element={<AdminFeedback />} />
+            <Route path="/newsletter" element={<AdminNewsLetter />} />
+            <Route path="/" element={<Navigate replace to="/admin/events" />} />
+          </Routes>
         </div>
       </div>
     </div>
