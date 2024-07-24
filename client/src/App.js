@@ -102,7 +102,7 @@ function App() {
             <Route path="/resources/link" element={<AccessRoute element={<Links />} />} />
             <Route path="/resources/pdf" element={<AccessRoute element={<Pdf />} />} />
 
-            <Route path="/admin/*" element={<PrivateRoute element={<Admin />}>
+            <Route path="/admin/*" element={<PrivateRoute element={<Admin />}/>}>
               <Route path="events" element={
                 showNewComponent ? (
                   <Form setShowNewComponent={setShowNewComponent} />
@@ -123,7 +123,7 @@ function App() {
               <Route path="feedback" element={<AdminFeedback />} />
               <Route path="newsletter" element={<AdminNewsLetter />} />
               <Route path="/" element={<Navigate replace to="/admin/events" />} />
-            </PrivateRoute>} />
+             </Route>
 
             <Route path="*" element={<NotFound />} />
           </Routes>
