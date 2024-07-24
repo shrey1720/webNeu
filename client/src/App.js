@@ -27,7 +27,7 @@ import ScrollSet from "./components/ScrollSet";
 
 function App() {
   const [isVisible, setIsVisible] = useState(true);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
   const { isLoggedIn, isAdmin } = useSelector((state) => state.user);
 
