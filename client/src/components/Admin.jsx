@@ -27,6 +27,7 @@ const Admin = () => {
 
   return (
     <div className={styles.outerContainer}>
+      <h1>Admin Panel</h1>
       <div className={styles.adminContainer}>
         <div className={styles.sidebar}>
           <button className={styles.dropdownButton} onClick={toggleDropdown}>
