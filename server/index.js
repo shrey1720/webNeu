@@ -26,7 +26,7 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
-  origin:/^/,
+  origin:"https://neuralize.onrender.com/",
   methods:"GET,POST,PUT,DELETE",
   credentials:true
 }))
@@ -36,7 +36,8 @@ app.use(
     resave: false,
     saveUninitialized: false,
     store: MongoStore.create({ mongoUrl: process.env.MONGO_URI }),
-    cookie: { maxAge: 1000 * 60 * 60 * 24 * 7 }, // 1 week
+    cookie: { secure: process.env.NODE_ENV !== "development",
+      sameSite: process.env.NODE_ENV === "development" ? "lax" : "none",maxAge: 1000 * 60 * 60 * 24 * 7 }, // 1 week
   })
 );
 app.use(passport.initialize());
