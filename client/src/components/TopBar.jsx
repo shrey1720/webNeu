@@ -31,7 +31,7 @@ const TopBar = ({ setIsVisible }) => {
     const fetchUserProfile = async () => {
       try {
         const response = await axios.get(
-          ${process.env.REACT_APP_BASE_URL}users/api/v1/getProfile,
+          `${process.env.REACT_APP_BASE_URL}users/api/v1/getProfile`,
           {
             withCredentials: true,
           }
