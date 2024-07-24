@@ -114,18 +114,10 @@ function App() {
               element={<AccessRoute element={<Pdf />} />}
             />
 
-                {/* <Route
+                <Route
                path="/admin/*"
                element={<PrivateRoute element={<Admin />} />}
-             /> */}
-                <Route path="/admin/" element={<PrivateRoute element={<Admin />} />} />
-            <Route path="/admin/events" element={<PrivateRoute element={<Admin />} />} />
-             <Route path="/admin/resources" element={<PrivateRoute element={<Admin />} />} />
-             <Route path="/admin/teams" element={<PrivateRoute element={<Admin />} />} />
-             <Route path="/admin/approve" element={<PrivateRoute element={<Admin />} />} />
-             <Route path="/admin/user" element={<PrivateRoute element={<Admin />} />} />
-             <Route path="/admin/feedback" element={<PrivateRoute element={<Admin />} />} />
-             <Route path="/admin/newsletter" element={<PrivateRoute element={<Admin />} />} />
+             />
 
             <Route path="*" element={<NotFound/>} />
           </Routes>
