@@ -11,7 +11,7 @@ import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { setUser } from "../features/user/userSlice";
 
-const TopBar = ({ setIsVisible  }) => {
+const TopBar = ({ setIsVisible }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -31,16 +31,18 @@ const TopBar = ({ setIsVisible  }) => {
     const fetchUserProfile = async () => {
       try {
         const response = await axios.get(
-          `${process.env.REACT_APP_BASE_URL}users/api/v1/getProfile`,
+          ${process.env.REACT_APP_BASE_URL}users/api/v1/getProfile,
           {
             withCredentials: true,
           }
         );
 
-        const { name, email, profilePicture, isAdmin, authType,_id } =
+        const { name, email, profilePicture, isAdmin, authType, _id } =
           response?.data?.data;
 
-        dispatch(setUser({ name, email, profilePicture, isAdmin, authType,_id }));
+        dispatch(
+          setUser({ name, email, profilePicture, isAdmin, authType, _id })
+        );
 
         setLoading(false);
       } catch (error) {
@@ -56,12 +58,13 @@ const TopBar = ({ setIsVisible  }) => {
 
   useEffect(() => {
     const selectedTheme = localStorage.getItem("selectedTheme");
-    if (selectedTheme === "dark") {
+    console.log(selectedTheme);
+    if (selectedTheme === null || selectedTheme === "dark") {
       setDarkMode();
     } else {
       setLightMode();
     }
-    setIsDarkMode(selectedTheme === "dark");
+    setIsDarkMode(selectedTheme === null || selectedTheme === "dark");
   }, []);
 
   useEffect(() => {
