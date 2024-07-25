@@ -3,6 +3,7 @@ const express = require("express");
 const router = express.Router();
 const loggedIn = require("../middleware/loggedIn");
 const catchAsync = require("./catchAsync");
+const Joi = require("joi");
 
 router.use(loggedIn);
 
@@ -63,10 +64,10 @@ router.post(
     let userId;
     const schema = Joi.object({
       email: Joi.string()
-        .email({ tlds: { allow: false } })
+        .email({ tlds: { allow: ["com", "net", "org", "edu"] } })
         .required(),
     });
-    
+
     const { error } = schema.validate(req.body);
     if (error)
       return res.json({

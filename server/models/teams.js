@@ -36,6 +36,12 @@ const teamSchema = new mongoose.Schema(
       trim: true,
     },
 
+    position: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
     // year: {
     //   type: String,
     //   //required: true,

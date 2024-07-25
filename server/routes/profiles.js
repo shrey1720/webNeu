@@ -305,7 +305,7 @@ router.delete(
 
     await deletedUser.save();
     // await incrementDeletedUserCount();
-    console.log("reached after saving deleted user");
+    //console.log("reached after saving deleted user");
     let authType;
     if (req.user && req.user.user) {
       if (req.user.user.authType === "google") authType = "google";

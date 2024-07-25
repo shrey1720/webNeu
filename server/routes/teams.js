@@ -163,12 +163,13 @@ router.post(
   isAdmin,
   upload.single("profile_photo"),
   catchAsync(async (req, res) => {
-    const { fullname, email, job_role, linkedinLink, githubLink } = req.body;
+    const { fullname, email, job_role, position, linkedinLink, githubLink } = req.body;
 
     const schema = Joi.object({
       fullname: Joi.string().required(),
       email: Joi.string().email().required(),
       job_role: Joi.string().required(),
+      position: Joi.string().required(),
       linkedinLink: Joi.string().required(),
       githubLink: Joi.string().required(),
     });
@@ -210,6 +211,7 @@ router.post(
       fullname,
       email,
       job_role,
+      position,
       linkedinLink,
       githubLink,
       profile_photo_name: fileName,
@@ -231,7 +233,7 @@ router.put(
   isAdmin,
   upload.single("profile_photo"),
   catchAsync(async (req, res) => {
-    const { fullname, email, job_role, linkedinLink, githubLink, id } =
+    const { fullname, email, job_role, position, linkedinLink, githubLink, id } =
       req.body;
 
     // Find the existing event
@@ -274,6 +276,7 @@ router.put(
     teamMember.fullname = fullname;
     teamMember.email = email;
     teamMember.job_role = job_role;
+    teamMember.position = position;
     teamMember.linkedinLink = linkedinLink;
     teamMember.githubLink = githubLink;
 

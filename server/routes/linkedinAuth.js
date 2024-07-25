@@ -35,9 +35,6 @@ router.get(
   catchAsync(async (req, res) => {
     //here we get this code from passport linkedin strategy.
     const code = req.query.code;
-
-    // const redirect_uri =
-    //   "http://localhost:3000/auth/api/v1/linkedin/register/callback";
     const redirect_uri = process.env.LINKEDIN_REDIRECT_URI;
     let access_token;
 
