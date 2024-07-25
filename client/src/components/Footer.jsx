@@ -7,7 +7,7 @@ import { IoLogoLinkedin } from "react-icons/io";
 import { FaSquareGithub } from "react-icons/fa6";
 import { TiLocation } from "react-icons/ti";
 import { useSelector } from "react-redux";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
 
@@ -42,6 +42,7 @@ const Footer = () => {
       navigate("/auth/login");
     }
   };
+
   return (
     <>
       <ToastContainer />
@@ -50,26 +51,51 @@ const Footer = () => {
           <div className={style.footerContainer}>
             <div className={style.footerSection}>
               <div className={style.footerHeader}>CONNECT WITH US</div>
-              <div className={style.footerItem}>neuralize@msubaroda.ac.in</div>
+              <Link
+                to="mailto:neuralize@msubaroda.ac.in"
+                className={style.footerItem}
+              >
+                neuralize@msubaroda.ac.in
+              </Link>
             </div>
             <div className={style.footerSection}>
               <div className={style.footerHeader}>FOLLOW US</div>
               <div className={style.footerSocial}>
-                <a href="/" target="_blank" className={style.socialIcon}>
-                  <FaSquareGithub size={35} className="" />
-                </a>
-                <a href="/" target="_blank" className={style.socialIcon}>
-                  <FaWhatsapp size={35} className="" />
-                </a>
-                <a href="/" target="_blank" className={style.socialIcon}>
-                  <IoLogoInstagram size={35} className="" />
-                </a>
-                <a href="/" target="_blank" className={style.socialIcon}>
-                  <IoLogoLinkedin size={35} className="" />
-                </a>
-                <a href="/" target="_blank" className={style.socialIcon}>
-                  <FaDiscord size={35} className="" />
-                </a>
+                <Link
+                  to="https://github.com/neuralize-club"
+                  target="_blank"
+                  className={style.socialIcon}
+                >
+                  <FaSquareGithub size={35} />
+                </Link>
+                <Link
+                  to="https://chat.whatsapp.com/JVldc40f3UVHCmN9S8CWNf"
+                  target="_blank"
+                  className={style.socialIcon}
+                >
+                  <FaWhatsapp size={35} />
+                </Link>
+                <Link
+                  to="https://www.instagram.com/neuralizeclub"
+                  target="_blank"
+                  className={style.socialIcon}
+                >
+                  <IoLogoInstagram size={35} />
+                </Link>
+                <Link
+                  to="https://www.linkedin.com/company/neuralizeclub"
+                  target="_blank"
+                  className={style.socialIcon}
+                >
+                  <IoLogoLinkedin size={35} />
+                </Link>
+                <Link
+                  to="https://discord.gg/zCTz98Fz"
+                  target="_blank"
+                  className={style.socialIcon}
+                >
+                  <FaDiscord size={35} />
+                </Link>
               </div>
             </div>
           </div>
@@ -95,7 +121,7 @@ const Footer = () => {
                     ref={emailRef}
                     required
                   />
-                  <button type="submit"  className={style.footerButton} >
+                  <button type="submit" className={style.footerButton}>
                     SUBMIT
                   </button>
                 </form>
@@ -103,17 +129,16 @@ const Footer = () => {
             </div>
             <div className={style.footerSection}>
               <div className={style.footerHeader}>VISIT US AT</div>
-              <a
-                href="https://maps.app.goo.gl/maGsPTxSYLHVUrUo8"
+              <Link
+                to="https://maps.app.goo.gl/maGsPTxSYLHVUrUo8"
                 target="_blank"
-                rel="noopener noreferrer"
                 className={style.footerVisitLink}
               >
                 <TiLocation size={35} className={style.locnLogo} />
                 <div className={style.footerText}>
                   FTE - The Maharaja Sayajirao University
                 </div>
-              </a>
+              </Link>
             </div>
           </div>
         </div>

@@ -45,10 +45,10 @@ const Contact = () => {
       })
       .catch((error) => {
         setLoading(false);
-         toast.error(error.response.data.message, {
-           autoClose: 1500,
-           closeButton: false,
-         });
+        toast.error(error.response.data.message, {
+          autoClose: 1500,
+          closeButton: false,
+        });
       });
   };
 
@@ -112,37 +112,58 @@ const Contact = () => {
                 <span className={style.contactText}>Vadodara,Gujarat</span>
               </li>
               <li className={style.listItem}>
-                <span className={style.contactText}>
-
-                    neuralize@msubaroda.ac.in
-
-                </span>
+                <Link
+                  className={style.contactText}
+                  to="mailto:neuralize@msubaroda.ac.in"
+                >
+                  neuralize@msubaroda.ac.in
+                </Link>
               </li>
             </ul>
             <hr />
             <ul className={style.socialMediaList}>
               <li>
-                <Link to="/" target="_blank" className={style.socialIcon}>
+                <Link
+                  to="https://github.com/neuralize-club"
+                  target="_blank"
+                  className={style.socialIcon}
+                >
                   <FaSquareGithub size={35} />
                 </Link>
               </li>
               <li>
-                <Link to="/" target="_blank" className={style.socialIcon}>
+                <Link
+                  to="https://chat.whatsapp.com/JVldc40f3UVHCmN9S8CWNf"
+                  target="_blank"
+                  className={style.socialIcon}
+                >
                   <FaWhatsapp size={35} />
                 </Link>
               </li>
               <li>
-                <Link to="/" target="_blank" className={style.socialIcon}>
+                <Link
+                  to="https://www.instagram.com/neuralizeclub"
+                  target="_blank"
+                  className={style.socialIcon}
+                >
                   <IoLogoInstagram size={35} />
                 </Link>
               </li>
               <li>
-                <Link to="/" target="_blank" className={style.socialIcon}>
+                <Link
+                  to="https://www.linkedin.com/company/neuralizeclub"
+                  target="_blank"
+                  className={style.socialIcon}
+                >
                   <IoLogoLinkedin size={35} />
                 </Link>
               </li>
               <li>
-                <Link to="/" target="_blank" className={style.socialIcon}>
+                <Link
+                  to="https://discord.gg/zCTz98Fz"
+                  target="_blank"
+                  className={style.socialIcon}
+                >
                   <FaDiscord size={35} />
                 </Link>
               </li>
