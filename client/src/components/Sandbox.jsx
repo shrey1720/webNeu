@@ -22,6 +22,12 @@ const platforms = [
     image: images.ngl,
     link: "",
   },
+  {
+    title: "ResearchMate",
+    description: `An AI-powered platform designed to assist in creating high-quality research papers. With tools for topic generation, literature review, advanced writing assistance, and structured templates, ResearchMate simplifies every step of the research process. Enhance your academic writing with AI-driven grammar checks, plagiarism detection, and citation management. Empower your research journey with ResearchMate, where innovation meets academic excellence.`,
+    image: images.researchMate,
+    link: "",
+  },
 ];
 
 const Sandbox = () => {
@@ -29,6 +35,23 @@ const Sandbox = () => {
     <div className={styles.container}>
       <div className="teamTitle">
         <span className="visibility">SandBox</span>
+      </div>
+      <div className={styles.descriptionContainer}>
+        <img
+          src={images.ngl}
+          alt="Sandbox Description"
+          className={styles.descriptionImage}
+        />
+        <p className={styles.descriptionText}>
+          Sandbox is a collection of four innovative products made by Neuralize.
+          It provides powerful, no-code playgrounds for data enthusiasts and
+          machine learning practitioners. Users can visualize, clean, and
+          analyze data, build machine learning models, design deep learning
+          neural networks, and create high-quality research papers with
+          ResearchMate. Each playground streamlines different stages of the data
+          science and research workflow. Sandbox makes advanced AI and ML
+          accessible to everyone, enhancing both learning and implementation.
+        </p>
       </div>
       <div className={styles.wrapper}>
         {platforms.map((platform, index) => (
@@ -48,7 +71,7 @@ const Sandbox = () => {
             <div className={styles.textContainer}>
               <h2>{platform.title}</h2>
               <p>{platform.description}</p>
-              {index === 2 ? (
+              {index >= 2 ? (
                 <Button> Coming Soon...</Button>
               ) : (
                 <Link to={platform.link} target="_blank">

@@ -4,6 +4,7 @@
   display: flex;
   flex-direction: row;
   width: 760px;
+  max-height: 80vh;
   font-family: var(--body);
   border-radius: 2rem;
   border-style: solid;
@@ -11,6 +12,7 @@
   position: fixed;
   top: 5rem;
   right: 0;
+  overflow: scroll;
 }
 
 .formContainer {
@@ -229,10 +231,10 @@
   .container {
     flex-direction: column;
     box-sizing: border-box;
-    width: 100vw;
+    width: 90vw;
+    margin: 0 5vw;
   }
 }
-
 
 .uiswitch {
   --switch-bg: rgb(135, 150, 165);
@@ -305,7 +307,7 @@
 
 .uiswitch input:checked + .slider .circle {
   left: calc(100% - var(--circle-diameter));
-background-color: green;
+  background-color: green;
 }
 
 .uiswitch input:active + .slider .circle::before {
@@ -317,7 +319,7 @@ background-color: green;
   height: 0;
 }
 
-.newsletter{
+.newsletter {
   display: flex;
   flex-direction: row;
   align-items: center;

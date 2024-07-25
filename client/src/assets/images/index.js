@@ -14,7 +14,7 @@ import vision from "./vision.jpg"
 import python from "./pyhton.webp"
 import deepLearning from "./deepLearning.jpg"
 import machineLearning from "./machinelearing.jpg"
-
+import researchMate from "./research.png"
 export default {
   Logo_color,
   Logo_no_bg,
@@ -31,5 +31,6 @@ export default {
   vision,
   python,
   deepLearning,
-  machineLearning
+  machineLearning,
+  researchMate
 };
