@@ -143,6 +143,8 @@ const Profile = ({ onClose, setIsVisible }) => {
         )
         .then((response) => {
           if (response.data.success) {
+            const { email, profilePicture, isAdmin, _id } =
+            response.data.data;
             dispatch(
               setUser({ name: newName, email, profilePicture, isAdmin, _id })
             );
