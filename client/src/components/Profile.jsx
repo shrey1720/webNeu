@@ -13,9 +13,11 @@ const Profile = ({ onClose, setIsVisible }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isActive, setIsActive] = useState(false);
+  const [isEditingName, setIsEditingName] = useState(false);
   const { name, email, profilePicture } = useSelector((state) => state.user);
   const [loading, setLoading] = useState(true);
   const [newsEmail, setNewsEmail] = useState("");
+  const [newName, setNewName] = useState(name);
 
   const handleDeleteAccount = () => {
     axios
@@ -45,6 +47,7 @@ const Profile = ({ onClose, setIsVisible }) => {
         const { name, email, profilePicture, isAdmin, _id } =
           response.data.data;
         dispatch(setUser({ name, email, profilePicture, isAdmin, _id }));
+        setNewName(name); 
         setLoading(false);
       })
       .catch((error) => {
@@ -63,7 +66,10 @@ const Profile = ({ onClose, setIsVisible }) => {
         console.log(response);
         setIsActive(response.data.data[0].isActive);
         setNewsEmail(response.data.data[0].email);
-        console.log(response.data.data[0].email, response.data.data[0].isActive);
+        console.log(
+          response.data.data[0].email,
+          response.data.data[0].isActive
+        );
         setLoading(false);
       })
       .catch((error) => {
@@ -127,10 +133,35 @@ const Profile = ({ onClose, setIsVisible }) => {
       });
   };
 
+  const handleUpdateName = () => {
+    if (isEditingName) {
+      axios
+        .put(
+          `${process.env.REACT_APP_BASE_URL}users/api/v1/updateProfile`,
+          { name: newName },
+          { withCredentials: true }
+        )
+        .then((response) => {
+          if (response.data.success) {
+            dispatch(setUser({ name: newName }));
+            toast.success("Username updated successfully", {
+              autoClose: 1500,
+              closeButton: false,
+            });
+            setIsEditingName(false);
+          }
+        })
+        .catch((error) => {
+          console.error("Failed to update username");
+        });
+    } else {
+      setIsEditingName(true);
+    }
+  };
+
   if (loading) {
     return <Loader />;
   }
-
   return (
     <div className={styles.container}>
       <ToastContainer />
@@ -149,7 +180,13 @@ const Profile = ({ onClose, setIsVisible }) => {
         <div className={styles.formContainer}>
           <div className={`${styles.passwordUser}`}>
             <div className={styles.inputField}>
-              <input type="text" required value={name} readOnly />
+              <input
+                type="text"
+                required
+                value={newName}
+                readOnly={!isEditingName}
+                onChange={(e) => setNewName(e.target.value)}
+              />
               <label>UserName</label>
             </div>
             {email && (
@@ -266,11 +303,11 @@ const Profile = ({ onClose, setIsVisible }) => {
           </div>
         </div>
         <div className={styles.btnContainer}>
-          <div className={styles.button} type="submit">
-            <Button>Save</Button>
+          <div className={styles.button} onClick={handleUpdateName}>
+            <Button>{isEditingName ? "Save" : "Update"}</Button>
           </div>
           <div className={`${styles.button}`} onClick={handleDeleteAccount}>
-            <Button>Delete Account</Button>
+            <Button>Delete Acc</Button>
           </div>
           <div className={styles.button} onClick={handleLogout}>
             <Button>Logout</Button>

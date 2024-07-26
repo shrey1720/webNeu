@@ -205,29 +205,77 @@ router.get(
 );
 
 //UPDATE A USER -------- HOW TO PASS ID BY ADMIN??? TO CHANGE ANOTHER USERS PROFILE
+// router.put(
+//   "/updateProfile",
+//   catchAsync(async (req, res) => {
+//     const { ...data } = req.body;
+
+//     const { error } = joiSchema.validate(data, { abortEarly: false });
+//     if (error) {
+//       const errorMessage = error.details.map((err) => err.message).join(", ");
+//       return res.status(400).json({ success: false, message: errorMessage });
+//     }
+
+//     const {
+//       username,
+//       name,
+//       email,
+//       password,
+//       authId,
+//       profilePicture,
+//       collegename,
+//       branchname,
+//       year,
+//       isAdmin,
+//     } = data;
+
+//     const user = await User.findById(req.user.user._id);
+//     if (!user)
+//       return res.json({
+//         success: false,
+//         status: 404,
+//         message: "User not found",
+//       });
+
+//     // Check if username or email is already taken by another user
+//     const existingUser = await User.findOne({
+//       $or: [{ username }, { email }],
+//       _id: { $ne: id }, // Exclude the current user being updated
+//     });
+//     if (existingUser) {
+//       return res.status(400).json({
+//         success: false,
+//         message: "Username or email is already taken.",
+//       });
+//     }
+
+//     user.username = username;
+//     user.name = name;
+//     user.email = email;
+//     if (password) {
+//       const salt = await bcrypt.genSalt(10);
+//       user.password = await bcrypt.hash(password, salt);
+//     }
+//     user.authId = authId;
+//     user.profilePicture = profilePicture;
+//     user.collegename = collegename;
+//     user.branchname = branchname;
+//     user.year = year;
+//     user.isAdmin = isAdmin;
+
+//     const updateUser = await user.save();
+//     res.json({
+//       success: true,
+//       status: 200,
+//       message: "Profile updated successfully",
+//       data: updateUser,
+//     });
+//   })
+// );
 router.put(
   "/updateProfile",
   catchAsync(async (req, res) => {
-    const { ...data } = req.body;
-
-    const { error } = joiSchema.validate(data, { abortEarly: false });
-    if (error) {
-      const errorMessage = error.details.map((err) => err.message).join(", ");
-      return res.status(400).json({ success: false, message: errorMessage });
-    }
-
-    const {
-      username,
-      name,
-      email,
-      password,
-      authId,
-      profilePicture,
-      collegename,
-      branchname,
-      year,
-      isAdmin,
-    } = data;
+    const name = req.body.name;
 
     const user = await User.findById(req.user.user._id);
     if (!user)
@@ -237,31 +285,7 @@ router.put(
         message: "User not found",
       });
 
-    // Check if username or email is already taken by another user
-    const existingUser = await User.findOne({
-      $or: [{ username }, { email }],
-      _id: { $ne: id }, // Exclude the current user being updated
-    });
-    if (existingUser) {
-      return res.status(400).json({
-        success: false,
-        message: "Username or email is already taken.",
-      });
-    }
-
-    user.username = username;
     user.name = name;
-    user.email = email;
-    if (password) {
-      const salt = await bcrypt.genSalt(10);
-      user.password = await bcrypt.hash(password, salt);
-    }
-    user.authId = authId;
-    user.profilePicture = profilePicture;
-    user.collegename = collegename;
-    user.branchname = branchname;
-    user.year = year;
-    user.isAdmin = isAdmin;
 
     const updateUser = await user.save();
     res.json({
