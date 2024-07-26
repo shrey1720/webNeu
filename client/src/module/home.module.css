@@ -184,7 +184,7 @@
   grid-area: img-con;
   border-radius: 1em;
   align-self: center;
-  object-fit: cover;
+  object-fit: contain;
   justify-self: center;
   opacity: 1;
   transition: opacity 0.5s ease-in-out;
