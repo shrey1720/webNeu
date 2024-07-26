@@ -61,7 +61,7 @@ const Team = () => {
         </div>
         <div className={style.caption}>
           <h3>{member.fullname}</h3>
-          <p>{member.job_role}</p>
+                 <p>{member.position}</p>
           <div className={style.socialLinks}>
               <a
               href="#"
