@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setCounter } from "../features/counter/counterSlice";
 import axios from "axios";
 import { setAllEvent, setUpcomingEvent } from "../features/event/eventSlice";
+import { Link } from "react-router-dom";
 const Home = () => {
   const dispatch = useDispatch();
   // const counter = useSelector((state) => state.counter.counter);
@@ -539,7 +540,10 @@ const Home = () => {
             />
           </div>
         </div>
-        {events && <Slider />}
+        {events &&
+          <Link to="/events" >
+          <Slider />
+        </Link>}
         <Footer />
       </div>
     </div>
