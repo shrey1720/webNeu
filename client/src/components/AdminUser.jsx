@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import { setAllUsers } from "../features/users/usersSlice";
 import { ToastContainer } from "react-toastify";
-import style from "../module/eventpanel.module.css";
+import style from "../module/adminlinks.module.css";
 import Loader from "./Loader";
 
 const AdminUser = () => {
@@ -35,26 +35,50 @@ const AdminUser = () => {
   return (
     <>
       <ToastContainer />
-      <div className={style.team_container}>
+      <div className={style.body}>
         {loading ? (
           <Loader />
         ) : (
-          <div className={style.team_members}>
+          <div>
             {users.length === 0 ? (
               <p>No User are added</p>
             ) : (
-              users.map((member, index) => (
-                <div className={style.profile_card} key={index}>
-                  <div className={style.img}>
-                    <img src={member.profilePicture} alt={member.name} />
+              users.map((member, index) => {
+                const updatedAt = new Date(member.updatedAt);
+
+                const day = String(updatedAt.getUTCDate()).padStart(2, "0");
+                const month = String(updatedAt.getUTCMonth() + 1).padStart(
+                  2,
+                  "0"
+                ); 
+                const year = updatedAt.getUTCFullYear();
+
+                const hours = String(updatedAt.getUTCHours()).padStart(2, "0");
+                const minutes = String(updatedAt.getUTCMinutes()).padStart(
+                  2,
+                  "0"
+                );
+                const seconds = String(updatedAt.getUTCSeconds()).padStart(
+                  2,
+                  "0"
+                );
+
+                const formattedDate = `${day}/${month}/${year}`;
+                const formattedTime = `${hours}:${minutes}:${seconds}`;
+
+                return (
+                  <div className={style.userElement} key={index}>
+                    <div className={style.userContent}>
+                      <h3>{member.name}</h3>
+                      <span>{member.email}</span> <br />
+                      <span>
+                        date: {formattedDate} Time:{formattedTime}
+                      </span>{" "}
+                      <span>{member.authType}</span>
+                    </div>
                   </div>
-                  <div className={style.caption}>
-                    <h3>{member.name}</h3>
-                    <p>{member.email}</p>
-                    <p>{member.authType}</p>
-                  </div>
-                </div>
-              ))
+                );
+              })
             )}
           </div>
         )}
