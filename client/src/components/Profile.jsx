@@ -308,8 +308,10 @@ const Profile = ({ onClose, setIsVisible }) => {
                 </div>
               )}
 
-              <div onClick={handleRedirectAndScroll} className={styles.btncntr}>
-                <Button> {newsEmail ? "Update" : "Subscribe"}</Button>
+              <div className={styles.btncntr}>
+                <div onClick={handleRedirectAndScroll}>
+                  <Button> {newsEmail ? "Update" : "Subscribe"}</Button>
+                </div>
               </div>
             </div>
           </div>

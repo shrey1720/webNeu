@@ -75,9 +75,15 @@ const Sandbox = () => {
               {index >= 2 ? (
                 <Button> Coming Soon...</Button>
               ) : (
-                <Link to={platform.link} target="_blank">
-                  <Button>Explore</Button>
-                </Link>
+                <div>
+                  <Link
+                    to={platform.link}
+                    style={{ display: "flex", width: "100px" }}
+                    target="_blank"
+                  >
+                    <Button>Explore</Button>
+                  </Link>
+                </div>
               )}
             </div>
           </div>
