@@ -47,7 +47,7 @@ const Profile = ({ onClose, setIsVisible }) => {
         const { name, email, profilePicture, isAdmin, _id } =
           response.data.data;
         dispatch(setUser({ name, email, profilePicture, isAdmin, _id }));
-        setNewName(name); 
+        setNewName(name);
         setLoading(false);
       })
       .catch((error) => {
@@ -143,7 +143,9 @@ const Profile = ({ onClose, setIsVisible }) => {
         )
         .then((response) => {
           if (response.data.success) {
-            dispatch(setUser({ name: newName }));
+            dispatch(
+              setUser({ name: newName, email, profilePicture, isAdmin, _id })
+            );
             toast.success("Username updated successfully", {
               autoClose: 1500,
               closeButton: false,
