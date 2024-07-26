@@ -25,7 +25,7 @@
 }
 
 .descriptionImage {
-  max-width: 100%;
+  max-width: 200px;
   height: auto;
 }
 
@@ -102,6 +102,14 @@
   }
   .platform {
     flex-direction: column;
+    padding: 30px;
+  }
+  .wrapper {
+    padding: 20px;
+  }
+  .descriptionContainer {
+    padding: 30px;
+    padding-top: 20vh;
   }
 
   .platform.odd .imageContainer,

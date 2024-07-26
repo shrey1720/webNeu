@@ -7,7 +7,7 @@ import { IoLogoLinkedin } from "react-icons/io";
 import { FaSquareGithub } from "react-icons/fa6";
 import { TiLocation } from "react-icons/ti";
 import { useSelector } from "react-redux";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
 
@@ -15,33 +15,43 @@ const Footer = () => {
   const { isLoggedIn } = useSelector((state) => state.user);
   const emailRef = useRef();
   const navigate = useNavigate();
+
+  const submitNewsletter = () => {
+    if (isLoggedIn) {
+      axios
+        .post(
+          `${process.env.REACT_APP_BASE_URL}newsLetter/api/v1/newsletter`,
+          {
+            email: emailRef.current.value,
+          },
+          {
+            withCredentials: true,
+          }
+        )
+        .then((res) => {
+          emailRef.current.value = "";
+          toast.success(res.data.message, {
+            autoClose: 1500,
+            closeButton: false,
+          });
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    } else {
+      navigate("/auth/login");
+    }
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
+    submitNewsletter();
+  };
+
+  const handleKeyDown = (e) => {
     if (e.key === "Enter") {
-      if (isLoggedIn) {
-        axios
-          .post(
-            `${process.env.REACT_APP_BASE_URL}newsLetter/api/v1/newsletter`,
-            {
-              email: emailRef.current.value,
-            },
-            {
-              withCredentials: true,
-            }
-          )
-          .then((res) => {
-            emailRef.current.value = "";
-            toast.success(res.data.message, {
-              autoClose: 1500,
-              closeButton: false,
-            });
-          })
-          .catch((err) => {
-            console.log(err);
-          });
-      } else {
-        navigate("/auth/login");
-      }
+      e.preventDefault();
+      submitNewsletter();
     }
   };
 
@@ -112,7 +122,7 @@ const Footer = () => {
             <div className={style.footerSection}>
               <div className={style.footerHeader}>FOR LATEST UPDATES</div>
               <div className={style.footerText}>
-                Write your email, to get a newsletter every Saturday!
+                Write your email to get a newsletter every Saturday!
               </div>
               <div className={style.footerFormContainer}>
                 <form className={style.footerForm} onSubmit={handleSubmit}>
@@ -122,6 +132,7 @@ const Footer = () => {
                     placeholder="Email address"
                     ref={emailRef}
                     required
+                    onKeyDown={handleKeyDown}
                   />
                   <button type="submit" className={style.footerButton}>
                     SUBMIT

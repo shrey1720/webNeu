@@ -43,14 +43,15 @@ const Sandbox = () => {
           className={styles.descriptionImage}
         />
         <p className={styles.descriptionText}>
-          Sandbox is a collection of four innovative products made by Neuralize.
-          It provides powerful, no-code playgrounds for data enthusiasts and
+          Sandbox is a collection of innovative products made by Neuralize. It
+          provides powerful, no-code playgrounds for data enthusiasts and
           machine learning practitioners. Users can visualize, clean, and
           analyze data, build machine learning models, design deep learning
-          neural networks, and create high-quality research papers with
-          ResearchMate. Each playground streamlines different stages of the data
-          science and research workflow. Sandbox makes advanced AI and ML
-          accessible to everyone, enhancing both learning and implementation.
+          neural networks, and create high-quality research papers. Each
+          playground streamlines different stages of the data science and
+          research workflow. Sandbox streamlines the entire data journey, from
+          preparation and analysis to model deployment and academic writing,
+          making advanced capabilities accessible to everyone.
         </p>
       </div>
       <div className={styles.wrapper}>
