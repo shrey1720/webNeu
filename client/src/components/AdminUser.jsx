@@ -74,7 +74,7 @@ const AdminUser = () => {
                       <h3>{member.name}</h3>
                       <span>{member.email}</span> <br />
                       <span>
-                 date: {formattedDate} | Time:{formattedTime} 
+                 {formattedDate} | {formattedTime} 
                       </span>{" | "}
                       <span>{member.authType}</span>
                     </div>
