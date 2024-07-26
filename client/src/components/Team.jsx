@@ -6,6 +6,8 @@ import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import { setTeamMembers } from "../features/team/teamSlice";
 import Loader from "./Loader";
+import { SiGmail } from "react-icons/si";
+import { toast, ToastContainer } from "react-toastify";
 
 const Team = () => {
   const dispatch = useDispatch();
@@ -35,6 +37,20 @@ const Team = () => {
   );
   const webTeam = teamMembers.filter((member) => member.job_role === "webTeam");
   const aiTeam = teamMembers.filter((member) => member.job_role === "aiTeam");
+  const copyToClipboard = (text) => {
+    navigator.clipboard.writeText(text).then(
+      () => {
+ toast.success("copied mail Successfully", {
+   autoClose: 1500,
+   closeButton: false,
+ });
+      },
+      (err) => {
+        console.error("Could not copy text: ", err);
+      }
+    );
+  };
+
 
   const renderTeamMembers = (members) => {
     return members.map((member, index) => (
@@ -46,6 +62,15 @@ const Team = () => {
           <h3>{member.fullname}</h3>
           <p>{member.job_role}</p>
           <div className={style.socialLinks}>
+              <a
+              href="#"
+              onClick={(e) => {
+                e.preventDefault(); 
+                copyToClipboard(member.email);
+              }}
+            >
+              <SiGmail size={32} />
+            </a>
             <a
               href={member.linkedinLink}
               target="_blank"
