@@ -38,19 +38,6 @@ const Team = () => {
   );
   const webTeam = teamMembers.filter((member) => member.job_role === "webTeam");
   const aiTeam = teamMembers.filter((member) => member.job_role === "aiTeam");
-  const copyToClipboard = (text) => {
-    navigator.clipboard.writeText(text).then(
-      () => {
- toast.success("Mail copied Successfully", {
-   autoClose: 1500,
-   closeButton: false,
- });
-      },
-      (err) => {
-        console.error("Could not copy text: ", err);
-      }
-    );
-  };
 
 
   const renderTeamMembers = (members) => {
@@ -64,11 +51,7 @@ const Team = () => {
                  <p>{member.position}</p>
           <div className={style.socialLinks}>
               <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault(); 
-                copyToClipboard(member.email);
-              }}
+              href=`mailto:${member.email}`
             >
               <SiGmail size={32} />
             </a>
