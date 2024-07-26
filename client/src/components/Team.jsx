@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import style from "../module/team.module.css";
 import { IoLogoLinkedin } from "react-icons/io";
@@ -40,7 +41,7 @@ const Team = () => {
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text).then(
       () => {
- toast.success("copied mail Successfully", {
+ toast.success("Mail copied Successfully", {
    autoClose: 1500,
    closeButton: false,
  });
