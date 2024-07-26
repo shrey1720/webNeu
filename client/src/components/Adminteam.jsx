@@ -17,6 +17,7 @@ const Adminteam = () => {
   const githubRef = useRef("");
   const linkedinRef = useRef("");
   const emailRef = useRef("");
+  const subRef = useRef("");
   const editFormRef = useRef(null);
 
   const dispatch = useDispatch();
@@ -54,6 +55,7 @@ const Adminteam = () => {
     formData.append("fullname", nameRef.current.value);
     formData.append("job_role", roleRef.current.value);
     formData.append("profile_photo", imageRef.current.files[0]);
+    formData.append("position", subRef.current.value);
     formData.append("githubLink", githubRef.current.value);
     formData.append("linkedinLink", linkedinRef.current.value);
     formData.append("email", emailRef.current.value);
@@ -108,6 +110,7 @@ const Adminteam = () => {
     formData.append("fullname", nameRef.current.value);
     formData.append("job_role", roleRef.current.value);
     formData.append("profile_photo", imageRef.current.files[0]);
+     formData.append("position", subRef.current.value);
     formData.append("githubLink", githubRef.current.value);
     formData.append("linkedinLink", linkedinRef.current.value);
     formData.append("email", emailRef.current.value);
@@ -209,6 +212,12 @@ const Adminteam = () => {
                   ref={emailRef}
                   required
                 />
+                        <input
+                  name="text"
+                  placeholder="subrole"
+                  ref={subRef}
+                  required
+                />
                 <input
                   name="github"
                   placeholder="GitHub link"
@@ -251,6 +260,13 @@ const Adminteam = () => {
                   placeholder="Role"
                   defaultValue={editMember.job_role}
                   ref={roleRef}
+                  required
+                />
+                     <input
+                  name="subrole"
+                  placeholder="subrole"
+                  defaultValue={editMember.position}
+                  ref={subRef}
                   required
                 />
                 <input
@@ -304,7 +320,7 @@ const Adminteam = () => {
                       </div>
                       <div className={style.caption}>
                         <h3>{member?.fullname}</h3>
-                        <p>{member?.job_role}</p>
+                             <p>{member?.position}</p>
                         <div className={style.social_links}>
                           <FiEdit
                             color="white"
