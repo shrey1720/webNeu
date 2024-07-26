@@ -541,9 +541,7 @@ const Home = () => {
           </div>
         </div>
         {events &&
-          <Link to="/events" >
-          <Slider />
-        </Link>}
+          <Slider />}
         <Footer />
       </div>
     </div>
