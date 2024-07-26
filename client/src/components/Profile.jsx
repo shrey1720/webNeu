@@ -15,7 +15,7 @@ const Profile = ({ onClose, setIsVisible }) => {
   const [isActive, setIsActive] = useState(false);
   const { name, email, profilePicture } = useSelector((state) => state.user);
   const [loading, setLoading] = useState(true);
-  const [newsEmail, setNewsEmail] = useState("1");
+  const [newsEmail, setNewsEmail] = useState("");
 
   const handleDeleteAccount = () => {
     axios

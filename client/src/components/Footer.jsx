@@ -17,29 +17,31 @@ const Footer = () => {
   const navigate = useNavigate();
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (isLoggedIn) {
-      axios
-        .post(
-          `${process.env.REACT_APP_BASE_URL}newsLetter/api/v1/newsletter`,
-          {
-            email: emailRef.current.value,
-          },
-          {
-            withCredentials: true,
-          }
-        )
-        .then((res) => {
-          emailRef.current.value = "";
-          toast.success(res.data.message, {
-            autoClose: 1500,
-            closeButton: false,
+    if (e.key === "Enter") {
+      if (isLoggedIn) {
+        axios
+          .post(
+            `${process.env.REACT_APP_BASE_URL}newsLetter/api/v1/newsletter`,
+            {
+              email: emailRef.current.value,
+            },
+            {
+              withCredentials: true,
+            }
+          )
+          .then((res) => {
+            emailRef.current.value = "";
+            toast.success(res.data.message, {
+              autoClose: 1500,
+              closeButton: false,
+            });
+          })
+          .catch((err) => {
+            console.log(err);
           });
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    } else {
-      navigate("/auth/login");
+      } else {
+        navigate("/auth/login");
+      }
     }
   };
 
