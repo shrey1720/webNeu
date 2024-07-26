@@ -93,6 +93,7 @@ const Team = () => {
 
   return (
     <div className={style.teamContainer}>
+         <ToastContainer />
       <div className="teamTitle">
         <span className="visibility">OUR TEAM</span>
       </div>
