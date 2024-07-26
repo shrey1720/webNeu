@@ -61,8 +61,8 @@ const Profile = ({ onClose, setIsVisible }) => {
       })
       .then((response) => {
         console.log(response);
-        setIsActive(response.data.data.isActive);
-        setNewsEmail(response.data.data.email);
+        setIsActive(response.data.data[0].isActive);
+        setNewsEmail(response.data.data[0].email);
         setLoading(false);
       })
       .catch((error) => {
