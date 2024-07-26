@@ -56,7 +56,7 @@ const UpResources = ({ setShowNewComponent1 }) => {
         }
       )
       .then((res) => {
-        console.log(res);
+        // console.log(res);
         setLoading(false);
          if (res.data.success) {
            toast.success(res.data.message, {

@@ -116,7 +116,7 @@ const AdminLinks = ({ setShowNewComponent1 }) => {
           headers: headers,
         }
       );
-      console.log(res);
+      // console.log(res);
       dispatch(setResources(links.filter((link) => link._id !== id)));
       setLoading(false);
        if (res.data.success) {

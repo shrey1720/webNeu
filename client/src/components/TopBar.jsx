@@ -58,7 +58,7 @@ const TopBar = ({ setIsVisible }) => {
 
   useEffect(() => {
     const selectedTheme = localStorage.getItem("selectedTheme");
-    console.log(selectedTheme);
+    // console.log(selectedTheme);
     if (selectedTheme === null || selectedTheme === "dark") {
       setDarkMode();
     } else {

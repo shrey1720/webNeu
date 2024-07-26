@@ -52,7 +52,7 @@ const EventPanel = ({ setShowNewComponent }) => {
         { withCredentials: true, data: { id: eventId } }
       );
       dispatch(setAllEvent(allEvent.filter((event) => event._id !== eventId)));
-      console.log(res);
+      // console.log(res);
       setLoading(false);
       if (res.data.success) {
         toast.success(res.data.message, {
@@ -107,7 +107,7 @@ const EventPanel = ({ setShowNewComponent }) => {
           withCredentials: true,
         }
       );
-      console.log(res);
+      // console.log(res);
       const updatedEvent = res.data.data;
       dispatch(
         setAllEvent(

@@ -43,7 +43,7 @@ const Home = () => {
         const res = await axios.get(
           `${process.env.REACT_APP_BASE_URL}api/v1/getUserCount`
         );
-        console.log(res);
+        // console.log(res);
         dispatch(setCounter(res.data));
       } catch (error) {
         console.error("Error fetching counters:", error);

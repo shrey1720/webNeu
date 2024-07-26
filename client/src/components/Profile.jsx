@@ -28,7 +28,7 @@ const Profile = ({ onClose, setIsVisible }) => {
         },
       })
       .then((response) => {
-        console.log(response);
+        // console.log(response);
         if (response.data.success) {
           window.location.href = "/";
         }
@@ -63,13 +63,13 @@ const Profile = ({ onClose, setIsVisible }) => {
         withCredentials: true,
       })
       .then((response) => {
-        console.log(response);
+        // console.log(response);
         setIsActive(response.data.data[0].isActive);
         setNewsEmail(response.data.data[0].email);
-        console.log(
-          response.data.data[0].email,
-          response.data.data[0].isActive
-        );
+        // console.log(
+        //   response.data.data[0].email,
+        //   response.data.data[0].isActive
+        // );
         setLoading(false);
       })
       .catch((error) => {
@@ -118,7 +118,7 @@ const Profile = ({ onClose, setIsVisible }) => {
         { withCredentials: true }
       )
       .then((res) => {
-        console.log(res);
+        // console.log(res);
         if (!res.data.success) {
           toast.info(res.data.message, {
             autoClose: 1500,

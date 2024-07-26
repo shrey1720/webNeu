@@ -36,7 +36,7 @@ const Footer = () => {
           });
         })
         .catch((err) => {
-          console.log(err);
+          console.error(err);
         });
     } else {
       navigate("/auth/login");

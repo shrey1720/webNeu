@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import style from "../module/team.module.css";
 import { IoLogoLinkedin } from "react-icons/io";
@@ -39,21 +38,17 @@ const Team = () => {
   const webTeam = teamMembers.filter((member) => member.job_role === "webTeam");
   const aiTeam = teamMembers.filter((member) => member.job_role === "aiTeam");
 
-
   const renderTeamMembers = (members) => {
     return members.map((member, index) => (
       <div className={style.profileCard} key={index}>
         <div className={style.img}>
-          <img src={member.profile_photo} alt={member.name} />
+          <img src={member.profile_photo} alt={member.name} draggable="false" />
         </div>
         <div className={style.caption}>
           <h3>{member.fullname}</h3>
-                 <p>{member.position}</p>
+          <p>{member.position}</p>
           <div className={style.socialLinks}>
-              <a
-                  target="_blank"
-              href={`mailto:${member.email}`}
-            >
+            <a target="_blank" href={`mailto:${member.email}`}>
               <SiGmail size={32} />
             </a>
             <a
@@ -78,7 +73,7 @@ const Team = () => {
 
   return (
     <div className={style.teamContainer}>
-         <ToastContainer />
+      <ToastContainer />
       <div className="teamTitle">
         <span className="visibility">OUR TEAM</span>
       </div>

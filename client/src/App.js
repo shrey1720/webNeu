@@ -68,10 +68,10 @@ function App() {
     }
     if (isLoggedIn) {
       if (isAdmin) {
-        console.log("inside isAdmin");
+        // console.log("inside isAdmin");
         return element;
       } else if (!isAdmin) {
-        console.log("inside !isAdmin");
+        // console.log("inside !isAdmin");
         return <Navigate to="/" />;
       }
       // return element;
