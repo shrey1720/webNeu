@@ -179,6 +179,9 @@
   border-radius: 8px;
   overflow: hidden;
 }
+.tabs button{
+  margin:0 20px;
+}
 
 .tab {
   margin-top: 10px;
