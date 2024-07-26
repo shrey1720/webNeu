@@ -15,8 +15,7 @@ const AdminNewsLetter = () => {
           `${process.env.REACT_APP_BASE_URL}newsLetter/api/v1/getAllEmails`,
           { withCredentials: true }
         );
-        console.log(res);
-        dispatch(setAllnewsletter(res.data.data)); 
+        dispatch(setAllnewsletter(res.data.data));
       } catch (error) {
         console.error("Error fetching emails:", error);
       }
@@ -26,30 +25,38 @@ const AdminNewsLetter = () => {
   }, [dispatch]);
 
   const handleCopy = () => {
-    const jsonData = JSON.stringify(allNews, null, 2);
+    const formattedEmails = allNews.map((item) => ({ email: item.email }));
+    const jsonData = JSON.stringify(formattedEmails, null, 2);
+
     navigator.clipboard
       .writeText(jsonData)
       .then(() => {
-        toast.success("Copied JSON to clipboard",
-            {
-                autoClose: 1500,
-                closeButton: false,}
-        );
+        toast.success("Copied JSON to clipboard", {
+          autoClose: 1500,
+          closeButton: false,
+        });
       })
       .catch((err) => {
         console.error("Error copying text: ", err);
       });
   };
 
+
+  const formattedEmails = allNews.map((item) => ({ email: item.email }));
+
   return (
     <div className={style.wrapper}>
-        <ToastContainer />
+      <ToastContainer />
       <h1>Admin NewsLetter</h1>
       <div>
-        {allNews && allNews.length > 0 ? (
+        {formattedEmails && formattedEmails.length > 0 ? (
           <>
-            <pre className={style.jsontext}>{JSON.stringify(allNews, null, 2)}</pre>
-            <button className="button" onClick={handleCopy}>Copy JSON</button>
+            <pre className={style.jsontext}>
+              {JSON.stringify(formattedEmails, null, 2)}
+            </pre>
+            <button className="button" onClick={handleCopy}>
+              Copy JSON
+            </button>
           </>
         ) : (
           <p>No emails found</p>
