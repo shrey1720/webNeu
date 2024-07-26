@@ -36,9 +36,9 @@ function Slider() {
             />
           </div>
           <div className={style.textContainerCard}>
-            <p className={`${style.textCon2} ${style.paraText}`}>
+            <h1 className={`${style.textCon2} ${style.paraText}`}>
               {data[currentIndex].text}
-            </p>
+            </h1>
           </div>
                       </Link>
         </div>
