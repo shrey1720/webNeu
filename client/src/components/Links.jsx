@@ -135,9 +135,16 @@ const Links = () => {
               <FaLink />
               <h3>{link.title}</h3>
               <p>{link.description}</p>
-              <Link to={link.link} target="_blank" rel="noopener noreferrer">
-                <Button>Explore now</Button>
-              </Link>
+              <div>
+                <Link
+                  to={link.link}
+                  style={{ display: "flex", width: "150px" }}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button>Explore now</Button>
+                </Link>
+              </div>
             </div>
           ))}
         </div>
