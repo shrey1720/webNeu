@@ -20,8 +20,10 @@ const AdminUser = () => {
             withCredentials: true
           }
         );
-
-        dispatch(setAllUsers(response.data.data));
+       const sortedUsers = response.data.data.sort(
+         (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
+       );
+       dispatch(setAllUsers(sortedUsers));
       } catch (error) {
         console.error("Error fetching profiles:", error);
       } finally {
@@ -72,8 +74,8 @@ const AdminUser = () => {
                       <h3>{member.name}</h3>
                       <span>{member.email}</span> <br />
                       <span>
-                        date: {formattedDate} Time:{formattedTime}
-                      </span>{" "}
+                 date: {formattedDate} | Time:{formattedTime} 
+                      </span>{" | "}
                       <span>{member.authType}</span>
                     </div>
                   </div>
