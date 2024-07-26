@@ -52,7 +52,7 @@ const Team = () => {
           <div className={style.socialLinks}>
               <a
                   target="_blank"
-              href=`mailto:${member.email}`
+              href={`mailto:${member.email}`}
             >
               <SiGmail size={32} />
             </a>
