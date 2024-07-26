@@ -129,7 +129,7 @@ passport.use(
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
-        console.log(profile);
+        // console.log(profile);
         return done(null, { profile, accessToken });
         // const user = await User.findOne({ email: profile.emails[0].value });
 

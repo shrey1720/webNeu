@@ -143,8 +143,7 @@ const Profile = ({ onClose, setIsVisible }) => {
         )
         .then((response) => {
           if (response.data.success) {
-            const { email, profilePicture, isAdmin, _id } =
-            response.data.data;
+            const { email, profilePicture, isAdmin, _id } = response.data.data;
             dispatch(
               setUser({ name: newName, email, profilePicture, isAdmin, _id })
             );
@@ -183,13 +182,22 @@ const Profile = ({ onClose, setIsVisible }) => {
         </div>
         <div className={styles.formContainer}>
           <div className={`${styles.passwordUser}`}>
-            <div className={styles.inputField}>
+            <div
+              className={styles.inputField}
+              style={{
+                borderBottom: isEditingName ? "2px solid blue" : "",
+              }}
+            >
               <input
                 type="text"
                 required
                 value={newName}
                 readOnly={!isEditingName}
                 onChange={(e) => setNewName(e.target.value)}
+                style={{
+                  cursor: isEditingName ? "text" : "default",
+                  color: isEditingName ? "blue" : "",
+                }}
               />
               <label>UserName</label>
             </div>

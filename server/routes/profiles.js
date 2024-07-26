@@ -392,7 +392,7 @@ router.delete(
           });
       }
     } else if (authType === "linkedin") {
-      console.log("Inside linkedin");
+      // console.log("Inside linkedin");
       fetch(`https://www.linkedin.com/oauth/v2/revoke`, {
         method: "POST",
         headers: {

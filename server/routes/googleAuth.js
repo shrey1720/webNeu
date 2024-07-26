@@ -43,7 +43,7 @@ router.post("/logout", loggedIn, (req, res, next) => {
     })
       .then((response) => response.json())
       .then((data) => {
-        console.log("Token revoked:", data);
+         console.log("Token revoked:", data);
       })
       .catch((err) => {
         console.error("Error revoking token:", err);

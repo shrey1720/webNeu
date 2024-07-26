@@ -92,6 +92,7 @@ router.post(
     const newsletters = await Newsletter.findOne({ userId });
     if (newsletters) {
       newsletters.email = email;
+      newsletters.isActive = true;
       await newsletters.save();
       return res.json({
         success: true,
