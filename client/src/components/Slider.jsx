@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import style from "../module/slider.module.css";
 import {  useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 
 
 function Slider() {
@@ -26,6 +27,7 @@ function Slider() {
     <div className={style.eventSlider}>
       {upcomingEvent.length > 0 && (
         <div className={style.card}>
+             <Link to="/events">
           <div className={style.imageContainerCard}>
             <img
               src={data[currentIndex].image}
@@ -38,6 +40,7 @@ function Slider() {
               {data[currentIndex].text}
             </p>
           </div>
+                      </Link>
         </div>
       )}
       <button className={style.prev} onClick={() => plusSlides(-1)}>
