@@ -138,7 +138,7 @@
 .sliderHome {
   display: grid;
   grid-template-columns: 2fr 0.1fr;
-  grid-template-rows:20px 1fr;
+  grid-template-rows:40px 1fr;
   grid-template-areas:
   "header header"
   "slide-content dots";
