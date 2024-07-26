@@ -41,12 +41,12 @@ router.get("/getStatus", async (req, res) => {
     }
 
     const newsletters = await Newsletter.find({ userId });
-
+    // console.log(newsletters);
     res.json({
       success: true,
       status: 200,
       message: "Status found successfully",
-      data: newsletters[0],
+      data: newsletters,
     });
   } catch (error) {
     res.json({
