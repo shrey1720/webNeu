@@ -8,13 +8,14 @@ import { useDispatch, useSelector } from "react-redux";
 import { setCounter } from "../features/counter/counterSlice";
 import axios from "axios";
 import { setAllEvent, setUpcomingEvent } from "../features/event/eventSlice";
-import { Link } from "react-router-dom";
+import Loader from "./Loader";
 const Home = () => {
   const dispatch = useDispatch();
   // const counter = useSelector((state) => state.counter.counter);
   const {userCount, deletedUserCount} = useSelector((state) => state.counter);
   const events = useSelector((state) => state.event.upcomingEvent);
   const allEvents = useSelector((state) => state.event.allEvent);
+      const [loading, setLoading] = useState(true);
 
   const headers = {
     "Content-Type": "application/json",
@@ -22,6 +23,7 @@ const Home = () => {
 
   useEffect(() => {
     const fetchEvents = async () => {
+             setLoading(true);
       try {
         const upcomingEventsResponse = await axios.post(
           `${process.env.REACT_APP_BASE_URL}events/api/v1/getEventsByType`,
@@ -30,8 +32,10 @@ const Home = () => {
         );
 
         dispatch(setUpcomingEvent(upcomingEventsResponse.data.data));
+            setLoading(false);
       } catch (error) {
         console.error("Error fetching events:", error);
+            setLoading(false);
       }
     };
     const fetchCounter = async () => {
@@ -540,8 +544,7 @@ const Home = () => {
             />
           </div>
         </div>
-        {events &&
-          <Slider />}
+       {loading ? <Loader /> : events && <Slider />}
         <Footer />
       </div>
     </div>
