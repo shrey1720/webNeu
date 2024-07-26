@@ -7,7 +7,7 @@ import Button from "./Button";
 import Loader from "./Loader";
 import { setUser, logoutUser } from "../features/user/userSlice";
 import { useNavigate } from "react-router-dom";
-import {toast, ToastContainer} from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 
 const Profile = ({ onClose, setIsVisible }) => {
   const navigate = useNavigate();
@@ -15,6 +15,7 @@ const Profile = ({ onClose, setIsVisible }) => {
   const [isActive, setIsActive] = useState(false);
   const { name, email, profilePicture } = useSelector((state) => state.user);
   const [loading, setLoading] = useState(true);
+  const [newsEmail, setNewsEmail] = useState("1");
 
   const handleDeleteAccount = () => {
     axios
@@ -60,7 +61,8 @@ const Profile = ({ onClose, setIsVisible }) => {
       })
       .then((response) => {
         console.log(response);
-        setIsActive(response.data.data);
+        setIsActive(response.data.data.isActive);
+        setNewsEmail(response.data.data.email);
         setLoading(false);
       })
       .catch((error) => {
@@ -111,16 +113,15 @@ const Profile = ({ onClose, setIsVisible }) => {
       .then((res) => {
         console.log(res);
         if (!res.data.success) {
-           toast.info(res.data.message, {
+          toast.info(res.data.message, {
             autoClose: 1500,
             closeButton: false,
-          })
-        }
-        else{
-          toast.success(res.data.message,{
-            autoClose:1500,
-            closeButton:false,
-          })
+          });
+        } else {
+          toast.success(res.data.message, {
+            autoClose: 1500,
+            closeButton: false,
+          });
         }
       });
   };
@@ -161,10 +162,10 @@ const Profile = ({ onClose, setIsVisible }) => {
       </div>
       <div className={styles.wrapper}>
         <div className={styles.tabs}>
-          <p>To start the Newsletter click here and add email</p>
+          {/* <p>To start the Newsletter click here and add email</p>
           <button onClick={handleRedirectAndScroll} className="button">
             Subscribe
-          </button>
+          </button> */}
           <div className={styles.tab}>
             <input
               type="checkbox"
@@ -173,25 +174,92 @@ const Profile = ({ onClose, setIsVisible }) => {
               className={styles.accordianInput}
             />
             <label className={styles.tabLabel} htmlFor="chck2">
-              Keep In Touch
+              Newsletter
             </label>
             <div className={styles.tabContent}>
-              <div className={`${styles.news}`}>
-                <div className={`${styles.newsletter}`}>
-                  <label className={styles.uiswitch}>
-                    <input
-                      type="checkbox"
-                      checked={isActive}
-                      onChange={handleToggle}
-                    />
-                    <div className={styles.slider}>
-                      <div className={styles.circle}></div>
-                    </div>
-                  </label>
-                  <label className={``} htmlFor="notifications-blog">
-                    Newsletter
-                  </label>
+              {!newsEmail && (
+                <p>
+                  Stay updated with our latest news and updates! Add your email
+                  to start receiving our newsletter service. Click the button
+                  below to subscribe
+                </p>
+              )}
+              {newsEmail && (
+                <div className={`${styles.news}`}>
+                  <div className={`${styles.newsletter}`}>
+                    {/* <label className={styles.uiswitch}>
+                      <input
+                        type="checkbox"
+                        checked={isActive}
+                        onChange={handleToggle}
+                      />
+                      <div className={styles.slider}>
+                        <div className={styles.circle}></div>
+                      </div>
+                    </label> */}
+                    <label className={styles.switch}>
+                      <input
+                        defaultChecked=""
+                        type="checkbox"
+                        checked={isActive}
+                        onChange={handleToggle}
+                      />
+                      <div className={styles.slider}>
+                        <div className={styles.circle}>
+                          <svg
+                            className={styles.cross}
+                            xmlSpace="preserve"
+                            style={{ enableBackground: "new 0 0 512 512" }}
+                            viewBox="0 0 365.696 365.696"
+                            y={0}
+                            x={0}
+                            height={6}
+                            width={6}
+                            xmlnsXlink="http://www.w3.org/1999/xlink"
+                            version="1.1"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <g>
+                              <path
+                                data-original="#000000"
+                                fill="currentColor"
+                                d="M243.188 182.86 356.32 69.726c12.5-12.5 12.5-32.766 0-45.247L341.238 9.398c-12.504-12.503-32.77-12.503-45.25 0L182.86 122.528 69.727 9.374c-12.5-12.5-32.766-12.5-45.247 0L9.375 24.457c-12.5 12.504-12.5 32.77 0 45.25l113.152 113.152L9.398 295.99c-12.503 12.503-12.503 32.769 0 45.25L24.48 356.32c12.5 12.5 32.766 12.5 45.247 0l113.132-113.132L295.99 356.32c12.503 12.5 32.769 12.5 45.25 0l15.081-15.082c12.5-12.504 12.5-32.77 0-45.25zm0 0"
+                              />
+                            </g>
+                          </svg>
+                          <svg
+                            className={styles.checkmark}
+                            xmlSpace="preserve"
+                            style={{ enableBackground: "new 0 0 512 512" }}
+                            viewBox="0 0 24 24"
+                            y={0}
+                            x={0}
+                            height={10}
+                            width={10}
+                            xmlnsXlink="http://www.w3.org/1999/xlink"
+                            version="1.1"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <g>
+                              <path
+                                className=""
+                                data-original="#000000"
+                                fill="currentColor"
+                                d="M9.707 19.121a.997.997 0 0 1-1.414 0l-5.646-5.647a1.5 1.5 0 0 1 0-2.121l.707-.707a1.5 1.5 0 0 1 2.121 0L9 14.171l9.525-9.525a1.5 1.5 0 0 1 2.121 0l.707.707a1.5 1.5 0 0 1 0 2.121z"
+                              />
+                            </g>
+                          </svg>
+                        </div>
+                      </div>
+                    </label>
+
+                    <label>{newsEmail}</label>
+                  </div>
                 </div>
+              )}
+
+              <div onClick={handleRedirectAndScroll} className={styles.btncntr}>
+                <Button> {newsEmail ? "Update" : "Subscribe"}</Button>
               </div>
             </div>
           </div>

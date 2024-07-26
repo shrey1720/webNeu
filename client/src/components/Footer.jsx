@@ -110,7 +110,7 @@ const Footer = () => {
             <div className={style.footerSection}>
               <div className={style.footerHeader}>FOR LATEST UPDATES</div>
               <div className={style.footerText}>
-                Write your email, to get latest updates!
+                Write your email, to get a newsletter every Saturday!
               </div>
               <div className={style.footerFormContainer}>
                 <form className={style.footerForm} onSubmit={handleSubmit}>
@@ -143,7 +143,7 @@ const Footer = () => {
           </div>
         </div>
         <div className={style.footerCredits}>
-          © website handled by WEB TEAM'24
+          © website handled by &nbsp;<Link to="/team"> WEB TEAM'24</Link>
         </div>
       </footer>
     </>

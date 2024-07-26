@@ -46,7 +46,7 @@ router.get("/getStatus", async (req, res) => {
       success: true,
       status: 200,
       message: "Status found successfully",
-      data: newsletters[0].isActive,
+      data: newsletters[0],
     });
   } catch (error) {
     res.json({
