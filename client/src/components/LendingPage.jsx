@@ -334,7 +334,7 @@ const LendingPage = ({setIsVisible}) => {
           <b className={style.title2}>Neuralize</b>
         </div>
         <div className={style.explore} onClick={() => setIsVisible(false)}>
-          <Button>Explore →</Button>
+          <Button>Explore</Button>
         </div>
         <div className={style.boy} id="boy">
           <img
