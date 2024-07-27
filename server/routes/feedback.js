@@ -14,7 +14,7 @@ router.get(
   isAdmin,
   catchAsync(async (req, res) => {
     try {
-      const allFeedback = await Feedback.find({});
+      const allFeedback = await Feedback.find({}).sort({ createdAt: -1 });
       res.json({
         success: true,
         status: 200,
