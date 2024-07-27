@@ -8,6 +8,7 @@ import Loader from "./Loader";
 import { setUser, logoutUser } from "../features/user/userSlice";
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
+import Modal from "./Modal";
 
 const Profile = ({ onClose, setIsVisible }) => {
   const navigate = useNavigate();
@@ -18,8 +19,13 @@ const Profile = ({ onClose, setIsVisible }) => {
   const [loading, setLoading] = useState(true);
   const [newsEmail, setNewsEmail] = useState("");
   const [newName, setNewName] = useState(name);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const handleDeleteAccount = () => {
+    setShowDeleteModal(true);
+  };
+
+  const confirmDeleteAccount = () => {
     axios
       .delete(`${process.env.REACT_APP_BASE_URL}users/api/v1/deleteProfile`, {
         withCredentials: true,
@@ -28,14 +34,20 @@ const Profile = ({ onClose, setIsVisible }) => {
         },
       })
       .then((response) => {
-        // console.log(response);
         if (response.data.success) {
           window.location.href = "/";
         }
       })
       .catch((error) => {
         console.error("Failed to delete user account");
+      })
+      .finally(() => {
+        setShowDeleteModal(false);
       });
+  };
+
+  const cancelDeleteAccount = () => {
+    setShowDeleteModal(false);
   };
 
   useEffect(() => {
@@ -168,6 +180,14 @@ const Profile = ({ onClose, setIsVisible }) => {
   return (
     <div className={styles.container}>
       <ToastContainer />
+      {showDeleteModal && (
+        <Modal
+          title="Delete Account"
+          message="Are you sure you want to delete your account?"
+          onConfirm={confirmDeleteAccount}
+          onCancel={cancelDeleteAccount}
+        />
+      )}
       <div className={styles.wrapper}>
         <div className={styles.avatarUpload}>
           <div className={styles.avatarPreview}>
@@ -321,7 +341,7 @@ const Profile = ({ onClose, setIsVisible }) => {
             <Button>{isEditingName ? "Save" : "Update"}</Button>
           </div>
           <div className={`${styles.button}`} onClick={handleDeleteAccount}>
-            <Button>Delete Acc</Button>
+            <Button>Delete</Button>
           </div>
           <div className={styles.button} onClick={handleLogout}>
             <Button>Logout</Button>
