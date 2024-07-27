@@ -2,8 +2,7 @@
   background-image: var(--background-image);
   font-family: var(--body);
   color: var(--text-color);
-  min-height: calc(100vh - 5rem);
-  padding-top: 5rem;
+  min-height: calc(100vh);
 }
 
 .header {
@@ -153,8 +152,7 @@
 }
 
 @media (max-width: 768px) {
-  .body {
-    min-height: calc(100vh - 1rem);
+  .body{
     padding: 1rem;
   }
   .element,
@@ -197,7 +195,7 @@
   .header {
     font-size: medium;
     padding: 1rem;
-    margin-top: 10vh;
+    padding-top: 10vh;
   }
   .imgs,
   .gridImgs {
