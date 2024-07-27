@@ -99,6 +99,7 @@ canvas {
   grid-area: explore;
   align-self: start;
   width: fit-content;
+  box-sizing: content-box;
 }
 
 
@@ -141,7 +142,7 @@ canvas {
   text-align: center;
   text-decoration: none;
   display: inline-block;
-  font-size: 1em;
+  font-size: 5em;
   border-radius: 1em;
   cursor: pointer;
 }
@@ -185,10 +186,9 @@ canvas {
   .title2 {
     font-size: 4rem;
   }
-  .explore button {
-    font-size: 9px;
-    width: 50%;
-    padding: 10px 10px;
+  .explore  {
+
+  min-width: 150px;
   }
 }
 
@@ -201,11 +201,7 @@ canvas {
   }
   .explore {
     font-size: 10px;
-  }
-  .explore button {
-    font-size: 9px;
-    width: 50%;
-    padding: 10px 10px;
+    width: 100%;
   }
 }
 
@@ -218,11 +214,6 @@ canvas {
   }
   .explore {
     font-size: 4px;
-  }
-  .explore button {
-    font-size: 10px;
-    width: 40%;
-    padding: 10px 10px;
   }
 
   .containerHome {
