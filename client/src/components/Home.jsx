@@ -73,7 +73,7 @@ const Home = () => {
 
   const items = [
     {
-      text: "Python",
+      text: "Python Programming",
       images: images.python,
     },
     {
