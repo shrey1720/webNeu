@@ -12,10 +12,10 @@ import { setAllEvent, setUpcomingEvent } from "../features/event/eventSlice";
 const Home = () => {
   const dispatch = useDispatch();
   // const counter = useSelector((state) => state.counter.counter);
-  const {userCount, deletedUserCount} = useSelector((state) => state.counter);
+  const { userCount, deletedUserCount } = useSelector((state) => state.counter);
   const events = useSelector((state) => state.event.upcomingEvent);
   const allEvents = useSelector((state) => state.event.allEvent);
-      const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
 
   const headers = {
     "Content-Type": "application/json",
@@ -23,7 +23,6 @@ const Home = () => {
 
   useEffect(() => {
     const fetchEvents = async () => {
-
       try {
         const upcomingEventsResponse = await axios.post(
           `${process.env.REACT_APP_BASE_URL}events/api/v1/getEventsByType`,
@@ -32,14 +31,13 @@ const Home = () => {
         );
 
         dispatch(setUpcomingEvent(upcomingEventsResponse.data.data));
-
       } catch (error) {
         console.error("Error fetching events:", error);
-
       }
     };
     const fetchCounter = async () => {
       try {
+        setLoading(true);
         const res = await axios.get(
           `${process.env.REACT_APP_BASE_URL}api/v1/getUserCount`
         );
@@ -47,6 +45,8 @@ const Home = () => {
         dispatch(setCounter(res.data));
       } catch (error) {
         console.error("Error fetching counters:", error);
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -94,10 +94,7 @@ const Home = () => {
     const observerCallback = (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          animateCounter(
-            "counter1",
-            userCount + deletedUserCount
-          );
+          animateCounter("counter1", userCount + deletedUserCount);
           animateCounter("counter2", userCount);
           animateCounter("counter3", allEvents.length);
           observer.disconnect();
@@ -544,7 +541,7 @@ const Home = () => {
             />
           </div>
         </div>
-       { events && <Slider />}
+        {events && <Slider />}
         <Footer />
       </div>
     </div>
