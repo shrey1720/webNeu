@@ -98,6 +98,7 @@ canvas {
   align-items: center;
   grid-area: explore;
   align-self: start;
+  width: fit-content;
 }
 
 
@@ -155,6 +156,7 @@ canvas {
     ". explore . . .";
   height: 100vh;
   width: 100vw;
+  place-items: center;
 }
 
 .shrink {
