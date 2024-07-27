@@ -314,7 +314,7 @@ box-sizing: border-box;
 @media (max-width: 575px) {
   .imageContainer {
     width: 90vw;
-    height: 33rem;
+    height: 35rem;
     grid-template-columns: 0.5fr 3fr 0.5fr;
     grid-template-rows: 1fr 1fr;
     grid-template-areas:
@@ -340,17 +340,19 @@ box-sizing: border-box;
     width: 90vw;
     height: auto;
     box-sizing: border-box;
-    padding: auto;
-    font-size: 15px;
+    padding: 1em;
     grid-template-rows:20px 1fr 0.1fr;
     grid-template-columns: 1fr;
     grid-template-areas:
     "header"
       "slide-content"
       "dots";
+      place-content: center;
+    align-items: center;
+
   }
   .header{
-    font-size: 1.5em;
+    font-size: 1.5vw;
     margin-top: 2em;
   }
 
@@ -359,7 +361,7 @@ box-sizing: border-box;
     flex-direction: row;
   }
   .imgCon {
-    width: 70%;
+    width: 60vw;
     height: auto;
     grid-area: img-con;
     object-fit: scale-down;
@@ -370,9 +372,9 @@ box-sizing: border-box;
     grid-template-columns: 1fr;
     grid-template-rows: 0.5fr 0.5fr;
     grid-template-areas: "img-con" "text-con";
-    gap: 1em;
     width: 100%;
-    height: 60%;
+    margin-top: 2em;
+    height: auto;
   }
 
   .textCon {
