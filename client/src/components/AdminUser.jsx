@@ -24,9 +24,15 @@ const AdminUser = () => {
             withCredentials: true,
           }
         );
-        const sortedUsers = response.data.data.sort(
-          (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
-        );
+        const sortedUsers = response.data.data.sort((a, b) => {
+          const dateA = new Date(a.updatedAt);
+          const dateB = new Date(b.updatedAt);
+
+          if (isNaN(dateA) && isNaN(dateB)) return 0;
+          if (isNaN(dateA)) return 1;
+          if (isNaN(dateB)) return -1;
+          return dateB - dateA;
+        });
         dispatch(setAllUsers(sortedUsers));
       } catch (error) {
         console.error("Error fetching profiles:", error);
