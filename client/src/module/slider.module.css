@@ -26,9 +26,8 @@
    font-size: calc(1em + 2vw);
     z-Index: 2 ;
     grid-area: head;
-    margin-top: 1.6em;
+    margin-top: 1.9em;
 }
-
 .prev,
 .next {
   cursor: pointer;
@@ -136,7 +135,7 @@
 }
 
 .card:hover {
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.334);
+  box-shadow: 0px 4px 8px var(--text-color);
 }
 
 .card:hover .imageContainerCard img {
@@ -172,7 +171,7 @@
   }
 
   .card {
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.334);
+    box-shadow: 0px 4px 8px var(--text-color);
     transform: translateY(30%);
   }
 
@@ -195,7 +194,7 @@
     font-size: 2vw;
   }
   .card {
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.334);
+    box-shadow: 0px 4px 8px var(--text-color);
     transform: translateY(30%);
   }
 
