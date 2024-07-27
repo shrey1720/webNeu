@@ -93,6 +93,7 @@
   .header {
     font-size: large;
     padding: 1.5rem;
+    padding-top: 10vh;
   }
   .title {
     margin-right: 2rem;
@@ -123,8 +124,5 @@
 
   .btns {
     margin-left: 25%;
-  }
-  .header {
-    margin-top: 10vh;
   }
 }

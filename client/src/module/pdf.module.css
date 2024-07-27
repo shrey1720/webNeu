@@ -164,6 +164,7 @@
   .header {
     font-size: large;
     padding: 1.5rem;
+    padding-top: 10vh;
   }
   .imgs,
   .gridImgs {
@@ -190,7 +191,7 @@
   .header {
     font-size: medium;
     padding: 1rem;
-    padding-top: 10vh;
+
   }
   .imgs,
   .gridImgs {
