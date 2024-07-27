@@ -173,7 +173,9 @@
   align-self: center;
   width: 100%;
   opacity: 1;
-  font-size: 50px;
+  padding: 0 1em;
+  box-sizing: border-box;
+  font-size: 4rem;
   font-weight: bold;
   transition: opacity 0.5s ease-in-out;
   font-family: var(--body);
