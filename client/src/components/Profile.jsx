@@ -196,7 +196,7 @@ const Profile = ({ onClose, setIsVisible }) => {
                 onChange={(e) => setNewName(e.target.value)}
                 style={{
                   cursor: isEditingName ? "text" : "default",
-                  color: isEditingName ? "blue" : "",
+                  color: isEditingName ? "white" : "",
                 }}
               />
               <label>UserName</label>
