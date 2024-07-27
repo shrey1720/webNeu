@@ -185,7 +185,7 @@ const Profile = ({ onClose, setIsVisible }) => {
             <div
               className={styles.inputField}
               style={{
-                borderBottom: isEditingName ? "2px solid blue" : "",
+                borderBottom: isEditingName ? "2px solid white" : "",
               }}
             >
               <input
