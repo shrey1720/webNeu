@@ -16,6 +16,10 @@ const Events = mongoose.model(
       enum: ["previous", "current", "upcoming"],
       //required: true,
     },
+     createdAt: {
+      type: Date,
+      default: Date.now,
+    },
   })
 );
 
