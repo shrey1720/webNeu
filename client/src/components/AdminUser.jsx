@@ -5,9 +5,12 @@ import { setAllUsers } from "../features/users/usersSlice";
 import { ToastContainer } from "react-toastify";
 import style from "../module/adminlinks.module.css";
 import Loader from "./Loader";
+import { IoSearch } from "react-icons/io5";
+import styles from "../module/pdf.module.css";
 
 const AdminUser = () => {
   const [loading, setLoading] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const dispatch = useDispatch();
   const users = useSelector((state) => state.users.allUsers) || [];
 
@@ -16,14 +19,15 @@ const AdminUser = () => {
       setLoading(true);
       try {
         const response = await axios.get(
-          `${process.env.REACT_APP_BASE_URL}users/api/v1/getProfiles`,{
-            withCredentials: true
+          `${process.env.REACT_APP_BASE_URL}users/api/v1/getProfiles`,
+          {
+            withCredentials: true,
           }
         );
-       const sortedUsers = response.data.data.sort(
-         (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
-       );
-       dispatch(setAllUsers(sortedUsers));
+        const sortedUsers = response.data.data.sort(
+          (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
+        );
+        dispatch(setAllUsers(sortedUsers));
       } catch (error) {
         console.error("Error fetching profiles:", error);
       } finally {
@@ -34,25 +38,46 @@ const AdminUser = () => {
     fetchProfiles();
   }, [dispatch]);
 
+  const handleSearch = (e) => {
+    setSearchQuery(e.target.value);
+    console.log(e.target.value);
+  };
+
+  const filteredUsers = users.filter(
+    (user) =>
+      user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      user.email.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <>
       <ToastContainer />
       <div className={style.body}>
+        <div className={styles.inside}>
+          <input
+            type="text"
+            className={styles.searchBar}
+            placeholder="Search..."
+            value={searchQuery}
+            onChange={handleSearch}
+          />
+          <IoSearch className={styles.searchIcon} />
+        </div>
         {loading ? (
           <Loader />
         ) : (
           <div>
-            {users.length === 0 ? (
-              <p>No User are added</p>
+            {filteredUsers.length === 0 ? (
+              <p>No Users found</p>
             ) : (
-              users.map((member, index) => {
+              filteredUsers.map((member, index) => {
                 const updatedAt = new Date(member.updatedAt);
 
                 const day = String(updatedAt.getUTCDate()).padStart(2, "0");
                 const month = String(updatedAt.getUTCMonth() + 1).padStart(
                   2,
                   "0"
-                ); 
+                );
                 const year = updatedAt.getUTCFullYear();
 
                 const hours = String(updatedAt.getUTCHours()).padStart(2, "0");
@@ -74,9 +99,9 @@ const AdminUser = () => {
                       <h3>{member.name}</h3>
                       <span>{member.email}</span> <br />
                       <span>
-                 {formattedDate} | {formattedTime} 
-                      </span>{" | "}
-                      <span>{member.authType}</span>
+                        {formattedDate} | {formattedTime}
+                      </span>{" "}
+                      | <span>{member.authType}</span>
                     </div>
                   </div>
                 );
