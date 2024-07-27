@@ -29,7 +29,7 @@ router.get(
   "/getEvents",
   catchAsync(async (req, res) => {
     if (!req.body.id) {
-      const events = await Events.find();
+      const events = await Events.find().sort({ createdAt: -1 });
       res.json({
         success: true,
         status: 200,
