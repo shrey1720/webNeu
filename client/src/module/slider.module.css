@@ -1,7 +1,10 @@
 .eventSlider {
   display: grid;
   grid-template-columns: 0.5fr 3fr 0.5fr;
-  grid-template-areas: "prev card next";
+  grid-template-rows: 30px 1fr;
+  grid-template-areas:
+  "head head head"
+  "prev card next";
   justify-items: center;
   align-items: center;
   border-radius: 16px;
@@ -18,6 +21,12 @@
   grid-area: event-slider;
   width: 90vw;
   height: 100vh;
+}
+.headerSlider{
+   font-size: calc(2em + 2vw);
+    z-Index: 2 ;
+    grid-area: head;
+    margin-top: 1.4em;
 }
 
 .prev,
