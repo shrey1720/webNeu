@@ -19,7 +19,7 @@ const platforms = [
   {
     title: "Next Gen Neuron (NGN)",
     description: `A no-code website that facilitates the creation of neural networks and deep learning models. Designed for users with varying levels of expertise, NGN allows for the construction, training, and evaluation of sophisticated neural networks without any coding requirements. Users can download the generated model code and trained model, enabling further experimentation and deployment. The platform also provides downloadable model reports, including visualizations of the neural network's architecture and training process, enhancing understanding and transparency. NGN brings advanced deep learning capabilities to a broader audience.`,
-    image: images.ngl,
+    image: images.ngn,
     link: "",
   },
   {

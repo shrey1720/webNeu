@@ -15,6 +15,7 @@ import python from "./pyhton.webp"
 import deepLearning from "./deepLearning.png"
 import machineLearning from "./machinelearing.png"
 import researchMate from "./research.png"
+import ngn from "./ngn.png"
 
 export default {
   Logo_color,
@@ -33,5 +34,6 @@ export default {
   python,
   deepLearning,
   machineLearning,
-  researchMate
+  researchMate,
+  ngn
 };
