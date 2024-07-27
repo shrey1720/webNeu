@@ -187,11 +187,6 @@
 }
 
 @media (max-width: 480px) {
-  .element,
-  .gridElement {
-    padding: 1rem;
-    margin: 1rem;
-  }
   .header {
     font-size: medium;
     padding: 1rem;
@@ -204,9 +199,6 @@
   }
   .texts {
     margin-top: 0.3rem;
-  }
-  .gridElement {
-    flex-basis: calc(40%);
   }
   /* .searchIcon {
     translate: -0.5rem;
