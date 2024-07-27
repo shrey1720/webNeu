@@ -28,6 +28,13 @@
     grid-area: head;
     margin-top: 1.9em;
 }
+@media screen and (max-width: 400px) {
+  .headerSlider {
+    margin-top: 1em;
+    font-size: calc(2em + 2vw);
+  }
+  
+}
 .prev,
 .next {
   cursor: pointer;

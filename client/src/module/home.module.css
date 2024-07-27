@@ -334,9 +334,10 @@
   .sliderHome {
     width: 90vw;
     height: auto;
+    box-sizing: border-box;
     padding: auto;
     font-size: 15px;
-    grid-template-rows:10px 1fr 0.1fr;
+    grid-template-rows:40px 1fr 0.1fr;
     grid-template-columns: 1fr;
     grid-template-areas:
     "header"
@@ -345,6 +346,7 @@
   }
 
   .dots {
+    margin-top: 30px;
     flex-direction: row;
   }
   .imgCon {
