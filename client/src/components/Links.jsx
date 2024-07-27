@@ -149,6 +149,32 @@ const Links = () => {
           ))}
         </div>
       )}
+
+
+
+<div className={style.parent}>
+
+            <div  className={style.element}>
+              <FaLink />
+              <h3>titlebcygrbb</h3>
+              <p>descriptioncnrwhgtwbregtyretrterybteruybt</p>
+              <div>
+                <Link
+
+                  style={{ display: "flex", width: "150px" }}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button>Explore now</Button>
+                </Link>
+              </div>
+            </div>
+
+        </div>
+
+
+
+
     </div>
   );
 };
