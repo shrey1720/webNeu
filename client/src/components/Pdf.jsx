@@ -103,7 +103,7 @@ const Pdf = () => {
 
   return (
     <div className={style.body}>
-      <div className={style.header}>
+      {/* <div className={style.header}>
         <div className={style.inside}>
           <input
             type="text"
@@ -124,6 +124,28 @@ const Pdf = () => {
           <Button>{isGridView ? "List" : "Grid"}</Button>
         </div>
         </div>
+      </div> */}
+      <div className={style.header}>
+        <div className={style.inside}>
+          <div className={style.search}>
+            <input
+              type="text"
+              className={style.searchBar}
+              placeholder="Search..."
+              value={searchQuery}
+              onChange={handleSearchChange}
+              onKeyPress={handleKeyPress}
+            />
+            <IoSearch
+              className={style.searchIcon}
+              onClick={() => searchItems(searchQuery)}
+            />
+            <DropdownMenu onFilterChange={handleFilterChange} />
+            <div onClick={toggleView}>
+          <Button>{isGridView ? "List" : "Grid"}</Button>
+        </div>
+          </div>
+        </div>
       </div>
       {loading ? (
         <Loader />
@@ -133,25 +155,46 @@ const Pdf = () => {
         </div>
       ) : (
         <div className={isGridView ? style.gridContainer : style.listContainer}>
-
-            {displayedItems.map((item, index) => (
+          {displayedItems.map((item, index) => (
             <div
               key={index}
               className={isGridView ? style.gridElement : style.element}
             >
-                <a href={item.link} target="_blank" rel="noopener noreferrer">
-              <div className={isGridView ? style.gridSet : style.set}>
-                <FaFilePdf
-                  className={isGridView ? style.gridImgs : style.imgs}
-                />
+              <a href={item.link} target="_blank" rel="noopener noreferrer">
+                <div className={isGridView ? style.gridSet : style.set}>
+                  <FaFilePdf
+                    className={isGridView ? style.gridImgs : style.imgs}
+                  />
                   <div className={style.texts}>{item.title}</div>
-              </div>
-                </a>
+                </div>
+              </a>
             </div>
-          ))} 
-         
+          ))}
         </div>
       )}
+
+
+
+<div className={isGridView ? style.gridContainer : style.listContainer}>
+          
+            <div
+
+              className={isGridView ? style.gridElement : style.element}
+            >
+              <a target="_blank" rel="noopener noreferrer">
+                <div className={isGridView ? style.gridSet : style.set}>
+                  <FaFilePdf
+                    className={isGridView ? style.gridImgs : style.imgs}
+                  />
+                  <div className={style.texts}>shuertvwuberwytuver</div>
+                </div>
+              </a>
+            </div>
+    
+        </div>
+
+
+
     </div>
   );
 };

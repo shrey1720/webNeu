@@ -192,10 +192,6 @@ hr {
   }
   .formControl,
   textarea {
-    margin: 0 auto;
-  }
-  .formControl,
-  textarea {
     width: 100%;
   }
   .directContactContainer {
