@@ -13,8 +13,12 @@ const Resources = mongoose.model(
         enum: ["text", "pdf", "word", "image", "video", "other", "link"],
       },
       description: { type: String },
-    },
-    { timestamps: true }
+       createdAt: {
+        type: Date,
+        default: Date.now,
+      },
+    }
+    // { timestamps: true }
   )
 );
 
