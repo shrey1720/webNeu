@@ -146,6 +146,14 @@ const Profile = ({ onClose, setIsVisible }) => {
   };
 
   const handleUpdateName = () => {
+    if (name === newName) {
+      toast.info("Username is already up-to-date", {
+        autoClose: 1500,
+        closeButton: false,
+      });
+      setIsEditingName(false);
+      return;
+    }
     if (isEditingName) {
       axios
         .put(
