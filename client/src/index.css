@@ -64,7 +64,7 @@ body {
   background-position: 50% 100%;
   font-family: var(--head);
   width: 100%;
-  z-index: 2;
+  z-index: 4;
   background-color: var(--heading-color);
   box-shadow: 0 8px 32px 0 var(--glassmorph-color2);
   backdrop-filter: blur(40px);
@@ -115,7 +115,7 @@ body {
   outline: none;
   overflow: hidden;
   font-size: 13px;
-  z-index: 1;
+  z-index: 3;
 }
 
 .icon {
