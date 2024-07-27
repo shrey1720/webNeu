@@ -23,7 +23,7 @@
   height: 100vh;
 }
 .headerSlider{
-   font-size: calc(2em + 2vw);
+   font-size: calc(1em + 2vw);
     z-Index: 2 ;
     grid-area: head;
     margin-top: 1.4em;
