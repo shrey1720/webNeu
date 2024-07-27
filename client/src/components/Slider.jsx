@@ -25,6 +25,9 @@ function Slider() {
 
   return (
     <div className={style.eventSlider}>
+       <h1 className={style.headerSlider}>
+        Upcoming Events
+      </h1>
       {upcomingEvent.length > 0 && (
         <div className={style.card}>
              <Link to="/events">
