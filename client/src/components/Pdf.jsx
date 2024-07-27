@@ -142,8 +142,8 @@ const Pdf = () => {
             />
             <DropdownMenu onFilterChange={handleFilterChange} />
             <div onClick={toggleView}>
-          <Button>{isGridView ? "List" : "Grid"}</Button>
-        </div>
+              <Button>{isGridView ? "List" : "Grid"}</Button>
+            </div>
           </div>
         </div>
       </div>
@@ -172,29 +172,6 @@ const Pdf = () => {
           ))}
         </div>
       )}
-
-
-
-<div className={isGridView ? style.gridContainer : style.listContainer}>
-          
-            <div
-
-              className={isGridView ? style.gridElement : style.element}
-            >
-              <a target="_blank" rel="noopener noreferrer">
-                <div className={isGridView ? style.gridSet : style.set}>
-                  <FaFilePdf
-                    className={isGridView ? style.gridImgs : style.imgs}
-                  />
-                  <div className={style.texts}>shuertvwuberwytuver</div>
-                </div>
-              </a>
-            </div>
-    
-        </div>
-
-
-
     </div>
   );
 };
