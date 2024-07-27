@@ -28,7 +28,7 @@ router.get(
   "/getResources",
   catchAsync(async (req, res) => {
     if (!req.body.id) {
-      const resources = await Resources.find();
+      const resources = await Resources.find().sort({ createdAt: -1 });
       res.json({
         success: true,
         status: 200,
