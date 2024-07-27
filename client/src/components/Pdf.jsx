@@ -139,14 +139,14 @@ const Pdf = () => {
               key={index}
               className={isGridView ? style.gridElement : style.element}
             >
+                <a href={item.link} target="_blank" rel="noopener noreferrer">
               <div className={isGridView ? style.gridSet : style.set}>
                 <FaFilePdf
                   className={isGridView ? style.gridImgs : style.imgs}
                 />
-                <a href={item.link} target="_blank" rel="noopener noreferrer">
                   <div className={style.texts}>{item.title}</div>
-                </a>
               </div>
+                </a>
             </div>
           ))} 
          
