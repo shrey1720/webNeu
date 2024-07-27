@@ -17,7 +17,7 @@ const Profile = ({ onClose, setIsVisible }) => {
   const [isEditingName, setIsEditingName] = useState(false);
   const { name, email, profilePicture } = useSelector((state) => state.user);
   const [loading, setLoading] = useState(true);
-  const [newsEmail, setNewsEmail] = useState("suhbhdehfieuhfrueuerturthiurthrthruhe");
+  const [newsEmail, setNewsEmail] = useState("");
   const [newName, setNewName] = useState(name);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
