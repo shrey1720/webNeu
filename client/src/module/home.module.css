@@ -138,11 +138,11 @@
 .sliderHome {
   display: grid;
   grid-template-columns: 2fr 0.1fr;
-  grid-template-rows:40px 1fr;
+  grid-template-rows:50px 1fr;
   grid-template-areas:
   "header header"
   "slide-content dots";
-  gap: 2em;
+  gap: 15px;
   justify-items: center;
   align-self: center;
   align-content: center;
@@ -154,15 +154,15 @@
   border-radius: 1em;
   grid-area: home-slider;
   width: 80vw;
-  height: 70vh;
+  height: 90vh;
   box-sizing: border-box;
-  padding: 1em;
   margin-bottom: 20em;
 }
 
 .header{
   grid-area: header;
-  font-size: 2em;
+  font-size: calc(1em + 2vw);
+   margin-top: 1em;
 }
 .textCon {
   grid-area: text-con;
@@ -173,19 +173,21 @@
   align-self: center;
   width: 100%;
   opacity: 1;
-  font-size: 35px;
+  font-size: 50px;
   font-weight: bold;
   transition: opacity 0.5s ease-in-out;
   font-family: var(--body);
 }
 
 .imgCon {
-  width: 70%;
-  height: 70%;
+  width: 100%;
+  height: 100%;
   grid-area: img-con;
   border-radius: 1em;
   align-self: center;
   object-fit: contain;
+  padding: 1.5em;
+  box-sizing: border-box;
   justify-self: center;
   opacity: 1;
   transition: opacity 0.5s ease-in-out;
@@ -198,9 +200,9 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-areas: "text-con img-con";
-  gap: 1em;
+  place-items: center;
   width: 100%;
-  height: 100%;
+  height: fit-content;
 }
 
 .dots {
@@ -280,7 +282,7 @@
     padding: auto;
   }
   .textCon {
-    font-size: 25px;
+    font-size: 30px;
   }
 
   .paraImg {
@@ -361,7 +363,7 @@
   }
 
   .textCon {
-    font-size: 20px;
+    font-size: 30px;
   }
 
   .paraImg {
