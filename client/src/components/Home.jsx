@@ -4,6 +4,7 @@ import images from "../assets/images";
 import Navbar from "./Navbar";
 import Slider from "./Slider";
 import Footer from "./Footer";
+import Loader from "./Loader";
 import { useDispatch, useSelector } from "react-redux";
 import { setCounter } from "../features/counter/counterSlice";
 import axios from "axios";
@@ -457,6 +458,7 @@ const Home = () => {
 
   return (
     <div className={style.homeOuterDiv}>
+      {loading && <Loader />}
       <canvas id="canvas" className={style.canvas} />
       <div className={style.secondPart} id="secondPart">
         <div className={style.imageContainer} id="secondImage">
