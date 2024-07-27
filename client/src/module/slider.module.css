@@ -8,19 +8,17 @@
   justify-items: center;
   align-items: center;
   border-radius: 16px;
-
-  /* background: var(--glassmorph-color1); */
   box-shadow: 0 8px 32px 0 var(--glassmorph-color2);
   backdrop-filter: blur(11px);
   -webkit-backdrop-filter: blur(11px);
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-
+  box-sizing: border-box;
   object-fit: contain;
   margin-bottom: 15vh;
   grid-area: event-slider;
   width: 90vw;
-  height: 100vh;
+  height: 50rem;
 }
 .headerSlider{
    font-size: calc(1em + 2vw);
@@ -163,8 +161,7 @@
 @media (min-width: 768px) and (max-width: 1199px) {
   .eventSlider {
     width: 90vw;
-    height: 90vh;
-
+    height: 35rem;
     font-size: 13px;
   }
 }
@@ -172,7 +169,7 @@
 @media (min-width: 576px) and (max-width: 767px) {
   .eventSlider {
     width: 80vw;
-    height: 60vh;
+    height: 30rem;
 
     font-size: 10px;
   }
@@ -196,7 +193,7 @@
 @media (max-width: 575px) {
   .eventSlider {
     width: 90vw;
-    height: 70vh;
+    height: 30rem;
     padding: 4px;
     font-size: 2vw;
   }
