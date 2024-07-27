@@ -26,7 +26,7 @@
    font-size: calc(1em + 2vw);
     z-Index: 2 ;
     grid-area: head;
-    margin-top: 1.4em;
+    margin-top: 1.6em;
 }
 
 .prev,
