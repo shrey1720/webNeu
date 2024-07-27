@@ -117,12 +117,12 @@ const Pdf = () => {
             className={style.searchIcon}
             onClick={() => searchItems(searchQuery)}
           />
-        </div>
         <div>
           <DropdownMenu onFilterChange={handleFilterChange} />
         </div>
         <div onClick={toggleView}>
           <Button>{isGridView ? "List" : "Grid"}</Button>
+        </div>
         </div>
       </div>
       {loading ? (
