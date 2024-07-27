@@ -146,15 +146,16 @@ const Profile = ({ onClose, setIsVisible }) => {
   };
 
   const handleUpdateName = () => {
-    if (name === newName) {
-      toast.info("Username is already up-to-date", {
-        autoClose: 1500,
-        closeButton: false,
-      });
-      setIsEditingName(false);
-      return;
-    }
+    
     if (isEditingName) {
+      if (name === newName) {
+        toast.info("Username is already up-to-date", {
+          autoClose: 1500,
+          closeButton: false,
+        });
+        setIsEditingName(false);
+        return;
+      }
       axios
         .put(
           `${process.env.REACT_APP_BASE_URL}users/api/v1/updateProfile`,
