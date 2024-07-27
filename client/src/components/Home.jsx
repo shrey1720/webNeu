@@ -544,6 +544,7 @@ const Home = () => {
             />
           </div>
         </div>
+           <h1 style={{ fontSize: "calc(1.7em + 1vw)", zIndex:"2"}}>Upcoming Events</h1>
        { events && <Slider />}
         <Footer />
       </div>
