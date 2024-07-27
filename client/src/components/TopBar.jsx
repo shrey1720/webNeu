@@ -145,10 +145,11 @@ const TopBar = ({ setIsVisible }) => {
         windowWidth <= 1024 && isOpen ? styles.bg : ""
       }`}
     >
-      <Link to="/">
-        <img src={images.Logo_color} alt="Logo" className={styles.webLogo} />
-      </Link>
-
+      <div className={styles.logocntr}>
+        <Link to="/">
+          <img src={images.Logo_color} alt="Logo" className={styles.webLogo} />
+        </Link>
+      </div>
       {location.pathname !== "/" &&
         location.pathname !== "/home" &&
         location.pathname !== "/admin" &&

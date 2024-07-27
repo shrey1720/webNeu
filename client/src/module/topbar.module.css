@@ -17,12 +17,17 @@
   height: 90px;
   transition: all 0.5s ease-in-out;
 }
+
+.logocntr {
+  display: flex;
+  align-items: center;
+  padding-top: 10px;
+  padding-left: 40px;
+}
 .webLogo {
   width: 70px;
   height: 70px;
-  position: fixed;
-  top: 10px;
-  left: 20px;
+  /* position: fixed; */
   border-radius: 50%;
 }
 
@@ -194,10 +199,13 @@
     display: block;
     text-align: left;
   }
+  .logocntr {
+    padding-top: 10px;
+    padding-left: 40px;
+  }
   .webLogo {
     width: 50px;
     height: 50px;
-    top: 20px;
     border-radius: 50%;
   }
 }
