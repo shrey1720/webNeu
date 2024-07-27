@@ -84,6 +84,7 @@
   border-style: solid;
   border-radius: 50%;
   transition: 0.6s;
+  pointer-events: none;
 }
 
 .profileCard:hover img {
