@@ -83,14 +83,13 @@
   width: 90%;
 }
 .icon {
-  width: 10%;
   padding: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .title {
-  width: 90%;
+  width: 100%;
   padding: 20px 0;
   display: flex;
   font-weight: 800;
