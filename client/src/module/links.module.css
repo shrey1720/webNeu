@@ -91,7 +91,7 @@
 }
 .title {
   width: 90%;
-  padding: 20px;
+  padding: 20px 0;
   display: flex;
   font-weight: 800;
 }
