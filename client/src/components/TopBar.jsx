@@ -132,9 +132,12 @@ const TopBar = ({ setIsVisible }) => {
 
   const handleCheckboxChange = (e) => {
     if (
-      location.pathname !== "/resources/link" &&
-      location.pathname !== "/resources/pdf"
+      location.pathname === "/resources/link" ||
+      location.pathname === "/resources/pdf" ||
+      location.pathname === "/resources/sandbox"
     ) {
+      setIsChecked(true);
+    } else {
       setIsChecked(e.target.checked);
     }
   };
