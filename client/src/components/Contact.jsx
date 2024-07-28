@@ -109,7 +109,13 @@ const Contact = () => {
           <div className={style.directContactContainer}>
             <ul className={style.contactList}>
               <li className={style.listItem}>
-                <span className={style.contactText}>Vadodara,Gujarat</span>
+                <Link
+                  to="https://maps.app.goo.gl/maGsPTxSYLHVUrUo8"
+                  target="_blank"
+                  className={style.contactText}
+                >
+                  Vadodara, Gujarat
+                </Link>
               </li>
               <li className={style.listItem}>
                 <Link
@@ -169,7 +175,7 @@ const Contact = () => {
               </li>
             </ul>
             <hr />
-            <div className={style.copyright}>© ALL OF THE RIGHTS RESERVED</div>
+            <div className={style.copyright}>© ALL RIGHTS RESERVED</div>
           </div>
         </div>
       </section>

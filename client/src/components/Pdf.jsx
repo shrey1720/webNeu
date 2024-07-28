@@ -8,6 +8,7 @@ import axios from "axios";
 import { setResources } from "../features/resources/resourceSlice";
 import Loader from "./Loader";
 import { FaFilePdf } from "react-icons/fa6";
+import { Link } from "react-router-dom";
 
 const Pdf = () => {
   const [isGridView, setIsGridView] = useState(false);
@@ -103,28 +104,6 @@ const Pdf = () => {
 
   return (
     <div className={style.body}>
-      {/* <div className={style.header}>
-        <div className={style.inside}>
-          <input
-            type="text"
-            className={style.searchBar}
-            placeholder="Search..."
-            value={searchQuery}
-            onChange={handleSearchChange}
-            onKeyPress={handleKeyPress}
-          />
-          <IoSearch
-            className={style.searchIcon}
-            onClick={() => searchItems(searchQuery)}
-          />
-        <div>
-          <DropdownMenu onFilterChange={handleFilterChange} />
-        </div>
-        <div onClick={toggleView}>
-          <Button>{isGridView ? "List" : "Grid"}</Button>
-        </div>
-        </div>
-      </div> */}
       <div className={style.header}>
         <div className={style.inside}>
           <div className={style.search}>
@@ -141,7 +120,7 @@ const Pdf = () => {
               onClick={() => searchItems(searchQuery)}
             />
             <DropdownMenu onFilterChange={handleFilterChange} />
-            <div onClick={toggleView}>
+            <div onClick={toggleView} style={{ padding: "0 10px" }}>
               <Button>{isGridView ? "List" : "Grid"}</Button>
             </div>
           </div>
@@ -156,19 +135,20 @@ const Pdf = () => {
       ) : (
         <div className={isGridView ? style.gridContainer : style.listContainer}>
           {displayedItems.map((item, index) => (
-            <div
+            <Link
+              to={item.link}
               key={index}
               className={isGridView ? style.gridElement : style.element}
             >
-              <a href={item.link} target="_blank" rel="noopener noreferrer">
-                <div className={isGridView ? style.gridSet : style.set}>
-                  <FaFilePdf
-                    className={isGridView ? style.gridImgs : style.imgs}
-                  />
-                  <div className={style.texts}>{item.title}</div>
-                </div>
-              </a>
-            </div>
+              <div className={isGridView ? style.gridSet : style.set}>
+                <FaFilePdf
+                  className={isGridView ? style.gridImgs : style.imgs}
+                />
+              </div>
+              <div className={isGridView ? style.gridTexts : style.texts}>
+                {item.title}
+              </div>
+            </Link>
           ))}
         </div>
       )}

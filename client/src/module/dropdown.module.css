@@ -2,10 +2,11 @@
   position: relative;
   display: flex;
   text-align: left;
-
 }
-.filterIcon{
-  width: 40px;
+.filterIcon {
+  width: 25px;
+  height: auto;
+  padding: 0 10px;
 }
 
 .dropdownButton {

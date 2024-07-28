@@ -2,121 +2,25 @@
   background-image: var(--background-image);
   font-family: var(--body);
   color: var(--text-color);
-  min-height: calc(100vh);
+  min-height: 100vh;
 }
 
 .header {
+  background-image: var(--background-image);
   color: var(--text-color);
   text-align: center;
-  /* padding: 2.5rem; */
-  font-size: x-large;
-  font-weight: 600;
   font-family: var(--head);
-  padding-top: 20vh;
+  padding-top: 90px;
+  position: sticky;
+  top: 0;
 }
-
-.logo {
-  font-size: 20px;
-  margin-left: 3rem;
-  color: white;
-  display: flex;
-  gap: 25px;
-  margin: auto;
-  cursor: pointer;
-}
-.noResults {
-  text-align: center;
-  margin-top: 20px;
-  font-size: 18px;
-  color: var(--text-color);
-}
-
-.element {
-  background: var(--bg-glass);
-  padding: 1.5rem;
-  border-radius: 2rem;
-  margin: 1rem;
-  width: 38%;
-}
-
-.gridElement {
-  background: var(--bg-glass);
-  padding: 1rem;
-  border-radius: 1rem;
-  margin: 1rem;
-  flex-basis: calc(19%);
-}
-
-.imgs {
-  height: 3rem;
-  width: 3rem;
-}
-
-.gridImgs {
-  height: 7rem;
-  width: 7rem;
-}
-
-.set {
-  display: flex;
-  flex-direction: row;
-    gap: 1rem;
-}
-
-.gridSet {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.texts {
-  margin-top: 1rem;
-}
-
-.listContainer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.gridContainer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-}
-
-/* .searchBar {
-  width: 100%;
-  padding: 0.5rem;
-  font-size: 1rem;
-  border: 1px solid gray;
-  border-radius: 1rem;
-  margin-right: 1rem;
-  outline: none;
-  margin: 1rem;
-  background-color: var(--background-color);
-  color: var(--text-color);
-  letter-spacing: 0.0625rem;
-  border: 0.0625rem solid var(--text-color);
-}
-.searchBar:focus {
-  border: 1px solid var(--primary-color);
-}
-.inside {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  padding: 0 10%;
-  margin-left: 4rem;
-  gap: 1rem;
-} */
 
 .inside {
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
+  padding: 20px 0;
 }
 .search {
   align-items: center;
@@ -125,11 +29,11 @@
 }
 .searchBar {
   padding: 0.5rem;
+  margin-left: 10px;
   font-size: 1rem;
   border: 1px solid gray;
   border-radius: 1rem;
   outline: none;
-  margin: 0 1rem;
   width: 60vw;
   background-color: var(--secondary-color);
 }
@@ -143,73 +47,110 @@
   opacity: 1;
 }
 .searchIcon {
-  width: 40px;
+  width: 25px;
+  height: auto;
+  padding: 0 10px;
 }
-@media (max-width: 1024px) {
-  .element {
-    width: 100%;
-  }
+
+.noResults {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 18px;
+  color: var(--text-color);
+}
+
+.element {
+  background: var(--bg-glass);
+  display: flex;
+  padding: 1.5rem;
+  border-radius: 2rem;
+  width: 40%;
+}
+
+.gridElement {
+  background: var(--bg-glass);
+  padding: 1rem;
+  border-radius: 1rem;
+  width: 200px;
+}
+
+.imgs {
+  height: 3rem;
+  width: 3rem;
+}
+
+.gridImgs {
+  height: 5rem;
+  width: 5rem;
+}
+
+.set {
+  display: flex;
+  flex-direction: row;
+  width: 20%;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+}
+
+.gridSet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+}
+
+.texts {
+  width: 80%;
+  height: 100%;
+  align-items: center;
+  display: flex;
+}
+
+.gridTexts {
+  width: 100%;
+  padding: 10px 0;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  display: flex;
+}
+
+.listContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.gridContainer {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  padding: 1rem 3rem;
 }
 
 @media (max-width: 768px) {
-  .body{
+  .gridContainer {
     padding: 1rem;
   }
-  .element,
-  .gridElement {
-    padding: 1rem;
-    margin: 1rem;
-    width: 100%;
-  }
-  .header {
-    font-size: large;
-    padding: 1.5rem;
-    padding-top: 10vh;
-  }
-  .imgs,
-  .gridImgs {
-    height: 4rem;
-    width: 4rem;
-  }
-  .texts {
-    margin-top: 0.5rem;
-  }
-  .gridElement {
-    flex-basis: calc(30%);
-  }
-
-  .inside {
-    display: flex;
-    flex-direction: column;
-  }
-  .searchBar {
-    width: 70%;
-  }
-}
-
-@media (max-width: 480px) {
-  .header {
-    font-size: medium;
-    padding: 1rem;
-
+  .element {
+    width: 80%;
   }
   .imgs,
   .gridImgs {
     height: 3rem;
     width: 3rem;
   }
-  .texts {
-    margin-top: 0.3rem;
-  }
-  /* .searchIcon {
-    translate: -0.5rem;
-    font-size: x-large;
-  }
   .searchBar {
-    margin-left: 0px;
+    width: 50vw;
   }
-  .inside {
+}
 
-    margin-left: 0px;
-  } */
+@media (max-width: 480px) {
+  .searchBar {
+    width: 40%;
+  }
 }

@@ -132,16 +132,15 @@ const Links = () => {
         <div className={style.parent}>
           {displayedLinks.map((link, index) => (
             <div key={index} className={style.element}>
-              <FaLink />
-              <h3>{link.title}</h3>
-              <p>{link.description}</p>
-              <div>
-                <Link
-                  to={link.link}
-                  style={{ display: "flex", width: "150px" }}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+              <div className={style.titleCntr}>
+                <div className={style.icon}>
+                  <FaLink size={20} />
+                </div>
+                <div className={style.title}>{link.title}</div>
+              </div>
+              <div className={style.description}>{link.description}</div>
+              <div className={style.btnCntr}>
+                <Link to={link.link} target="_blank" rel="noopener noreferrer">
                   <Button>Explore now</Button>
                 </Link>
               </div>
