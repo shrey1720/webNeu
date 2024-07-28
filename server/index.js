@@ -27,7 +27,7 @@ app.set("trust proxy", 1);
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
-  origin:["https://neuralize.in"],
+  origin:["https://neuralize.in","https://neuralize.onrender.com"],
   methods:"GET,POST,PUT,DELETE",
   credentials:true
 }))
