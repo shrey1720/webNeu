@@ -25,7 +25,9 @@
 }
 
 .descriptionImage {
-  max-width: 200px;
+  max-width: 30%;
+  min-width: 200px;
+  border-radius: 8px;
   height: auto;
 }
 
