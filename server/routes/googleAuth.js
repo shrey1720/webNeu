@@ -12,6 +12,7 @@ router.get(
   "/register/callback",
   passport.authenticate("google", {
     session: true,
+    failureRedirect: `${process.env.CLIENT_URL}/auth/login`
   }),
   (req, res) => {
     // const { email, name, profilePicture, _id, isAdmin, authId } =
