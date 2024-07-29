@@ -6,7 +6,7 @@ import event from "./event.jpg";
 import pdf from "./pdficon.jpeg";
 import glyphics from "./data-glyphics.png";
 import instantML from "./instant-ml.png";
-import ngl from "./ngn_large.png";
+import ngl from "./ngl.png";
 import future from "./future.jpg"
 import reason from "./reason.jpg"
 import rise from "./rise.jpg"
