@@ -13,7 +13,7 @@ router.get(
   passport.authenticate("github", {
     session: true,
     // successRedirect: `${process.env.CLIENT_URL}/`,
-    // failureRedirect: `${process.env.CLIENT_URL}/auth/login`,
+    failureRedirect: `${process.env.CLIENT_URL}/auth/login`,
   }),
   (req, res) => {
     //console.log(req.user.user)
