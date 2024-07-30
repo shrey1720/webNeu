@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setCounter } from "../features/counter/counterSlice";
 import axios from "axios";
 import { setAllEvent, setUpcomingEvent } from "../features/event/eventSlice";
+import { Helmet } from 'react-helmet';
 
 const Home = () => {
   const dispatch = useDispatch();
@@ -458,6 +459,20 @@ const Home = () => {
 
   return (
     <div className={style.homeOuterDiv}>
+      <Helmet>
+        <title>Home</title>
+        <meta name="description" content="Neuralize is a university club dedicated to empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights."></meta>
+        <meta name="keywords" content="neuralize, neuralize club, Neuralize, Neuralize Club, neuralize msu, neuralize club msu, msu ai club, neuralise, Neural Networks, Machine Learning, AI Tools, Deep Learning, Artificial Intelligence, AI Technology"></meta>
+        <meta name="author" content="Neuralize"></meta>
+        <meta property="og:title" content="About"></meta>
+        <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
+        <meta property="og:type" content="website"></meta>
+        <meta property="og:url" content="https://neuralize.in/about"></meta>
+        <meta property="og:image" content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"></meta>
+        <meta property="og:site_name" content="Neuralize"></meta>
+        <link rel="canonical" href="https://neuralize.in/about"></link>
+    <meta name="robots" content="index, follow"></meta>
+      </Helmet>
       {loading && <Loader />}
       <canvas id="canvas" className={style.canvas} />
       <div className={style.secondPart} id="secondPart">
@@ -474,7 +489,7 @@ const Home = () => {
               future of technology.
             </p>
           </div>
-          <img className={style.paraImg} src={images.hacker} alt="" />
+          <img className={style.paraImg} src={images.hacker} alt="hacker" loading="lazy" />
         </div>
         <div className={style.navbar}>
           <Navbar />
@@ -517,6 +532,7 @@ const Home = () => {
             <img
               src={items[currentIndex].images}
               alt="img"
+              loading="lazy"
               className={style.imgCon}
             />
           </div>

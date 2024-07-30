@@ -340,6 +340,7 @@ const LendingPage = ({setIsVisible}) => {
           <img
             src={images.robot}
             alt="robot"
+            loading="lazy"
             className={style.image}
             id="boy-image"
           />

@@ -316,6 +316,7 @@ const Adminteam = () => {
                         <img
                           src={member?.profile_photo || ""}
                           alt={member?.fullname || "Member"}
+                          loading="lazy"
                         />
                       </div>
                       <div className={style.caption}>

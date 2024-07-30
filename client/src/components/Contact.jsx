@@ -8,6 +8,7 @@ import Button from "./Button";
 import axios from "axios";
 import Loader from "./Loader";
 import { toast, ToastContainer } from "react-toastify";
+import { Helmet } from 'react-helmet';
 
 const Contact = () => {
   const [loading, setLoading] = useState(false);
@@ -59,7 +60,20 @@ const Contact = () => {
   return (
     <>
       <ToastContainer />
-
+      <Helmet>
+        <title>Contact</title>
+        <meta name="description" content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings."></meta>
+        <meta name="keywords" content="neuralize contact, contact info neuralize, how to contact neuralize, contact neuralize members, contact ai club at msu, contact neuralize team"></meta>
+        <meta name="author" content="Neuralize"></meta>
+        <meta property="og:title" content="Contact"></meta>
+        <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
+        <meta property="og:type" content="website"></meta>
+        <meta property="og:url" content="https://neuralize.in/contact"></meta>
+        <meta property="og:image" content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"></meta>
+        <meta property="og:site_name" content="Neuralize"></meta>
+        <link rel="canonical" href="https://neuralize.in/contact"></link>
+    <meta name="robots" content="index, follow"></meta>
+      </Helmet>
       <section id="contact" className={style.contactBody}>
         <div className="teamTitle">
           <span className="visibility">Contact</span>

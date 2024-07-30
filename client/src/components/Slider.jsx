@@ -35,6 +35,7 @@ function Slider() {
             <img
               src={data[currentIndex].image}
               alt="Event Thumbnail"
+              loading="lazy"
               className={style.imgCon2}
             />
           </div>

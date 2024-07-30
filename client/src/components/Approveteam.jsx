@@ -31,6 +31,7 @@ const ApproveTeam = () => {
                 src={pdflogo}
                 className={isGridView ? style.gridImgs : style.imgs}
                 alt="PDF Icon"
+                loading="lazy"
               />
               <div className={style.texts}>{item}</div>
               <div className={style.logo}>

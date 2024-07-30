@@ -143,7 +143,8 @@ const PrevEvents = () => {
                   <div className={style.slider}>
                     <img
                       src={filteredEvents[currentPreviousSlideIndex].thumbnail}
-                      alt=""
+                      alt="filter"
+                      loading="lazy"
                       className={style.eventImg}
                     />
                     <div className={style.details}>

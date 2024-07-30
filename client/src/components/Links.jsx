@@ -9,6 +9,7 @@ import { setResources } from "../features/resources/resourceSlice";
 import { Link } from "react-router-dom";
 import Loader from "./Loader";
 import { FaLink } from "react-icons/fa";
+import { Helmet } from 'react-helmet';
 
 const Links = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -103,6 +104,20 @@ const Links = () => {
 
   return (
     <div className={style.body}>
+      <Helmet>
+        <title>Links</title>
+        <meta name="description" content="Explore valuable resources and external links related to Python and AI/ML to enhance your learning journey with Neuralize."></meta>
+        <meta name="keywords" content="neuralize links, links neuralize, neuralize resources, AI learning resources, links to learn ai, links to learn ai neuralize, ai learning resources msu"></meta>
+        <meta name="author" content="Neuralize"></meta>
+        <meta property="og:title" content="Links"></meta>
+        <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
+        <meta property="og:type" content="website"></meta>
+        <meta property="og:url" content="https://neuralize.in/resources/link"></meta>
+        <meta property="og:image" content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"></meta>
+        <meta property="og:site_name" content="Neuralize"></meta>
+        <link rel="canonical" href="https://neuralize.in/resources/link"></link>
+    <meta name="robots" content="index, follow"></meta>
+      </Helmet>
       <div className={style.header}>
         <div className={style.inside}>
           <div className={style.search}>

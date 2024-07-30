@@ -8,6 +8,7 @@ import { setTeamMembers } from "../features/team/teamSlice";
 import Loader from "./Loader";
 import { SiGmail } from "react-icons/si";
 import { toast, ToastContainer } from "react-toastify";
+import { Helmet } from 'react-helmet';
 
 const Team = () => {
   const dispatch = useDispatch();
@@ -42,7 +43,7 @@ const Team = () => {
     return members.map((member, index) => (
       <div className={style.profileCard} key={index}>
         <div className={style.img}>
-          <img src={member.profile_photo} alt={member.name} draggable="false" />
+          <img src={member.profile_photo} alt={member.name} loading="lazy" draggable="false" />
         </div>
         <div className={style.caption}>
           <h3>{member.fullname}</h3>
@@ -74,6 +75,20 @@ const Team = () => {
   return (
     <div className={style.teamContainer}>
       <ToastContainer />
+      <Helmet>
+        <title>Team</title>
+        <meta name="description" content="Meet the dedicated team behind Neuralize, passionate about teaching and advancing Python and AI/ML."></meta>
+        <meta name="keywords" content="neuralize team, neuralize members, neuralize head, heads in neuralize, web team neuralize, neuralize web team, ai team neuralize, neuralize ai team, members in neuralize, total neuralize members, how many members in neuralize, contact neuralize members"></meta>
+        <meta name="author" content="Neuralize"></meta>
+        <meta property="og:title" content="Team"></meta>
+        <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
+        <meta property="og:type" content="website"></meta>
+        <meta property="og:url" content="https://neuralize.in/team"></meta>
+        <meta property="og:image" content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"></meta>
+        <meta property="og:site_name" content="Neuralize"></meta>
+        <link rel="canonical" href="https://neuralize.in/team"></link>
+    <meta name="robots" content="index, follow"></meta>
+      </Helmet>
       <div className="teamTitle">
         <span className="visibility">OUR TEAM</span>
       </div>

@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import { setRecentEvent, setUpcomingEvent } from "../features/event/eventSlice";
 import Loader from "./Loader";
+import { Helmet } from 'react-helmet';
 
 const Events = () => {
   const dispatch = useDispatch();
@@ -127,6 +128,20 @@ const Events = () => {
 
   return (
     <div className={style.outerDiv}>
+      <Helmet>
+        <title>Events</title>
+        <meta name="description" content="Stay updated on upcoming Neuralize events, workshops, and meetups focused on Python and AI/ML advancements."></meta>
+        <meta name="keywords" content="neuralize events, events neuralize, neuralize event, event neuralize, events in neuralize, event in neuralize, ai events in neuralize, latest neuralize events, ai events in msu"></meta>
+        <meta name="author" content="Neuralize"></meta>
+        <meta property="og:title" content="Events"></meta>
+        <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
+        <meta property="og:type" content="website"></meta>
+        <meta property="og:url" content="https://neuralize.in/events"></meta>
+        <meta property="og:image" content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"></meta>
+        <meta property="og:site_name" content="Neuralize"></meta>
+        <link rel="canonical" href="https://neuralize.in/events"></link>
+    <meta name="robots" content="index, follow"></meta>
+      </Helmet>
       {loading ? (
         <Loader />
       ) : (
@@ -150,7 +165,8 @@ const Events = () => {
                           src={
                             upcomingEvent[currentUpcomingSlideIndex].thumbnail
                           }
-                          alt=""
+                          alt="upcoming event"
+                          loading="lazy"
                           className={style.eventImg}
                         />
                         <div className={style.details}>
@@ -195,7 +211,8 @@ const Events = () => {
                       <div className={style.slider}>
                         <img
                           src={recentEvent[currentRecentSlideIndex].thumbnail}
-                          alt=""
+                          alt="recent event"
+                          loading="lazy"
                           className={style.eventImg}
                         />
                         <div className={style.details}>

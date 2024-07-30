@@ -204,7 +204,8 @@ const Profile = ({ onClose, setIsVisible }) => {
               <img
                 src={profilePicture || images.Logo_color}
                 className={`${styles.photo}`}
-                alt=""
+                alt="profile"
+                loading="lazy"
               />
             </div>
           </div>

@@ -150,7 +150,7 @@ const TopBar = ({ setIsVisible }) => {
     >
       <div className={styles.logocntr}>
         <Link to="/">
-          <img src={images.Logo_color} alt="Logo" className={styles.webLogo} />
+          <img src={images.Logo_color} alt="Logo" loading="lazy" className={styles.webLogo} />
         </Link>
       </div>
       {location.pathname !== "/" &&
@@ -183,7 +183,7 @@ const TopBar = ({ setIsVisible }) => {
               {!profilePicture ? (
                 <FaCircleUser className={styles.profile} />
               ) : (
-                <img src={profilePicture} className={styles.profile} />
+                <img src={profilePicture} alt="profile" loading="lazy" className={styles.profile} />
               )}
             </div>
           ) : (

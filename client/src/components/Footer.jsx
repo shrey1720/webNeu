@@ -114,7 +114,8 @@ const Footer = () => {
           <div className={style.footerContainer}>
             <img
               src={images.Logo_no_bg}
-              alt=""
+              alt="footer logo"
+              loading="lazy"
               className={style.footerLogoMain}
             />
           </div>

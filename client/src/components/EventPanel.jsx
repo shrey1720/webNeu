@@ -202,7 +202,7 @@ const EventPanel = ({ setShowNewComponent }) => {
               allEvent.map((member, index) => (
                 <div className={style.profile_card} key={index}>
                   <div className={style.img}>
-                    <img src={member.thumbnail} alt={member.name} />
+                    <img src={member.thumbnail} alt={member.name} loading="lazy"/>
                   </div>
                   <div className={style.caption}>
                     <h3>{member.title}</h3>

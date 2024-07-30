@@ -1,11 +1,25 @@
 import React from "react";
 import style from "../module/about.module.css";
 import images from "../assets/images";
+import { Helmet } from 'react-helmet';
 
 const About = () => {
   return (
     <div className={style.about_body}>
-   
+       <Helmet>
+        <title>About</title>
+        <meta name="description" content="Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML."></meta>
+        <meta name="keywords" content="about neuralize, what is neuralize, what is neuralize club, neuralize club in msu, neuralize info, what does neuralize does, neuralize msu, neuralize msu ai club"></meta>
+        <meta name="author" content="Neuralize"></meta>
+        <meta property="og:title" content="About"></meta>
+        <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
+        <meta property="og:type" content="website"></meta>
+        <meta property="og:url" content="https://neuralize.in/about"></meta>
+        <meta property="og:image" content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"></meta>
+        <meta property="og:site_name" content="Neuralize"></meta>
+        <link rel="canonical" href="https://neuralize.in/about"></link>
+    <meta name="robots" content="index, follow"></meta>
+      </Helmet>
         <div className="teamTitle">
           <span className="visibility">About Us</span>
         </div>
@@ -13,7 +27,7 @@ const About = () => {
           <div className={style.about_block}>
             <div className={style.abt_container1}>
               <div className={style.tag1}>The Rise</div>
-              <div className={style.abt11}><img src={images.rise} alt="" /></div>
+              <div className={style.abt11}><img src={images.rise} alt="rise" loading="lazy" /></div>
               <div className={style.abt1}>
                 Neuralize began as informal study sessions among university
                 students passionate about Python and AI/ML. This enthusiasm led
@@ -30,7 +44,7 @@ const About = () => {
             </div>
             <div className={style.abt_container}>
               <div className={style.tag2}>The Vision</div>
-              <div className={style.abt21}><img src={images.vision} alt="" /></div>
+              <div className={style.abt21}><img src={images.vision} alt="vision" loading="lazy" /></div>
               <div className={style.abt2}>
                 The ultimate vision of Neuralize is to create an ecosystem where
                 students lead technological innovation. Aspiring to be a top hub
@@ -48,7 +62,7 @@ const About = () => {
             </div>
             <div className={style.abt_container}>
               <div className={style.tag3}>The Reason</div>
-              <div className={style.abt31}><img src={images.reason} alt="" /></div>
+              <div className={style.abt31}><img src={images.reason} alt="reason" loading="lazy" /></div>
               <div className={style.abt3}>
                 Neuralize was established to spark interest in AI/ML among
                 university students and raise awareness of these fields. The
@@ -68,7 +82,7 @@ const About = () => {
             </div>
             <div className={style.abt_container}>
               <div className={style.tag4}>The Future</div>
-              <div className={style.abt41}><img src={images.future} alt="" /></div>
+              <div className={style.abt41}><img src={images.future} alt="future" loading="lazy" /></div>
               <div className={style.abt4}>
                 The future of Neuralize envisions a hub for cutting-edge AI
                 knowledge and innovation, covering areas like natural language
