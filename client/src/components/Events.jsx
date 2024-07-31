@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import { setRecentEvent, setUpcomingEvent } from "../features/event/eventSlice";
 import Loader from "./Loader";
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 
 const Events = () => {
   const dispatch = useDispatch();
@@ -126,6 +126,24 @@ const Events = () => {
     }
   };
 
+  const jsonLdData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "url": "https://neuralize.in/events",
+    "name": "events",
+    "description": "Stay updated on upcoming Neuralize events, workshops, and meetups focused on Python and AI/ML advancements.",
+    "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://neuralize.in/events/search?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          ]
+  };
+
   return (
     <div className={style.outerDiv}>
       <Helmet>
@@ -134,12 +152,12 @@ const Events = () => {
         <meta name="keywords" content="neuralize events, events neuralize, neuralize event, event neuralize, events in neuralize, event in neuralize, ai events in neuralize, latest neuralize events, ai events in msu"></meta>
         <meta name="author" content="Neuralize"></meta>
         <meta property="og:title" content="Events"></meta>
-        <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
+        <meta property="og:description" content="Stay updated on upcoming Neuralize events, workshops, and meetups focused on Python and AI/ML advancements."></meta>
         <meta property="og:type" content="website"></meta>
         <meta property="og:url" content="https://neuralize.in/events"></meta>
-        <meta property="og:image" content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"></meta>
+        <meta property="og:image" content="/neuralize.png"/>
         <meta property="og:site_name" content="Neuralize"></meta>
-        <link rel="canonical" href="https://neuralize.in/events"></link>
+        <link rel="canonical" href="/events"></link>
     <meta name="robots" content="index, follow"></meta>
       </Helmet>
       {loading ? (

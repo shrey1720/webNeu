@@ -3,7 +3,7 @@ import styles from "../module/sandbox.module.css";
 import images from "../assets/images";
 import { Link } from "react-router-dom";
 import Button from "./Button";
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 
 const platforms = [
   {
@@ -46,8 +46,7 @@ const Sandbox = () => {
         <meta property="og:url" content="https://neuralize.in/resources/sandbox"></meta>
         <meta property="og:image" content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"></meta>
         <meta property="og:site_name" content="Neuralize"></meta>
-        <link rel="canonical" href="https://neuralize.in/resources/sandbox"></link>
-    <meta name="robots" content="index, follow"></meta>
+        <link rel="canonical" href="/resources/sandbox"></link>
       </Helmet>
       <div className="teamTitle">
         <span className="visibility">SandBox</span>

@@ -9,7 +9,7 @@ import { setResources } from "../features/resources/resourceSlice";
 import Loader from "./Loader";
 import { FaFilePdf } from "react-icons/fa6";
 import { Link } from "react-router-dom";
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 
 const Pdf = () => {
   const [isGridView, setIsGridView] = useState(false);
@@ -116,7 +116,7 @@ const Pdf = () => {
         <meta property="og:url" content="https://neuralize.in/resources/pdf"></meta>
         <meta property="og:image" content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"></meta>
         <meta property="og:site_name" content="Neuralize"></meta>
-        <link rel="canonical" href="https://neuralize.in/resources/pdf"></link>
+        <link rel="canonical" href="/resources/pdf"></link>
     <meta name="robots" content="index, follow"></meta>
       </Helmet>
       <div className={style.header}>

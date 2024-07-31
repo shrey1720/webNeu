@@ -46,6 +46,8 @@
   text-decoration: underline;
 }
 
+
+
 .button {
   display: flex;
   align-items: center;
@@ -61,17 +63,6 @@
   margin-right: 20px;
 }
 
-.cookieNotice {
-  margin: 10px 0;
-  font-size: 15px;
-  color: var(--text-color);
-}
-
-.cookieNotice a {
-  color: var(--link-color);
-  text-decoration: underline;
-}
-
 .back {
   cursor: pointer;
   display: flex;
@@ -82,7 +73,6 @@
   align-items: center;
   justify-content: center;
 }
-
 .back span {
   margin: 0 5px;
 }

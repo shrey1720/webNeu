@@ -1,24 +1,46 @@
 import React from "react";
 import style from "../module/about.module.css";
 import images from "../assets/images";
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 
 const About = () => {
+
+  const jsonLdData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "url": "https://neuralize.in/about",
+    "name": "About",
+    "description": "Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML.",
+    "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://neuralize.in/search?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          ]
+  };
+
+
   return (
     <div className={style.about_body}>
        <Helmet>
         <title>About</title>
-        <meta name="description" content="Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML."></meta>
+        <meta name="description" content="Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML." data-rh="true"/>
         <meta name="keywords" content="about neuralize, what is neuralize, what is neuralize club, neuralize club in msu, neuralize info, what does neuralize does, neuralize msu, neuralize msu ai club"></meta>
-        <meta name="author" content="Neuralize"></meta>
-        <meta property="og:title" content="About"></meta>
+        <meta name="author" content="Neuralize"/>
+        <meta property="og:title" content="About"/>
         <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
-        <meta property="og:type" content="website"></meta>
-        <meta property="og:url" content="https://neuralize.in/about"></meta>
-        <meta property="og:image" content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"></meta>
-        <meta property="og:site_name" content="Neuralize"></meta>
+        <meta property="og:type" content="website"/>
+        <meta property="og:url" content="https://neuralize.in/about"/>
+        <meta property="og:image" content="/neuralize.png"/>
+        <meta property="og:site_name" content="Neuralize"/>
         <link rel="canonical" href="https://neuralize.in/about"></link>
-    <meta name="robots" content="index, follow"></meta>
+        <script type="application/ld+json">
+          {JSON.stringify(jsonLdData)}
+        </script>
       </Helmet>
         <div className="teamTitle">
           <span className="visibility">About Us</span>

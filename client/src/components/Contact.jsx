@@ -8,7 +8,7 @@ import Button from "./Button";
 import axios from "axios";
 import Loader from "./Loader";
 import { toast, ToastContainer } from "react-toastify";
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 
 const Contact = () => {
   const [loading, setLoading] = useState(false);
@@ -57,6 +57,25 @@ const Contact = () => {
     return <Loader />;
   }
 
+
+  const jsonLdData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "url": "https://neuralize.in/contact",
+    "name": "contact",
+    "description": "Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings.",
+    "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://neuralize.in/contact/search?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          ]
+  };
+
   return (
     <>
       <ToastContainer />
@@ -69,10 +88,13 @@ const Contact = () => {
         <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
         <meta property="og:type" content="website"></meta>
         <meta property="og:url" content="https://neuralize.in/contact"></meta>
-        <meta property="og:image" content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"></meta>
+        <meta property="og:image" content="/neuralize.png"/>
         <meta property="og:site_name" content="Neuralize"></meta>
-        <link rel="canonical" href="https://neuralize.in/contact"></link>
-    <meta name="robots" content="index, follow"></meta>
+        <link rel="canonical" href="/contact"></link>
+        <script type="application/ld+json">
+          {JSON.stringify(jsonLdData)}
+        </script>
+        <meta name="robots" content="index, follow"></meta>
       </Helmet>
       <section id="contact" className={style.contactBody}>
         <div className="teamTitle">
