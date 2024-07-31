@@ -3,6 +3,7 @@ import style from "../module/auth.module.css";
 import { Link } from "react-router-dom";
 import { FaSquareGithub, FaLinkedin, FaGoogle } from "react-icons/fa6";
 import { IoIosReturnLeft } from "react-icons/io";
+import { Helmet } from 'react-helmet-async';
 
 const Login = () => {
   const handleSubmit = (type) => {
@@ -14,6 +15,18 @@ const Login = () => {
   };
   return (
     <div className={style.outer}>
+       <Helmet>
+        <title>Login</title>
+        <meta name="description" content="Login to Neuralize and dive into the future of AI with exclusive insights, discussions, and hands-on projects."></meta>
+        <meta name="keywords" content="neuralize login, login neuralize, login to neuralize, signin neuralize, neuralize signin, join neuralize, how to join neuralize, how to login neuralize, login neuralize club, login neuralizeclub"></meta>
+        <meta property="og:title" content="login"></meta>
+        <meta property="og:description" content="Login to Neuralize and dive into the future of AI with exclusive insights, discussions, and hands-on projects."></meta>
+        <meta property="og:type" content="website"></meta>
+        <meta property="og:url" content="https://neuralize.in/auth/login"></meta>
+        <meta property="og:image" content="/neuralize.png"></meta>
+        <meta property="og:site_name" content="Neuralize"></meta>
+        <link rel="canonical" href="/auth/login"></link>
+      </Helmet>
       <div className={style.wrapper}>
         <form className={style.form}>
           <button
