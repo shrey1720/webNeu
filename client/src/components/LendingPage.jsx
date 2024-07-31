@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import style from "../module/lendingpage.module.css";
 import images from "../assets/images";
 import Button from "./Button";
+import { Helmet } from 'react-helmet-async';
 
 
 const LendingPage = ({setIsVisible}) => {
@@ -327,6 +328,18 @@ const LendingPage = ({setIsVisible}) => {
 
   return (
     <div className={style.homeCon}>
+       <Helmet>
+        <title>Neuralize</title>
+        <meta name="description" content="Neuralize is a university club dedicated to empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights."></meta>
+        <meta name="keywords" content="neuralize, neuralize club, Neuralize, Neuralize Club, neuralize msu, neuralize club msu, msu ai club, neuralize, Neural Networks, Machine Learning, AI Tools, Deep Learning, Artificial Intelligence, AI Technology"></meta>
+        <meta property="og:title" content="Neuralize"></meta>
+        <meta property="og:description" content="Neuralize is a university club dedicated to empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights."></meta>
+        <meta property="og:type" content="website"></meta>
+        <meta property="og:url" content="https://neuralize.in/"></meta>
+        <meta property="og:image" content="/neuralize.png"></meta>
+        <meta property="og:site_name" content="Neuralize"></meta>
+        <link rel="canonical" href="https://neuralize.in/"></link>
+      </Helmet>
       <canvas id="canvas" />
       <div className={style.containerHome}>
         <div className={style.title1} id="title1">
