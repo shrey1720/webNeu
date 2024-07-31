@@ -8,5 +8,5 @@ Allow: /resources/link
 Allow: /resources/pdf
 Allow: /resources/sandbox
 Allow: /team
-
-Allow: /public/favicon.ico
+Allow: /*.ico$
+Allow: /*.png$
