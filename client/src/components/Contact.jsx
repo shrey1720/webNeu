@@ -85,16 +85,36 @@ const Contact = () => {
         <meta name="keywords" content="neuralize contact, contact info neuralize, how to contact neuralize, contact neuralize members, contact ai club at msu, contact neuralize team"></meta>
         <meta name="author" content="Neuralize"></meta>
         <meta property="og:title" content="Contact"></meta>
-        <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
-        <meta property="og:type" content="website"></meta>
+        <meta property="og:description" content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings."></meta>
         <meta property="og:url" content="https://neuralize.in/contact"></meta>
-        <meta property="og:image" content="/neuralize.png"/>
-        <meta property="og:site_name" content="Neuralize"></meta>
+        <meta name="twitter:title" content="Contact"/>
+        <meta name="twitter:description" content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings." />
         <link rel="canonical" href="/contact"></link>
         <script type="application/ld+json">
           {JSON.stringify(jsonLdData)}
         </script>
-        <meta name="robots" content="index, follow"></meta>
+        <script type="application/ld+json">
+        {`
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://neuralize.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Contact",
+              "item": "https://neuralize.in/contact"
+            }
+          ]
+        }
+        `}
+      </script>
       </Helmet>
       <section id="contact" className={style.contactBody}>
         <div className="teamTitle">

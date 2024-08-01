@@ -39,13 +39,31 @@ const Sandbox = () => {
         <title>SandBox</title>
         <meta name="description" content="Explore Sandbox of Neuralize with no-code tools and websites to support your AI/ML projects and research."></meta>
         <meta name="keywords" content="sandbox, sandbox neuralize, neuralize sandbox, neuralize resources, resources neuralize, data glyphics, instant ml, ngn, next gen neuron, research mate, research mate neuralize"></meta>
-        <meta name="author" content="Neuralize"></meta>
         <meta property="og:title" content="SandBox"></meta>
-        <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
-        <meta property="og:type" content="website"></meta>
+        <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."/>
         <meta property="og:url" content="https://neuralize.in/resources/sandbox"></meta>
-        <meta property="og:image" content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"></meta>
-        <meta property="og:site_name" content="Neuralize"></meta>
+        <script type="application/ld+json">
+        {`
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://neuralize.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "sandbox",
+              "item": "https://neuralize.in/resources/sandbox"
+            }
+          ]
+        }
+        `}
+      </script>
         <link rel="canonical" href="/resources/sandbox"></link>
       </Helmet>
       <div className="teamTitle">

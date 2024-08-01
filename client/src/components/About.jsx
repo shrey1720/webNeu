@@ -30,18 +30,40 @@ const About = () => {
         <title>About</title>
         <meta name="description" content="Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML." data-rh="true"/>
         <meta name="keywords" content="about neuralize, what is neuralize, what is neuralize club, neuralize club in msu, neuralize info, what does neuralize does, neuralize msu, neuralize msu ai club"></meta>
-        <meta name="author" content="Neuralize"/>
         <meta property="og:title" content="About"/>
-        <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
-        <meta property="og:type" content="website"/>
+        <meta property="og:description" content="Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML."></meta>
         <meta property="og:url" content="https://neuralize.in/about"/>
-        <meta property="og:image" content="/neuralize.png"/>
-        <meta property="og:site_name" content="Neuralize"/>
-        <link rel="canonical" href="https://neuralize.in/about"></link>
+        <meta name="twitter:title" content="About"/>
+        <meta name="twitter:description" content="Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML." />
+        <link rel="canonical" href="/about"></link>
+        <script type="application/ld+json">
+        {`
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://neuralize.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "About",
+              "item": "https://neuralize.in/about"
+            }
+          ]
+        }
+        `}
+      </script>
         <script type="application/ld+json">
           {JSON.stringify(jsonLdData)}
         </script>
+        
       </Helmet>
+      
         <div className="teamTitle">
           <span className="visibility">About Us</span>
         </div>

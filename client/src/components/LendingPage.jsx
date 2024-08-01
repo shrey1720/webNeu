@@ -336,8 +336,26 @@ const LendingPage = ({setIsVisible}) => {
         <meta property="og:description" content="Neuralize is a university club dedicated to empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights."></meta>
         <meta property="og:type" content="website"></meta>
         <meta property="og:url" content="https://neuralize.in/"></meta>
-        <meta property="og:image" content="/neuralize.png"></meta>
-        <meta property="og:site_name" content="Neuralize"></meta>
+        <meta name="twitter:title" content="Neuralize"/>
+        <meta name="twitter:description" content="Neuralize is a university club dedicated to empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights." />
+        <script type="application/ld+json">
+        {`
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Neuralize",
+          "url": "https://neuralize.in",
+          "logo": "/neuralize.png",
+          "sameAs": [
+            "https://www.linkedin.com/company/neuralizeclub",
+            "https://www.instagram.com/neuralizeclub",
+            "https://github.com/neuralize-club",
+            "https://discord.gg/zCTz98Fz",
+            "https://x.com/neuralizeclub"
+          ]
+        }
+        `}
+        </script>
         <link rel="canonical" href="https://neuralize.in/"></link>
       </Helmet>
       <canvas id="canvas" />

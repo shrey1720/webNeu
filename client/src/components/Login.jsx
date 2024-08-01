@@ -19,13 +19,34 @@ const Login = () => {
         <title>Login</title>
         <meta name="description" content="Login to Neuralize and dive into the future of AI with exclusive insights, discussions, and hands-on projects."></meta>
         <meta name="keywords" content="neuralize login, login neuralize, login to neuralize, signin neuralize, neuralize signin, join neuralize, how to join neuralize, how to login neuralize, login neuralize club, login neuralizeclub"></meta>
-        <meta property="og:title" content="login"></meta>
+        <meta property="og:title" content="Login"></meta>
         <meta property="og:description" content="Login to Neuralize and dive into the future of AI with exclusive insights, discussions, and hands-on projects."></meta>
-        <meta property="og:type" content="website"></meta>
         <meta property="og:url" content="https://neuralize.in/auth/login"></meta>
-        <meta property="og:image" content="/neuralize.png"></meta>
-        <meta property="og:site_name" content="Neuralize"></meta>
+        <meta name="twitter:title" content="Login"/>
+        <meta name="twitter:description" content="Login to Neuralize and dive into the future of AI with exclusive insights, discussions, and hands-on projects." />
         <link rel="canonical" href="/auth/login"></link>
+        <script type="application/ld+json">
+        {`
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://neuralize.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Login",
+              "item": "https://neuralize.in/auth/login"
+            }
+          ]
+        }
+        `}
+      </script>
       </Helmet>
       <div className={style.wrapper}>
         <form className={style.form}>

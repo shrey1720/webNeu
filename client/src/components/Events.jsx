@@ -150,15 +150,37 @@ const Events = () => {
         <title>Events</title>
         <meta name="description" content="Stay updated on upcoming Neuralize events, workshops, and meetups focused on Python and AI/ML advancements."></meta>
         <meta name="keywords" content="neuralize events, events neuralize, neuralize event, event neuralize, events in neuralize, event in neuralize, ai events in neuralize, latest neuralize events, ai events in msu"></meta>
-        <meta name="author" content="Neuralize"></meta>
         <meta property="og:title" content="Events"></meta>
         <meta property="og:description" content="Stay updated on upcoming Neuralize events, workshops, and meetups focused on Python and AI/ML advancements."></meta>
-        <meta property="og:type" content="website"></meta>
         <meta property="og:url" content="https://neuralize.in/events"></meta>
-        <meta property="og:image" content="/neuralize.png"/>
-        <meta property="og:site_name" content="Neuralize"></meta>
+        <meta name="twitter:title" content="Events"/>
+        <meta name="twitter:description" content="Stay updated on upcoming Neuralize events, workshops, and meetups focused on Python and AI/ML advancements." />
         <link rel="canonical" href="/events"></link>
-    <meta name="robots" content="index, follow"></meta>
+        <script type="application/ld+json">
+          {JSON.stringify(jsonLdData)}
+        </script>
+        <script type="application/ld+json">
+        {`
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://neuralize.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Events",
+              "item": "https://neuralize.in/events"
+            }
+          ]
+        }
+        `}
+      </script>
       </Helmet>
       {loading ? (
         <Loader />

@@ -463,14 +463,34 @@ const Home = () => {
         <title>Home</title>
         <meta name="description" content="Neuralize is a university club dedicated to empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights."></meta>
         <meta name="keywords" content="neuralize, neuralize club, Neuralize, Neuralize Club, neuralize msu, neuralize club msu, msu ai club, neuralize, Neural Networks, Machine Learning, AI Tools, Deep Learning, Artificial Intelligence, AI Technology"></meta>
-        <meta name="author" content="Neuralize"></meta>
         <meta property="og:title" content="Neuralize"></meta>
         <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
-        <meta property="og:type" content="website"></meta>
-        <meta property="og:url" content="https://neuralize.in/"></meta>
-        <meta property="og:image" content="/neuralize.png"></meta>
-        <meta property="og:site_name" content="Neuralize"></meta>
-    
+        <script type="application/ld+json">
+        {`
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://neuralize.in/"
+            }
+          ],
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://neuralize.in/search?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          ]
+        }
+        `}
+      </script>
         <link rel="canonical" href="https://neuralize.in"></link>
       </Helmet>
       {loading && <Loader />}
