@@ -68,6 +68,17 @@ const Login = () => {
             <span>Return Home</span>
           </div>
         </Link>
+        <p className={style.cookieNotice}>
+          The website collects cookies for better user experience. Please ensure
+          that the third-party cookies are enabled in your browser settings.{" "}
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href="https://akohubteam.medium.com/how-to-enable-third-party-cookies-on-your-browsers-f9a8143b8cc5"
+          >
+            Learn more
+          </a>
+        </p>
       </div>
     </div>
   );
