@@ -338,25 +338,6 @@ const LendingPage = ({setIsVisible}) => {
         <meta property="og:url" content="https://neuralize.in/"></meta>
         <meta name="twitter:title" content="Neuralize"/>
         <meta name="twitter:description" content="Neuralize is a university club dedicated to empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights." />
-        <script type="application/ld+json">
-        {`
-        {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "name": "Neuralize",
-          "url": "https://neuralize.in",
-          "logo": "/neuralize.png",
-          "sameAs": [
-            "https://www.linkedin.com/company/neuralizeclub",
-            "https://www.instagram.com/neuralizeclub",
-            "https://github.com/neuralize-club",
-            "https://discord.gg/zCTz98Fz",
-            "https://x.com/neuralizeclub"
-          ]
-        }
-        `}
-        </script>
-        <link rel="canonical" href="https://neuralize.in/"></link>
       </Helmet>
       <canvas id="canvas" />
       <div className={style.containerHome}>
@@ -370,10 +351,11 @@ const LendingPage = ({setIsVisible}) => {
         <div className={style.boy} id="boy">
           <img
             src={images.robot}
-            alt="robot"
+            alt="Neuralizerobot"
             loading="lazy"
             className={style.image}
             id="boy-image"
+            title="Neuralizerobot"
           />
         </div>
       </div>

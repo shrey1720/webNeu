@@ -491,6 +491,24 @@ const Home = () => {
         }
         `}
       </script>
+      <script type="application/ld+json">
+        {`
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Neuralize",
+          "url": "https://neuralize.in",
+          "logo": "/neuralize.png",
+          "sameAs": [
+            "https://www.linkedin.com/company/neuralizeclub",
+            "https://www.instagram.com/neuralizeclub",
+            "https://github.com/neuralize-club",
+            "https://discord.gg/zCTz98Fz",
+            "https://x.com/neuralizeclub"
+          ]
+        }
+        `}
+        </script>
         <link rel="canonical" href="https://neuralize.in"></link>
       </Helmet>
       {loading && <Loader />}

@@ -60,20 +60,10 @@ const Contact = () => {
 
   const jsonLdData = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
+    "@type": "ContactPage",
     "url": "https://neuralize.in/contact",
     "name": "contact",
-    "description": "Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings.",
-    "potentialAction": [
-            {
-              "@type": "SearchAction",
-              "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://neuralize.in/contact/search?q={search_term_string}"
-              },
-              "query-input": "required name=search_term_string"
-            }
-          ]
+    "description": "Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings."
   };
 
   return (
@@ -84,12 +74,12 @@ const Contact = () => {
         <meta name="description" content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings."></meta>
         <meta name="keywords" content="neuralize contact, contact info neuralize, how to contact neuralize, contact neuralize members, contact ai club at msu, contact neuralize team"></meta>
         <meta name="author" content="Neuralize"></meta>
-        <meta property="og:title" content="Contact"></meta>
+        <meta property="og:title" content="Contact - Neuralize"></meta>
         <meta property="og:description" content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings."></meta>
         <meta property="og:url" content="https://neuralize.in/contact"></meta>
         <meta name="twitter:title" content="Contact"/>
         <meta name="twitter:description" content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings." />
-        <link rel="canonical" href="/contact"></link>
+        <link rel="canonical" href="https://neuralize.in/contact"></link>
         <script type="application/ld+json">
           {JSON.stringify(jsonLdData)}
         </script>

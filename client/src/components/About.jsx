@@ -7,7 +7,7 @@ const About = () => {
 
   const jsonLdData = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
+    "@type": "AboutPage",
     "url": "https://neuralize.in/about",
     "name": "About",
     "description": "Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML.",
@@ -16,7 +16,7 @@ const About = () => {
               "@type": "SearchAction",
               "target": {
                 "@type": "EntryPoint",
-                "urlTemplate": "https://neuralize.in/search?q={search_term_string}"
+                "urlTemplate": "https://neuralize.in/about/search?q={search_term_string}"
               },
               "query-input": "required name=search_term_string"
             }
@@ -30,12 +30,12 @@ const About = () => {
         <title>About</title>
         <meta name="description" content="Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML." data-rh="true"/>
         <meta name="keywords" content="about neuralize, what is neuralize, what is neuralize club, neuralize club in msu, neuralize info, what does neuralize does, neuralize msu, neuralize msu ai club"></meta>
-        <meta property="og:title" content="About"/>
+        <meta property="og:title" content="About - Neuralize"/>
         <meta property="og:description" content="Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML."></meta>
         <meta property="og:url" content="https://neuralize.in/about"/>
         <meta name="twitter:title" content="About"/>
         <meta name="twitter:description" content="Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML." />
-        <link rel="canonical" href="/about"></link>
+        <link rel="canonical" href="https://neuralize.in/about"></link>
         <script type="application/ld+json">
         {`
         {
@@ -71,7 +71,7 @@ const About = () => {
           <div className={style.about_block}>
             <div className={style.abt_container1}>
               <div className={style.tag1}>The Rise</div>
-              <div className={style.abt11}><img src={images.rise} alt="rise" loading="lazy" /></div>
+              <div className={style.abt11}><img src={images.rise} alt="rise" loading="lazy" title="rise" /></div>
               <div className={style.abt1}>
                 Neuralize began as informal study sessions among university
                 students passionate about Python and AI/ML. This enthusiasm led
@@ -88,7 +88,7 @@ const About = () => {
             </div>
             <div className={style.abt_container}>
               <div className={style.tag2}>The Vision</div>
-              <div className={style.abt21}><img src={images.vision} alt="vision" loading="lazy" /></div>
+              <div className={style.abt21}><img src={images.vision} alt="vision" loading="lazy" title="vision" /></div>
               <div className={style.abt2}>
                 The ultimate vision of Neuralize is to create an ecosystem where
                 students lead technological innovation. Aspiring to be a top hub
@@ -106,7 +106,7 @@ const About = () => {
             </div>
             <div className={style.abt_container}>
               <div className={style.tag3}>The Reason</div>
-              <div className={style.abt31}><img src={images.reason} alt="reason" loading="lazy" /></div>
+              <div className={style.abt31}><img src={images.reason} alt="reason" loading="lazy" title="thereason" /></div>
               <div className={style.abt3}>
                 Neuralize was established to spark interest in AI/ML among
                 university students and raise awareness of these fields. The
@@ -126,7 +126,7 @@ const About = () => {
             </div>
             <div className={style.abt_container}>
               <div className={style.tag4}>The Future</div>
-              <div className={style.abt41}><img src={images.future} alt="future" loading="lazy" /></div>
+              <div className={style.abt41}><img src={images.future} alt="future" loading="lazy" title="future" /></div>
               <div className={style.abt4}>
                 The future of Neuralize envisions a hub for cutting-edge AI
                 knowledge and innovation, covering areas like natural language
