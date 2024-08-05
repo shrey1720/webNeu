@@ -461,9 +461,9 @@ const Home = () => {
     <div className={style.homeOuterDiv}>
       <Helmet>
         <title>Home</title>
-        <meta name="description" content="Neuralize is a university club dedicated to empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights."></meta>
-        <meta name="keywords" content="neuralize, neuralize club, Neuralize, Neuralize Club, neuralize msu, neuralize club msu, msu ai club, neuralize, Neural Networks, Machine Learning, AI Tools, Deep Learning, Artificial Intelligence, AI Technology"></meta>
-        <meta property="og:title" content="Neuralize"></meta>
+        <meta name="description" content="Join Neuralize Club to excel in Python, Artificial Intelligence, and Machine Learning. Become part of Neuralize and enhance your tech skills with expert-led workshops, seminars, and hands-on projects. Discover the future of technology with Neuralize Club."/>        
+        <meta name="keywords" content="Neuralize,Neuralize Club,Neuralize club,neuralizeclub, Neuralize, NeuralizeClub, neuralizemsu, neuralize club msu, msu ai club, neuralize, Neural Networks, Machine Learning, AI Tools, Deep Learning, Artificial Intelligence, AI Technology"></meta>
+        <meta property="og:title" content="NeuralizeClub"></meta>
         <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
         <script type="application/ld+json">
         {`
@@ -496,7 +496,7 @@ const Home = () => {
         {
           "@context": "https://schema.org",
           "@type": "Organization",
-          "name": "Neuralize",
+          "name": "Neuralize Club",
           "url": "https://neuralize.in",
           "logo": "/neuralize.png",
           "sameAs": [
@@ -517,17 +517,10 @@ const Home = () => {
         <div className={style.imageContainer} id="secondImage">
           <div className={style.textOverlay}>
             <p>
-              Neuralize empowers students to explore and master the realms of
-              Python, Artificial Intelligence and Machine Learning. The
-              community thrives on curiosity, collaboration, and innovation,
-              offering hands-on workshops, insightful seminars, and engaging
-              projects. Suitable for both beginners and advanced learners, we
-              serves as a gateway to becoming a tech expert. Join us to
-              transform your ideas into groundbreaking solutions and shape the
-              future of technology.
+              Neuralize empowers students to explore and master the realms of Python, Artificial Intelligence, and Machine Learning. As part of the Neuralize Club community, you'll thrive on curiosity, collaboration, and innovation. We offer hands-on workshops, insightful seminars, and engaging projects that cater to both beginners and advanced learners. Neuralize Club serves as a gateway to becoming a tech expert. Join us at Neuralize Club to transform your ideas into groundbreaking solutions and shape the future of technology.
             </p>
           </div>
-          <img className={style.paraImg} src={images.hacker} alt="hacker" loading="lazy"  title="hacker" />
+          <img className={style.paraImg} src={images.hacker} alt="neuralize - hacker" loading="lazy"  title="neuralizeclub" />
         </div>
         <div className={style.navbar}>
           <Navbar />

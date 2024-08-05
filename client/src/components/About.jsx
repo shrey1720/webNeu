@@ -10,7 +10,7 @@ const About = () => {
     "@type": "AboutPage",
     "url": "https://neuralize.in/about",
     "name": "About",
-    "description": "Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML.",
+    "description": "Learn more about Neuralize Club, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML.",
     "potentialAction": [
             {
               "@type": "SearchAction",
@@ -28,13 +28,13 @@ const About = () => {
     <div className={style.about_body}>
        <Helmet>
         <title>About</title>
-        <meta name="description" content="Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML." data-rh="true"/>
+        <meta name="description" content="Learn more about Neuralize Club, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML." data-rh="true"/>
         <meta name="keywords" content="about neuralize, what is neuralize, what is neuralize club, neuralize club in msu, neuralize info, what does neuralize does, neuralize msu, neuralize msu ai club"></meta>
-        <meta property="og:title" content="About - Neuralize"/>
-        <meta property="og:description" content="Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML."></meta>
+        <meta property="og:title" content="About - Neuralize Club"/>
+        <meta property="og:description" content="Learn more about Neuralize Club, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML."></meta>
         <meta property="og:url" content="https://neuralize.in/about"/>
         <meta name="twitter:title" content="About"/>
-        <meta name="twitter:description" content="Learn more about Neuralize, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML." />
+        <meta name="twitter:description" content="Learn more about Neuralize Club, our mission, and how we're dedicated to fostering knowledge in Python and AI/ML." />
         <link rel="canonical" href="https://neuralize.in/about"></link>
         <script type="application/ld+json">
         {`
@@ -45,7 +45,7 @@ const About = () => {
             {
               "@type": "ListItem",
               "position": 1,
-              "name": "Home",
+              "name": "Neuralize Club",
               "item": "https://neuralize.in/"
             },
             {

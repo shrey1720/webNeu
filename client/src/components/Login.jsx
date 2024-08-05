@@ -17,13 +17,13 @@ const Login = () => {
     <div className={style.outer}>
        <Helmet>
         <title>Login</title>
-        <meta name="description" content="Login to Neuralize and dive into the future of AI with exclusive insights, discussions, and hands-on projects."></meta>
-        <meta name="keywords" content="neuralize login, login neuralize, login to neuralize, signin neuralize, neuralize signin, join neuralize, how to join neuralize, how to login neuralize, login neuralize club, login neuralizeclub"></meta>
-        <meta property="og:title" content="Login - Neuralize"></meta>
-        <meta property="og:description" content="Login to Neuralize and dive into the future of AI with exclusive insights, discussions, and hands-on projects."></meta>
+        <meta name="description" content="Login to Neuralize Club and dive into the future of AI with exclusive insights, discussions, and hands-on projects."></meta>
+        <meta name="keywords" content="neuralize Club login, login neuralize, login to neuralize, signin neuralize, neuralize signin, join neuralize, how to join neuralize, how to login neuralize, login neuralize club, login neuralizeclub"></meta>
+        <meta property="og:title" content="Login - Neuralize Club"></meta>
+        <meta property="og:description" content="Login to Neuralize Club and dive into the future of AI with exclusive insights, discussions, and hands-on projects."></meta>
         <meta property="og:url" content="https://neuralize.in/auth/login"></meta>
         <meta name="twitter:title" content="Login"/>
-        <meta name="twitter:description" content="Login to Neuralize and dive into the future of AI with exclusive insights, discussions, and hands-on projects." />
+        <meta name="twitter:description" content="Login to Neuralize Club and dive into the future of AI with exclusive insights, discussions, and hands-on projects." />
         <link rel="canonical" href="https://neuralize.in/auth/login"></link>
         <script type="application/ld+json">
         {`
@@ -45,7 +45,7 @@ const Login = () => {
             {
               "@type": "ListItem",
               "position": 1,
-              "name": "Home",
+              "name": "Neuralize Club",
               "item": "https://neuralize.in/"
             },
             {

@@ -73,12 +73,11 @@ const Contact = () => {
         <title>Contact</title>
         <meta name="description" content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings."></meta>
         <meta name="keywords" content="neuralize contact, contact info neuralize, how to contact neuralize, contact neuralize members, contact ai club at msu, contact neuralize team"></meta>
-        <meta name="author" content="Neuralize"></meta>
-        <meta property="og:title" content="Contact - Neuralize"></meta>
-        <meta property="og:description" content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings."></meta>
+        <meta property="og:title" content="Contact - Neuralize Club"></meta>
+        <meta property="og:description" content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize Club and our offerings."></meta>
         <meta property="og:url" content="https://neuralize.in/contact"></meta>
         <meta name="twitter:title" content="Contact"/>
-        <meta name="twitter:description" content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings." />
+        <meta name="twitter:description" content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize Club and our offerings." />
         <link rel="canonical" href="https://neuralize.in/contact"></link>
         <script type="application/ld+json">
           {JSON.stringify(jsonLdData)}
@@ -92,7 +91,7 @@ const Contact = () => {
             {
               "@type": "ListItem",
               "position": 1,
-              "name": "Home",
+              "name": "Neuralize Club",
               "item": "https://neuralize.in/"
             },
             {

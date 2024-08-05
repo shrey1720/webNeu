@@ -77,9 +77,9 @@ const Team = () => {
       <ToastContainer />
       <Helmet>
         <title>Team</title>
-        <meta name="description" content="Meet the dedicated team behind Neuralize, passionate about teaching and advancing Python and AI/ML."></meta>
-        <meta name="keywords" content="neuralize team, neuralize members, neuralize head, heads in neuralize, web team neuralize, neuralize web team, ai team neuralize, neuralize ai team, members in neuralize, total neuralize members, how many members in neuralize, contact neuralize members"></meta>
-        <meta property="og:title" content="Team - Neuralize"></meta>
+        <meta name="description" content="Meet the dedicated team behind Neuralize Club, passionate about teaching and advancing Python and AI/ML."></meta>
+        <meta name="keywords" content="neuralize team,Neuralize club team, neuralize members, neuralize head, heads in neuralize, web team neuralize, neuralize web team, ai team neuralize, neuralize ai team, members in neuralize, total neuralize members, how many members in neuralize, contact neuralize members"></meta>
+        <meta property="og:title" content="Team - Neuralize Club"></meta>
         <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
         <meta property="og:url" content="https://neuralize.in/team"></meta>
         <meta property="og:image" content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"></meta>
@@ -105,7 +105,7 @@ const Team = () => {
             {
               "@type": "ListItem",
               "position": 1,
-              "name": "Home",
+              "name": "Neuralize Club",
               "item": "https://neuralize.in/"
             },
             {
