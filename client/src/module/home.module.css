@@ -149,9 +149,10 @@ box-sizing: border-box;
   align-items: center;
   /* background: var(--glassmorph-color1); */
   box-shadow: 0 8px 32px 0 var(--glassmorph-color2);
-  backdrop-filter: blur(10px);
-  border-radius: 5px;
-  border-radius: 1em;
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   grid-area: home-slider;
   width: 80vw;
   height: 40rem;
@@ -314,7 +315,7 @@ box-sizing: border-box;
 @media (max-width: 575px) {
   .imageContainer {
     width: 90vw;
-    height: 40rem;
+    height: 42rem;
     grid-template-columns: 0.5fr 3fr 0.5fr;
     grid-template-rows: 1fr 1fr;
     grid-template-areas:
