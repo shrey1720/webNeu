@@ -12,12 +12,27 @@
 <url>
   <loc>https://neuralize.in/auth/login</loc>
   <lastmod>2024-07-30T09:42:59+00:00</lastmod>
-  <priority>0.80</priority>
+  <priority>0.90</priority>
 </url>
 <url>
   <loc>https://neuralize.in/events</loc>
   <lastmod>2024-07-30T09:42:59+00:00</lastmod>
-  <priority>0.80</priority>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://neuralize.in/about</loc>
+  <lastmod>2024-07-30T09:42:59+00:00</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://neuralize.in/team</loc>
+  <lastmod>2024-07-30T09:42:59+00:00</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://neuralize.in/contact</loc>
+  <lastmod>2024-07-30T09:42:59+00:00</lastmod>
+  <priority>0.90</priority>
 </url>
 <url>
   <loc>https://neuralize.in/resources/link</loc>
@@ -31,21 +46,6 @@
 </url>
 <url>
   <loc>https://neuralize.in/resources/sandbox</loc>
-  <lastmod>2024-07-30T09:42:59+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://neuralize.in/about</loc>
-  <lastmod>2024-07-30T09:42:59+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://neuralize.in/team</loc>
-  <lastmod>2024-07-30T09:42:59+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://neuralize.in/contact</loc>
   <lastmod>2024-07-30T09:42:59+00:00</lastmod>
   <priority>0.80</priority>
 </url>
