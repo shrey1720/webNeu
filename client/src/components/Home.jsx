@@ -465,51 +465,6 @@ const Home = () => {
         <meta name="keywords" content="Neuralize,Neuralize Club,Neuralize club,neuralizeclub, Neuralize, NeuralizeClub, neuralizemsu, neuralize club msu, msu ai club, neuralize, Neural Networks, Machine Learning, AI Tools, Deep Learning, Artificial Intelligence, AI Technology"></meta>
         <meta property="og:title" content="NeuralizeClub"></meta>
         <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
-        <script type="application/ld+json">
-        {`
-        {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://neuralize.in/"
-            }
-          ],
-          "potentialAction": [
-            {
-              "@type": "SearchAction",
-              "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://neuralize.in/search?q={search_term_string}"
-              },
-              "query-input": "required name=search_term_string"
-            }
-          ]
-        }
-        `}
-      </script>
-      <script type="application/ld+json">
-        {`
-        {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "name": "Neuralize Club",
-          "url": "https://neuralize.in",
-          "logo": "/neuralize.png",
-          "sameAs": [
-            "https://www.linkedin.com/company/neuralizeclub",
-            "https://www.instagram.com/neuralizeclub",
-            "https://github.com/neuralize-club",
-            "https://discord.gg/zCTz98Fz",
-            "https://x.com/neuralizeclub"
-          ]
-        }
-        `}
-        </script>
-        <link rel="canonical" href="https://neuralize.in"></link>
       </Helmet>
       {loading && <Loader />}
       <canvas id="canvas" className={style.canvas} />

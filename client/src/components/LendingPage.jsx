@@ -338,6 +338,95 @@ const LendingPage = ({setIsVisible}) => {
         <meta property="og:url" content="https://neuralize.in/"></meta>
         <meta name="twitter:title" content="Neuralize"/>
         <meta name="twitter:description" content="Neuralize Club is a university club dedicated to empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights." />
+        <script type="application/ld+json">
+        {`
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Neuralize Club",
+              "item": "https://neuralize.in/"
+            }
+          ],
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://neuralize.in/search?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          ]
+        }
+        `}
+        </script>
+        <script type="application/ld+json">
+        {`
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Neuralize Club",
+          "url": "https://neuralize.in",
+          "logo": "/neuralize.png",
+          "sameAs": [
+            "https://www.linkedin.com/company/neuralizeclub",
+            "https://www.instagram.com/neuralizeclub",
+            "https://github.com/neuralize-club",
+            "https://discord.gg/zCTz98Fz",
+            "https://x.com/neuralizeclub"
+          ]
+        }
+        `}
+        </script>
+        <script type="application/ld+json">
+        {`
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{
+              "@type": "Question",
+              "name": "What is Neuralize Club?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Neuralize Club is a community based at Maharaja Sayajirao University that focuses on the intersection of technology, innovation, and creativity. The club provides resources, discussions, and events centered around topics like artificial intelligence, machine learning, and other emerging technologies. It aims to bring together like-minded individuals who are passionate about exploring and advancing in the tech world, fostering collaboration, learning, and networking opportunities among its members"
+              }
+            },{
+              "@type": "Question",
+              "name": "How to Join Neuralize Club?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Go to the official Neuralize Club website (Neuralize.in) to find more information about Club and upcoming Events."
+              }
+            },{
+              "@type": "Question",
+              "name": "What are the benefits of joining Neuralize Club?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Joining Neuralize Club offers numerous benefits including access to exclusive workshops, networking opportunities with industry professionals, hands-on projects, and a platform to collaborate with peers who share similar interests in technology and innovation."
+              }
+            },{
+              "@type": "Question",
+              "name": "Who can join Neuralize Club?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Neuralize Club is open to all students of Maharaja Sayajirao University who have an interest in technology, artificial intelligence, and related fields. We welcome members from all academic backgrounds."
+              }
+            },{
+              "@type": "Question",
+              "name": "What kind of activities does Neuralize Club organize?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The club organizes a variety of activities including guest lectures, hackathons, coding workshops, AI and machine learning projects, and social events to foster community among members"
+              }
+            }]
+          }
+      `}
+        </script>
+      
       </Helmet>
       <canvas id="canvas" />
       <div className={style.containerHome}>

@@ -29,7 +29,7 @@ const Login = () => {
         {`
           {
             "@context": "http://schema.org",
-          "@type": "LoginPage",
+          "@type": "WebPage",
           "url": "https://neuralize.in/auth/login",
           "name": "Login",
           "description": "Login to Neuralize."
