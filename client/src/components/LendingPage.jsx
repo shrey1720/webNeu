@@ -338,7 +338,8 @@ const LendingPage = ({setIsVisible}) => {
         <meta property="og:url" content="https://neuralize.in/"></meta>
         <meta name="twitter:title" content="Neuralize"/>
         <meta name="twitter:description" content="Neuralize Club is a university club dedicated to empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights." />
-        <script type="application/ld+json">
+        <link rel="canonical" href="https://neuralize.in/"></link>
+         <script type="application/ld+json">
         {`
         {
           "@context": "https://schema.org",
