@@ -6,6 +6,7 @@ import {
   Route,
   Navigate,
 } from "react-router-dom";
+
 import Contact from "./components/Contact";
 import Team from "./components/Team";
 import About from "./components/About";
