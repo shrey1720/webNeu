@@ -266,7 +266,7 @@ box-sizing: border-box;
   }
 }
 
-@media (min-width: 576px) and (max-width: 767px) {
+@media (min-width: 600px) and (max-width: 767px) {
   .imageContainer {
     width: 90vw;
     height: 30rem;
@@ -284,7 +284,7 @@ box-sizing: border-box;
   }
   .sliderHome {
     width: 90vw;
-    height: 60vh;
+    height: 25rem;
   }
   .textCon {
     font-size: 30px;
@@ -312,7 +312,7 @@ box-sizing: border-box;
     font-size: 2.5vw;
   }
 }
-@media (max-width: 575px) {
+@media (max-width: 600px) {
   .imageContainer {
     width: 90vw;
     height: 40rem;
