@@ -57,7 +57,7 @@ function App() {
     if (isLoggedIn) {
       return element;
     } else {
-      return element;
+      return <Navigate to="/auth/login" />;
     }
   };
 
