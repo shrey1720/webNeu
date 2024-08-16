@@ -7,23 +7,27 @@ import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import { setResources } from "../features/resources/resourceSlice";
 import Loader from "./Loader";
-import { FaCircleChevronLeft, FaCircleChevronRight, FaFilePdf } from "react-icons/fa6";
+import {
+  FaCircleChevronLeft,
+  FaCircleChevronRight,
+  FaFilePdf,
+} from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import ReactPaginate from "react-paginate";
 
 const Pdf = () => {
-   const [isGridView, setIsGridView] = useState(false);
-   const [searchQuery, setSearchQuery] = useState("");
-   const [filteredItems, setFilteredItems] = useState([]);
-   const [loading, setLoading] = useState(true);
-   const [filter, setFilter] = useState("all");
-   const [currentPage, setCurrentPage] = useState(0);
-   let itemsPerPage ;
+  const [isGridView, setIsGridView] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filteredItems, setFilteredItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState("all");
+  const [currentPage, setCurrentPage] = useState(0);
+  let itemsPerPage;
 
   const dispatch = useDispatch();
   const pdfItems = useSelector((state) => state.resource.resources) || [];
- 
+
   const headers = {
     "Content-Type": "application/json",
   };
@@ -109,7 +113,7 @@ const Pdf = () => {
   const displayedItems = searchQuery ? filteredItems : filterItems(pdfItems);
 
   // Adjust itemsPerPage based on view mode
-   itemsPerPage = isGridView ? 20 : 10;
+  itemsPerPage = isGridView ? 20 : 10;
 
   const pageCount = Math.ceil(displayedItems.length / itemsPerPage);
 
@@ -121,7 +125,6 @@ const Pdf = () => {
     currentPage * itemsPerPage,
     (currentPage + 1) * itemsPerPage
   );
-
 
   return (
     <div className={style.body}>
@@ -202,22 +205,24 @@ const Pdf = () => {
           ))}
         </div>
       )}
-      {paginatedItems.length > 10 && (
-      <ReactPaginate
-        previousLabel={<FaCircleChevronLeft />}
-        nextLabel={<FaCircleChevronRight />}
-        breakLabel={"..."}
-        breakClassName={style.break}
-        pageCount={pageCount}
-        marginPagesDisplayed={2}
-        pageRangeDisplayed={3}
-        onPageChange={handlePageClick}
-        containerClassName={style.pagination}
-        pageClassName={style.page}
-        activeClassName={style.active}
-        previousClassName={style.prev}
-        nextClassName={style.next}
-      />)}
+
+      {pageCount > 1 && (
+        <ReactPaginate
+          previousLabel={<FaCircleChevronLeft />}
+          nextLabel={<FaCircleChevronRight />}
+          breakLabel={"..."}
+          breakClassName={style.break}
+          pageCount={pageCount}
+          marginPagesDisplayed={2}
+          pageRangeDisplayed={3}
+          onPageChange={handlePageClick}
+          containerClassName={style.pagination}
+          pageClassName={style.page}
+          activeClassName={style.active}
+          previousClassName={style.prev}
+          nextClassName={style.next}
+        />
+      )}
     </div>
   );
 };

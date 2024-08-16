@@ -217,22 +217,23 @@ const Links = () => {
                 </div>
               </div>
             ))}
-            {currentItems.length > 10 && (
-            <ReactPaginate
-              previousLabel={<FaCircleChevronLeft />}
-              nextLabel={<FaCircleChevronRight />}
-              breakLabel={"..."}
-              breakClassName={style.break}
-              pageCount={pageCount}
-              marginPagesDisplayed={2}
-              pageRangeDisplayed={3}
-              onPageChange={handlePageClick}
-              containerClassName={style.pagination}
-              pageClassName={style.page}
-              activeClassName={style.active}
-              previousClassName={style.prev}
-              nextClassName={style.next}
-            />)}
+            {pageCount > 1 && (
+              <ReactPaginate
+                previousLabel={<FaCircleChevronLeft />}
+                nextLabel={<FaCircleChevronRight />}
+                breakLabel={"..."}
+                breakClassName={style.break}
+                pageCount={pageCount}
+                marginPagesDisplayed={2}
+                pageRangeDisplayed={3}
+                onPageChange={handlePageClick}
+                containerClassName={style.pagination}
+                pageClassName={style.page}
+                activeClassName={style.active}
+                previousClassName={style.prev}
+                nextClassName={style.next}
+              />
+            )}
           </div>
         </div>
       )}
