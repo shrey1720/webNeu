@@ -5,7 +5,7 @@ import axios from "axios";
 import { setTeamMembers } from "../features/team/teamSlice";
 import Loader from "./Loader";
 import { Helmet } from "react-helmet";
-import TeamCard from "./TeamCard";
+import TeamCard from "./Teamcard";
 
 const Team = () => {
   const dispatch = useDispatch();
