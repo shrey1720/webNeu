@@ -2,10 +2,11 @@ import React, { useState, useEffect } from "react";
 import imageCompression from "browser-image-compression";
 
 const getImageAsBlob = async (imageUrl) => {
-  const response = await fetch(imageUrl);
+  const response = await fetch(imageUrl, { mode: 'no-cors' });
   const blob = await response.blob();
   return blob;
 };
+
 
 const compressBlobImage = async (blob) => {
   const options = {
