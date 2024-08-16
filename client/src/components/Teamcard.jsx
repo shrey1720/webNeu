@@ -9,14 +9,14 @@ const TeamCard = ({members}) => {
   return( members.map((member, index) => (
     <div className={style.profileCard} key={index}>
       <div className={style.img}>
-      <CompressedImg member={member}/>
-        {/* <img
+      {/* <CompressedImg member={member}/> */}
+        <img
           src={member.profile_photo}
           alt={member.name}
           loading="lazy"
           draggable="false"
           title={member.name}
-        /> */}
+        />
       </div>
       <div className={style.caption}>
         <h3>{member.fullname}</h3>
