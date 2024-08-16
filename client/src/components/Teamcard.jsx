@@ -3,11 +3,13 @@ import { FaSquareGithub } from 'react-icons/fa6';
 import { IoLogoLinkedin } from 'react-icons/io';
 import { SiGmail } from 'react-icons/si';
 import style from "../module/team.module.css";
+import CompressedImg from './CompressedImg';
 
 const TeamCard = ({members}) => {
   return( members.map((member, index) => (
     <div className={style.profileCard} key={index}>
       <div className={style.img}>
+      {/* <CompressedImg member={member}/> */}
         <img
           src={member.profile_photo}
           alt={member.name}
