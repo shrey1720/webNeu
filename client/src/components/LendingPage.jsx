@@ -328,20 +328,32 @@ const LendingPage = ({setIsVisible}) => {
 
   return (
     <div className={style.homeCon}>
-       <Helmet>
+      <Helmet>
         <title>Neuralize Club</title>
-        <meta name="description" content="Neuralize Club is a university club focused on empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights."></meta>
-        <meta name="keywords" content="Neuralize Club,neuralize, neuralize club, Neuralize,  neuralize msu, neuralize club msu, msu ai club, neuralize, Neural Networks, Machine Learning, AI Tools, Deep Learning, Artificial Intelligence, AI Technology"></meta>
+        <meta
+          name="description"
+          content="Neuralize Club is a university club focused on empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights."
+        ></meta>
+        <meta
+          name="keywords"
+          content="Neuralize Club,neuralize, neuralize club, Neuralize,  neuralize msu, neuralize club msu, msu ai club, neuralize, Neural Networks, Machine Learning, AI Tools, Deep Learning, Artificial Intelligence, AI Technology"
+        ></meta>
         <meta property="og:title" content="Neuralize Club"></meta>
-        <meta property="og:description" content="Neuralize Club is a university club dedicated to empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights."></meta>
+        <meta
+          property="og:description"
+          content="Neuralize Club is a university club dedicated to empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights."
+        ></meta>
         <meta property="og:type" content="website"></meta>
         <meta property="og:url" content="https://neuralize.in/"></meta>
-        <meta name="twitter:title" content="Neuralize"/>
-        <meta name="twitter:description" content="Neuralize Club is a university club dedicated to empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights." />
+        <meta name="twitter:title" content="Neuralize" />
+        <meta
+          name="twitter:description"
+          content="Neuralize Club is a university club dedicated to empowering students with Python and AI/ML skills through seminars, tools, resources, and expert insights."
+        />
         <link rel="canonical" href="https://neuralize.in/"></link>
-        
+
         <script type="application/ld+json">
-        {`
+          {`
         {
           "@context": "https://schema.org",
           "@type": "Organization",
@@ -358,13 +370,24 @@ const LendingPage = ({setIsVisible}) => {
         }
         `}
         </script>
-        
       </Helmet>
       <canvas id="canvas" />
       <div className={style.containerHome}>
         <div className={style.title1} id="title1">
           <span>Welcome to</span> <br />
           <b className={style.title2}>Neuralize</b>
+          <div className={style.msudec}>
+            <div>The dedicated club for AI/ML and Python developers</div>
+            <div>Established and active at</div>
+            <div className={style.nameofuni}>
+              <img
+                className={style.msulogo}
+                src={images.msulogo}
+                alt="The Maharaja Sayajirao University Of Baroda"
+              />
+              <b> The Maharaja Sayajirao University Of Baroda</b>
+            </div>
+          </div>
         </div>
         <div className={style.explore} onClick={() => setIsVisible(false)}>
           <Button>Explore</Button>
