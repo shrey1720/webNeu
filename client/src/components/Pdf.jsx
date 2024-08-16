@@ -22,32 +22,8 @@ const Pdf = () => {
    let itemsPerPage ;
 
   const dispatch = useDispatch();
-  // const pdfItems = useSelector((state) => state.resource.resources) || [];
-  const pdfItems = [{
-    title: "Python Basics",
-    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
-    category: "pdf"}
-  ,{title: "Python Basics",
-    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
-    category: "pdf"},{title: "Python Basics",
-    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
-    category: "pdf"},{title: "Python Basics",
-    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
-    category: "pdf"},{title: "Python Basics",
-    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
-    category: "pdf"},{title: "Python Basics",
-    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
-    category: "pdf"},{title: "Python Basics",
-    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
-    category: "pdf"},{title: "Python Basics",
-    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
-    category: "pdf"},{title: "Python Basics",
-    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
-    category: "pdf"},{title: "Python Basics",
-    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
-    category: "pdf"}
-  ];
-
+  const pdfItems = useSelector((state) => state.resource.resources) || [];
+ 
   const headers = {
     "Content-Type": "application/json",
   };
