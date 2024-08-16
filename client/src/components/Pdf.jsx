@@ -7,19 +7,23 @@ import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import { setResources } from "../features/resources/resourceSlice";
 import Loader from "./Loader";
-import { FaFilePdf } from "react-icons/fa6";
+import { FaCircleChevronLeft, FaCircleChevronRight, FaFilePdf } from "react-icons/fa6";
 import { Link } from "react-router-dom";
-import { Helmet } from 'react-helmet-async';
+import { Helmet } from "react-helmet-async";
+import ReactPaginate from "react-paginate";
 
 const Pdf = () => {
-  const [isGridView, setIsGridView] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [filteredItems, setFilteredItems] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState("all");
+   const [isGridView, setIsGridView] = useState(false);
+   const [searchQuery, setSearchQuery] = useState("");
+   const [filteredItems, setFilteredItems] = useState([]);
+   const [loading, setLoading] = useState(true);
+   const [filter, setFilter] = useState("all");
+   const [currentPage, setCurrentPage] = useState(0);
+   let itemsPerPage ;
 
   const dispatch = useDispatch();
   const pdfItems = useSelector((state) => state.resource.resources) || [];
+  
 
   const headers = {
     "Content-Type": "application/json",
@@ -47,6 +51,7 @@ const Pdf = () => {
 
   const toggleView = () => {
     setIsGridView(!isGridView);
+    setCurrentPage(0); // Reset to the first page when view changes
   };
 
   const handleSearchChange = (e) => {
@@ -64,6 +69,7 @@ const Pdf = () => {
       item.title.toLowerCase().includes(query.toLowerCase())
     );
     setFilteredItems(newFilteredItems);
+    setCurrentPage(0); // Reset to the first page when search changes
   };
 
   const handleKeyPress = (e) => {
@@ -103,21 +109,51 @@ const Pdf = () => {
 
   const displayedItems = searchQuery ? filteredItems : filterItems(pdfItems);
 
+  // Adjust itemsPerPage based on view mode
+   itemsPerPage = isGridView ? 20 : 10;
+
+  const pageCount = Math.ceil(displayedItems.length / itemsPerPage);
+
+  const handlePageClick = ({ selected }) => {
+    setCurrentPage(selected);
+  };
+
+  const paginatedItems = displayedItems.slice(
+    currentPage * itemsPerPage,
+    (currentPage + 1) * itemsPerPage
+  );
+
+
   return (
     <div className={style.body}>
       <Helmet>
         <title>PDF</title>
-        <meta name="description" content="Access downloadable PDFs with tutorials, guides, and research materials to support your Python and AI/ML studies with Neuralize."></meta>
-        <meta name="keywords" content="neuralize pdfs, pdfs neuralize, neuralize resources, AI learning resources, pdfs to learn ai, pdfs to learn ai neuralize, ai learning resources msu"></meta>
+        <meta
+          name="description"
+          content="Access downloadable PDFs with tutorials, guides, and research materials to support your Python and AI/ML studies with Neuralize."
+        ></meta>
+        <meta
+          name="keywords"
+          content="neuralize pdfs, pdfs neuralize, neuralize resources, AI learning resources, pdfs to learn ai, pdfs to learn ai neuralize, ai learning resources msu"
+        ></meta>
         <meta name="author" content="Neuralize"></meta>
         <meta property="og:title" content="PDF"></meta>
-        <meta property="og:description" content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."></meta>
+        <meta
+          property="og:description"
+          content="Neuralize club is dedicated to empowering students with Python and AI/ML skills. We offer learning resources and innovative tools to master cutting-edge technologies."
+        ></meta>
         <meta property="og:type" content="website"></meta>
-        <meta property="og:url" content="https://neuralize.in/resources/pdf"></meta>
-        <meta property="og:image" content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"></meta>
+        <meta
+          property="og:url"
+          content="https://neuralize.in/resources/pdf"
+        ></meta>
+        <meta
+          property="og:image"
+          content="https://neuralize.in/static/media/neuralize-favicon-color-with-background.a9f32d78375e866696a8.png"
+        ></meta>
         <meta property="og:site_name" content="Neuralize"></meta>
         <link rel="canonical" href="/resources/pdf"></link>
-    <meta name="robots" content="index, follow"></meta>
+        <meta name="robots" content="index, follow"></meta>
       </Helmet>
       <div className={style.header}>
         <div className={style.inside}>
@@ -149,7 +185,7 @@ const Pdf = () => {
         </div>
       ) : (
         <div className={isGridView ? style.gridContainer : style.listContainer}>
-          {displayedItems.map((item, index) => (
+          {paginatedItems.map((item, index) => (
             <Link
               to={item.link}
               key={index}
@@ -165,6 +201,21 @@ const Pdf = () => {
               </div>
             </Link>
           ))}
+          <ReactPaginate
+            previousLabel={<FaCircleChevronLeft />}
+            nextLabel={<FaCircleChevronRight />}
+            breakLabel={"..."}
+            breakClassName={style.break}
+            pageCount={pageCount}
+            marginPagesDisplayed={2}
+            pageRangeDisplayed={3}
+            onPageChange={handlePageClick}
+            containerClassName={style.pagination}
+            pageClassName={style.page}
+            activeClassName={style.active}
+            previousClassName={style.prev}
+            nextClassName={style.next}
+          />
         </div>
       )}
     </div>
