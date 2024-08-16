@@ -217,6 +217,7 @@ const Links = () => {
                 </div>
               </div>
             ))}
+            {currentItems.length > 10 && (
             <ReactPaginate
               previousLabel={<FaCircleChevronLeft />}
               nextLabel={<FaCircleChevronRight />}
@@ -231,7 +232,7 @@ const Links = () => {
               activeClassName={style.active}
               previousClassName={style.prev}
               nextClassName={style.next}
-            />
+            />)}
           </div>
         </div>
       )}

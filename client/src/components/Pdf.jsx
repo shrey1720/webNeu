@@ -22,8 +22,31 @@ const Pdf = () => {
    let itemsPerPage ;
 
   const dispatch = useDispatch();
-  const pdfItems = useSelector((state) => state.resource.resources) || [];
-  
+  // const pdfItems = useSelector((state) => state.resource.resources) || [];
+  const pdfItems = [{
+    title: "Python Basics",
+    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
+    category: "pdf"}
+  ,{title: "Python Basics",
+    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
+    category: "pdf"},{title: "Python Basics",
+    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
+    category: "pdf"},{title: "Python Basics",
+    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
+    category: "pdf"},{title: "Python Basics",
+    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
+    category: "pdf"},{title: "Python Basics",
+    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
+    category: "pdf"},{title: "Python Basics",
+    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
+    category: "pdf"},{title: "Python Basics",
+    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
+    category: "pdf"},{title: "Python Basics",
+    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
+    category: "pdf"},{title: "Python Basics",
+    link: "https://neuralize.in/resources/pdf/python-basics.pdf",
+    category: "pdf"}
+  ];
 
   const headers = {
     "Content-Type": "application/json",
@@ -179,7 +202,7 @@ const Pdf = () => {
       </div>
       {loading ? (
         <Loader />
-      ) : displayedItems.length === 0 ? (
+      ) : paginatedItems.length === 0 ? (
         <div className={style.noResults}>
           <p>No resources found</p>
         </div>
@@ -201,23 +224,24 @@ const Pdf = () => {
               </div>
             </Link>
           ))}
-          <ReactPaginate
-            previousLabel={<FaCircleChevronLeft />}
-            nextLabel={<FaCircleChevronRight />}
-            breakLabel={"..."}
-            breakClassName={style.break}
-            pageCount={pageCount}
-            marginPagesDisplayed={2}
-            pageRangeDisplayed={3}
-            onPageChange={handlePageClick}
-            containerClassName={style.pagination}
-            pageClassName={style.page}
-            activeClassName={style.active}
-            previousClassName={style.prev}
-            nextClassName={style.next}
-          />
         </div>
       )}
+      {paginatedItems.length > 10 && (
+      <ReactPaginate
+        previousLabel={<FaCircleChevronLeft />}
+        nextLabel={<FaCircleChevronRight />}
+        breakLabel={"..."}
+        breakClassName={style.break}
+        pageCount={pageCount}
+        marginPagesDisplayed={2}
+        pageRangeDisplayed={3}
+        onPageChange={handlePageClick}
+        containerClassName={style.pagination}
+        pageClassName={style.page}
+        activeClassName={style.active}
+        previousClassName={style.prev}
+        nextClassName={style.next}
+      />)}
     </div>
   );
 };
