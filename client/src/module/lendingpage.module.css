@@ -19,7 +19,7 @@
 
 canvas {
   position: absolute;
-  z-index: -1;
+  /* z-index: -1; */
   pointer-events: none;
 }
 
@@ -68,7 +68,10 @@ canvas {
 }
 
 .msudec{
+  margin-top:10px ;
   font-size: 20px;
+   animation: riseUp 2s ease-out forwards 2s;
+   opacity: 0;
 }
 .msulogo{
   width: 30px;
@@ -76,6 +79,7 @@ canvas {
   background-color: white;
   border-radius: 50%;
   padding: 5px;
+  margin: 5px 10px 10px 0;
 }
 .nameofuni{
   display: flex;
@@ -280,6 +284,7 @@ canvas {
   .msulogo{
     width: 20px;
     height: 20px;
+    margin: 3px 3px 0 4px;
   }
 
   .containerHome {

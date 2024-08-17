@@ -113,7 +113,8 @@ const Pdf = () => {
   const displayedItems = searchQuery ? filteredItems : filterItems(pdfItems);
 
   // Adjust itemsPerPage based on view mode
-  itemsPerPage = isGridView ? 20 : 10;
+  const gridItemNumber = window.innerWidth < 500 ? 10 : isGridView ? 20 : 10;
+  itemsPerPage = gridItemNumber;
 
   const pageCount = Math.ceil(displayedItems.length / itemsPerPage);
 
