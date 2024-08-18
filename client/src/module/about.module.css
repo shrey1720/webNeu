@@ -240,7 +240,7 @@
   }
 }
 
-@media (min-width: 576px) and (max-width: 767px) {
+@media (min-width: 576px) and (max-width: 768px) {
   .tag1,
   .tag2,
   .tag3,
@@ -337,7 +337,7 @@
 
 }
 
-@media (max-width: 575px) {
+@media (max-width: 576px) {
   .about_block::before {
     background-image: none;
   }

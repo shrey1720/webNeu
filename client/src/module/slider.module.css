@@ -166,7 +166,7 @@
   }
 }
 
-@media (min-width: 576px) and (max-width: 767px) {
+@media (min-width: 576px) and (max-width: 768px) {
   .eventSlider {
     width: 80vw;
     height: 30rem;
@@ -190,7 +190,7 @@
     z-index: 1;
   }
 }
-@media (max-width: 575px) {
+@media (max-width: 576px) {
   .eventSlider {
     width: 90vw;
     height: 30rem;
