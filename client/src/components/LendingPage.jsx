@@ -3,7 +3,7 @@ import style from "../module/lendingpage.module.css";
 import images from "../assets/images";
 import Button from "./Button";
 import { Helmet } from 'react-helmet-async';
-
+import { Link } from "react-router-dom";
 
 const LendingPage = ({setIsVisible}) => {
 
@@ -378,14 +378,16 @@ const LendingPage = ({setIsVisible}) => {
           <b className={style.title2}>Neuralize</b>
           <div className={style.msudec}>
             <div>an ai club established and active at</div>
-            <div className={style.nameofuni}>
-              <img
-                className={style.msulogo}
-                src={images.msulogo}
-                alt="The Maharaja Sayajirao University Of Baroda"
-              />
-              <b> The Maharaja Sayajirao University Of Baroda</b>
-            </div>
+            <Link to="https://msubaroda.ac.in/academics/FTE" target="_blank">
+              <div className={style.nameofuni}>
+                <img
+                  className={style.msulogo}
+                  src={images.msulogo}
+                  alt="The Maharaja Sayajirao University Of Baroda"
+                />
+                <b> The Maharaja Sayajirao University Of Baroda</b>
+              </div>
+            </Link>
           </div>
         </div>
         <div className={style.explore} onClick={() => setIsVisible(false)}>
