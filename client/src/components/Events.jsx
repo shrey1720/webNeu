@@ -126,23 +126,7 @@ const Events = () => {
     }
   };
 
-  const jsonLdData = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "url": "https://neuralize.in/events",
-    "name": "events",
-    "description": "Stay updated on upcoming Neuralize Club events, workshops, and meetups focused on Python and AI/ML advancements.",
-    "potentialAction": [
-            {
-              "@type": "SearchAction",
-              "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://neuralize.in/events/search?q={search_term_string}"
-              },
-              "query-input": "required name=search_term_string"
-            }
-          ]
-  };
+
 
   return (
     <div className={style.outerDiv}>
@@ -156,9 +140,7 @@ const Events = () => {
         <meta name="twitter:title" content="Events"/>
         <meta name="twitter:description" content="Stay updated on upcoming Neuralize club events, workshops, and meetups focused on Python and AI/ML advancements." />
         <link rel="canonical" href="https://neuralize.in/events"></link>
-        <script type="application/ld+json">
-          {JSON.stringify(jsonLdData)}
-        </script>
+       
         <script type="application/ld+json">
         {`
         {
