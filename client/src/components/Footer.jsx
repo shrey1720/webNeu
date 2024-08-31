@@ -102,7 +102,7 @@ const Footer = () => {
                   <IoLogoLinkedin size={35} />
                 </Link>
                 <Link
-                  to="https://discord.gg/zCTz98Fz"
+                  to="https://discord.gg/644d6EmQ7R"
                   target="_blank"
                   className={style.socialIcon}
                 >

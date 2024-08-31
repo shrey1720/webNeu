@@ -364,7 +364,7 @@ const LendingPage = ({setIsVisible}) => {
             "https://www.linkedin.com/company/neuralizeclub",
             "https://www.instagram.com/neuralizeclub",
             "https://github.com/neuralize-club",
-            "https://discord.gg/zCTz98Fz",
+            "https://discord.gg/644d6EmQ7R",
             "https://x.com/neuralizeclub"
           ]
         }

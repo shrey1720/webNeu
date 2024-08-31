@@ -71,19 +71,29 @@ const Contact = () => {
       <ToastContainer />
       <Helmet>
         <title>Contact</title>
-        <meta name="description" content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings."></meta>
-        <meta name="keywords" content="neuralize contact, contact info neuralize, how to contact neuralize, contact neuralize members, contact ai club at msu, contact neuralize team"></meta>
+        <meta
+          name="description"
+          content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings."
+        ></meta>
+        <meta
+          name="keywords"
+          content="neuralize contact, contact info neuralize, how to contact neuralize, contact neuralize members, contact ai club at msu, contact neuralize team"
+        ></meta>
         <meta property="og:title" content="Contact - Neuralize Club"></meta>
-        <meta property="og:description" content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize Club and our offerings."></meta>
+        <meta
+          property="og:description"
+          content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize Club and our offerings."
+        ></meta>
         <meta property="og:url" content="https://neuralize.in/contact"></meta>
-        <meta name="twitter:title" content="Contact"/>
-        <meta name="twitter:description" content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize Club and our offerings." />
+        <meta name="twitter:title" content="Contact" />
+        <meta
+          name="twitter:description"
+          content="Contact us for inquiries, support, or collaboration opportunities related to Neuralize Club and our offerings."
+        />
         <link rel="canonical" href="https://neuralize.in/contact"></link>
+        <script type="application/ld+json">{JSON.stringify(jsonLdData)}</script>
         <script type="application/ld+json">
-          {JSON.stringify(jsonLdData)}
-        </script>
-        <script type="application/ld+json">
-        {`
+          {`
         {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
@@ -103,7 +113,7 @@ const Contact = () => {
           ]
         }
         `}
-      </script>
+        </script>
       </Helmet>
       <section id="contact" className={style.contactBody}>
         <div className="teamTitle">
@@ -211,7 +221,7 @@ const Contact = () => {
               </li>
               <li>
                 <Link
-                  to="https://discord.gg/zCTz98Fz"
+                  to="https://discord.gg/644d6EmQ7R"
                   target="_blank"
                   className={style.socialIcon}
                 >
