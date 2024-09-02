@@ -3,8 +3,8 @@
   grid-template-columns: 0.5fr 3fr 0.5fr;
   grid-template-rows: 30px 1fr;
   grid-template-areas:
-  "head head head"
-  "prev card next";
+    "head head head"
+    "prev card next";
   justify-items: center;
   align-items: center;
   border-radius: 16px;
@@ -20,19 +20,19 @@
   width: 90vw;
   height: 50rem;
 }
-.headerSlider{
-   font-size: calc(1em + 2vw);
-    z-Index: 2 ;
-    grid-area: head;
-    margin-top: 1.9em;
+.headerSlider {
+  font-size: calc(1em + 2vw);
+  z-Index: 2;
+  grid-area: head;
+  margin-top: 1.9em;
 }
 @media screen and (max-width: 400px) {
   .headerSlider {
     margin-top: 1em;
     font-size: calc(2em + 2vw);
   }
-  
 }
+
 .prev,
 .next {
   cursor: pointer;
@@ -101,7 +101,6 @@
 
 .card {
   width: 25em;
-
   transition: box-shadow 0.3s ease;
   position: relative;
   overflow: visible;
@@ -145,7 +144,6 @@
 
 .card:hover .imageContainerCard img {
   transform: translateY(-55%);
-
   box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.663);
 }
 
@@ -170,7 +168,6 @@
   .eventSlider {
     width: 80vw;
     height: 30rem;
-
     font-size: 10px;
   }
 
@@ -181,7 +178,6 @@
 
   .card .imageContainerCard img {
     transform: translateY(-50%);
-
     box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.663);
   }
 
@@ -190,6 +186,7 @@
     z-index: 1;
   }
 }
+
 @media (max-width: 576px) {
   .eventSlider {
     width: 90vw;
@@ -204,17 +201,32 @@
 
   .card .imageContainerCard img:hover {
     transform: translateY(-50%);
-
     box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.663);
   }
   .card .imageContainerCard img {
     transform: translateY(-50%);
-
     box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.663);
   }
 
   .card .textContainerCard {
     opacity: 1;
     z-index: 1;
+  }
+}
+
+.skeletonImg {
+  width: 100%;
+  height: 200px; /* Adjust this height based on your design */
+  background-color: #e0e0e0;
+  background-image: linear-gradient(90deg, #e0e0e0, #f0f0f0, #e0e0e0);
+  background-size: 200% 100%;
+  background-position: -200% 0;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 12px;
+}
+
+@keyframes skeleton-loading {
+  to {
+    background-position: 200% 0;
   }
 }
