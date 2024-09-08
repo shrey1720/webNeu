@@ -63,7 +63,7 @@ const Team = () => {
           {`
           {
             "@context": "http://schema.org",
-          "@type": "TeamPage",
+          "@type": "WebPage",
           "url": "https://neuralize.in/team",
           "name": "Team",
           "description": "Meet the team behind Neuralize."
