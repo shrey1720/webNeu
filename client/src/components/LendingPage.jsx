@@ -379,14 +379,14 @@ const LendingPage = ({setIsVisible}) => {
           <div className={style.msudec}>
             <div>an ai club established and active at</div>
             <Link to="https://msubaroda.ac.in/academics/FTE" target="_blank">
-              {/* <div className={style.nameofuni}>
+              <div className={style.nameofuni}>
                 <img
                   className={style.msulogo}
                   src={images.msulogo}
                   alt="The Maharaja Sayajirao University Of Baroda"
                 />
                 <b> The Maharaja Sayajirao University Of Baroda</b>
-              </div> */}
+              </div>
             </Link>
           </div>
         </div>
