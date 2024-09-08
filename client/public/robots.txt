@@ -4,9 +4,6 @@ Allow: /
 Allow: /about
 Allow: /contact
 Allow: /events
-Allow: /resources/link
-Allow: /resources/pdf
-Allow: /resources/sandbox
 Allow: /team
 Allow: /*.ico$
 Allow: /*.png$

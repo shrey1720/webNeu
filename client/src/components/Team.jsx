@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import { setTeamMembers } from "../features/team/teamSlice";
 import Loader from "./Loader";
-import { Helmet } from "react-helmet";
+import { Helmet } from 'react-helmet-async';
 import TeamCard from "./Teamcard";
 
 const Team = () => {

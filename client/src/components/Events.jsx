@@ -134,7 +134,7 @@ const Events = () => {
         <title>Events</title>
         <meta name="description" content="Stay updated on upcoming Neuralize Club events, workshops, and meetups focused on Python and AI/ML advancements."></meta>
         <meta name="keywords" content=" neuralize club events ,neuralize events, events neuralize, neuralize event, event neuralize, events in neuralize, event in neuralize, ai events in neuralize, latest neuralize events, ai events in msu"></meta>
-        <meta property="og:title" content="Events - Neuralize Club"></meta>
+        <meta property="og:title" content="Events"></meta>
         <meta property="og:description" content="Stay updated on upcoming Neuralize club events, workshops, and meetups focused on Python and AI/ML advancements."></meta>
         <meta property="og:url" content="https://neuralize.in/events"></meta>
         <meta name="twitter:title" content="Events"/>

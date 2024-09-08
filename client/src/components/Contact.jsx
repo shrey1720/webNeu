@@ -61,7 +61,6 @@ const Contact = () => {
   const jsonLdData = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "url": "https://neuralize.in/contact",
     "name": "contact",
     "description": "Contact us for inquiries, support, or collaboration opportunities related to Neuralize and our offerings."
   };

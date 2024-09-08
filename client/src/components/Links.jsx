@@ -119,26 +119,7 @@ const Links = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const jsonLdData = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    url: "https://neuralize.in/resources/link",
-    name: "links",
-    description:
-      "Explore valuable resources and external links related to Python and AI/ML to enhance your learning journey with Neuralize.",
-    potentialAction: [
-      {
-        "@type": "SearchAction",
-        target: {
-          "@type": "EntryPoint",
-          urlTemplate:
-            "https://neuralize.in/resources/link/search?q={search_term_string}",
-        },
-        "query-input": "required name=search_term_string",
-      },
-    ],
-  };
-
+  
   return (
     <div className={style.body}>
       <Helmet>
