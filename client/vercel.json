@@ -7,9 +7,17 @@
       "config": {
         "distDir": "build"
       }
+    },
+    {
+      "src": "api/puppeteer.js",
+      "use": "@vercel/node"
     }
   ],
   "routes": [
+    {
+      "src": "/api/puppeteer",
+      "dest": "/api/puppeteer.js"
+    },
     {
       "src": "/(.*)",
       "dest": "/index.html"
