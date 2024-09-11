@@ -16,11 +16,11 @@
   "routes": [
     {
       "src": "/api/puppeteer",
-      "dest": "/api/puppeteer.js"
+      "dest": "client/api/puppeteer.js"
     },
     {
       "src": "/(.*)",
-      "dest": "/client/build/index.html"
+      "dest": "client/build/index.html"
     }
   ]
 }
