@@ -1,0 +1,15 @@
+[build]
+  # Specify the base directory (your React project directory)
+  base = "client"
+  # Command to build the project
+  command = "npm run build"
+  # Directory to deploy after the build is completed
+  publish = "client/build"
+  # Set the node version, if needed
+  node_version = "14"
+
+# Redirects for React Router (if needed for SPA routing)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
