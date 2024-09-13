@@ -8,6 +8,7 @@ import axios from "axios";
 import { setRecentEvent, setUpcomingEvent } from "../features/event/eventSlice";
 import Loader from "./Loader";
 import { Helmet } from 'react-helmet-async';
+const envAccess = import.meta.env;
 
 const Events = () => {
   const dispatch = useDispatch();
@@ -30,14 +31,14 @@ const Events = () => {
       setLoading(true);
       try {
         const upcomingEventsResponse = await axios.post(
-          `${process.env.REACT_APP_BASE_URL}events/api/v1/getEventsByType`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}events/api/v1/getEventsByType`,
           { type: "upcoming" },
           { headers, withCredentials: true }
         );
         dispatch(setUpcomingEvent(upcomingEventsResponse.data.data));
 
         const recentEventsResponse = await axios.post(
-          `${process.env.REACT_APP_BASE_URL}events/api/v1/getEventsByType`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}events/api/v1/getEventsByType`,
           { type: "current" },
           { headers, withCredentials: true }
         );

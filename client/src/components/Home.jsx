@@ -10,6 +10,7 @@ import { setCounter } from "../features/counter/counterSlice";
 import axios from "axios";
 import { setAllEvent, setUpcomingEvent } from "../features/event/eventSlice";
 import { Helmet } from "react-helmet-async";
+const envAccess = import.meta.env;
 
 const Home = () => {
   const dispatch = useDispatch();
@@ -27,7 +28,7 @@ const Home = () => {
     const fetchEvents = async () => {
       try {
         const upcomingEventsResponse = await axios.post(
-          `${process.env.REACT_APP_BASE_URL}events/api/v1/getEventsByType`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}events/api/v1/getEventsByType`,
           { type: "upcoming" },
           { headers, withCredentials: true }
         );
@@ -41,7 +42,7 @@ const Home = () => {
       try {
         setLoading(true);
         const res = await axios.get(
-          `${process.env.REACT_APP_BASE_URL}api/v1/getUserCount`
+          `${envAccess.VITE_REACT_APP_BASE_URL}api/v1/getUserCount`
         );
         // console.log(res);
         dispatch(setCounter(res.data));
@@ -55,7 +56,7 @@ const Home = () => {
     const fetchEvents1 = async () => {
       try {
         const allEventsResponse = await axios.get(
-          `${process.env.REACT_APP_BASE_URL}events/api/v1/getEvents`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}events/api/v1/getEvents`,
           { withCredentials: true }
         );
         dispatch(setAllEvent(allEventsResponse.data.data));

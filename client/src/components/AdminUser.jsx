@@ -7,6 +7,7 @@ import style from "../module/adminlinks.module.css";
 import Loader from "./Loader";
 import { IoSearch } from "react-icons/io5";
 import styles from "../module/pdf.module.css";
+const envAccess = import.meta.env;
 
 const AdminUser = () => {
   const [loading, setLoading] = useState(false);
@@ -19,7 +20,7 @@ const AdminUser = () => {
       setLoading(true);
       try {
         const response = await axios.get(
-          `${process.env.REACT_APP_BASE_URL}users/api/v1/getProfiles`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}users/api/v1/getProfiles`,
           {
             withCredentials: true,
           }

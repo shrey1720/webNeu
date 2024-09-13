@@ -6,6 +6,7 @@ import { setTeamMembers } from "../features/team/teamSlice";
 import Loader from "./Loader";
 import { Helmet } from 'react-helmet-async';
 import TeamCard from "./Teamcard";
+const envAccess = import.meta.env;
 
 const Team = () => {
   const dispatch = useDispatch();
@@ -17,7 +18,7 @@ const Team = () => {
       setLoading(true);
       try {
         const res = await axios.get(
-          `${process.env.REACT_APP_BASE_URL}teams/api/v1/getAllTeamMembers`
+          `${envAccess.VITE_REACT_APP_BASE_URL}teams/api/v1/getAllTeamMembers`
         );
         dispatch(setTeamMembers(res.data.data));
         setLoading(false);

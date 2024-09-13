@@ -3,7 +3,9 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setAllnewsletter } from "../features/newsletter/newsletterSlice";
 import { toast, ToastContainer } from "react-toastify";
-import style from "../module/adminnews.module.css"
+import style from "../module/adminnews.module.css";
+const envAccess = import.meta.env;
+
 const AdminNewsLetter = () => {
   const dispatch = useDispatch();
   const allNews = useSelector((state) => state.newsletter.allnewsletter);
@@ -12,7 +14,7 @@ const AdminNewsLetter = () => {
     const fetchEmails = async () => {
       try {
         const res = await axios.get(
-          `${process.env.REACT_APP_BASE_URL}newsLetter/api/v1/getAllEmails`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}newsLetter/api/v1/getAllEmails`,
           { withCredentials: true }
         );
         dispatch(setAllnewsletter(res.data.data));

@@ -9,6 +9,7 @@ import { setUser, logoutUser } from "../features/user/userSlice";
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import Modal from "./Modal";
+const envAccess = import.meta.env;
 
 const Profile = ({ onClose, setIsVisible }) => {
   const navigate = useNavigate();
@@ -27,7 +28,7 @@ const Profile = ({ onClose, setIsVisible }) => {
 
   const confirmDeleteAccount = () => {
     axios
-      .delete(`${process.env.REACT_APP_BASE_URL}users/api/v1/deleteProfile`, {
+      .delete(`${envAccess.VITE_REACT_APP_BASE_URL}users/api/v1/deleteProfile`, {
         withCredentials: true,
         headers: {
           "Content-Type": "application/json",
@@ -52,7 +53,7 @@ const Profile = ({ onClose, setIsVisible }) => {
 
   useEffect(() => {
     axios
-      .get(`${process.env.REACT_APP_BASE_URL}users/api/v1/getProfile`, {
+      .get(`${envAccess.VITE_REACT_APP_BASE_URL}users/api/v1/getProfile`, {
         withCredentials: true,
       })
       .then((response) => {
@@ -71,7 +72,7 @@ const Profile = ({ onClose, setIsVisible }) => {
 
   useEffect(() => {
     axios
-      .get(`${process.env.REACT_APP_BASE_URL}newsLetter/api/v1/getStatus`, {
+      .get(`${envAccess.VITE_REACT_APP_BASE_URL}newsLetter/api/v1/getStatus`, {
         withCredentials: true,
       })
       .then((response) => {
@@ -94,7 +95,7 @@ const Profile = ({ onClose, setIsVisible }) => {
   const handleLogout = () => {
     axios
       .post(
-        `${process.env.REACT_APP_BASE_URL}auth/api/v1/google/logout`,
+        `${envAccess.VITE_REACT_APP_BASE_URL}auth/api/v1/google/logout`,
         {},
         { withCredentials: true }
       )
@@ -125,7 +126,7 @@ const Profile = ({ onClose, setIsVisible }) => {
     setIsActive(!isActive);
     axios
       .put(
-        `${process.env.REACT_APP_BASE_URL}newsletter/api/v1/updatenewsletter`,
+        `${envAccess.VITE_REACT_APP_BASE_URL}newsletter/api/v1/updatenewsletter`,
         {},
         { withCredentials: true }
       )
@@ -158,7 +159,7 @@ const Profile = ({ onClose, setIsVisible }) => {
       }
       axios
         .put(
-          `${process.env.REACT_APP_BASE_URL}users/api/v1/updateProfile`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}users/api/v1/updateProfile`,
           { name: newName },
           { withCredentials: true }
         )

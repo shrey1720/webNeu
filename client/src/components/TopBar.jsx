@@ -10,6 +10,7 @@ import Profile from "./Profile";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { setUser } from "../features/user/userSlice";
+const envAccess = import.meta.env;
 
 const TopBar = ({ setIsVisible }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,7 +32,7 @@ const TopBar = ({ setIsVisible }) => {
     const fetchUserProfile = async () => {
       try {
         const response = await axios.get(
-          `${process.env.REACT_APP_BASE_URL}users/api/v1/getProfile`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}users/api/v1/getProfile`,
           {
             withCredentials: true,
           }

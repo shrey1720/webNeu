@@ -8,6 +8,7 @@ import axios from "axios";
 import { setAllEvent } from "../features/event/eventSlice";
 import Loader from "./Loader";
 import { ToastContainer, toast } from "react-toastify";
+const envAccess = import.meta.env;
 
 const EventPanel = ({ setShowNewComponent }) => {
   const [loading, setLoading] = useState(true);
@@ -26,7 +27,7 @@ const EventPanel = ({ setShowNewComponent }) => {
       setLoading(true);
       try {
         const allEventsResponse = await axios.get(
-          `${process.env.REACT_APP_BASE_URL}events/api/v1/getEvents`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}events/api/v1/getEvents`,
           { withCredentials: true }
         );
         dispatch(setAllEvent(allEventsResponse.data.data));
@@ -48,7 +49,7 @@ const EventPanel = ({ setShowNewComponent }) => {
     setLoading(true);
     try {
       const res = await axios.delete(
-        `${process.env.REACT_APP_BASE_URL}events/api/v1/deleteEvents`,
+        `${envAccess.VITE_REACT_APP_BASE_URL}events/api/v1/deleteEvents`,
         { withCredentials: true, data: { id: eventId } }
       );
       dispatch(setAllEvent(allEvent.filter((event) => event._id !== eventId)));
@@ -98,7 +99,7 @@ const EventPanel = ({ setShowNewComponent }) => {
     setLoading(true);
     try {
       const res = await axios.put(
-        `${process.env.REACT_APP_BASE_URL}events/api/v1/updateEvent`,
+        `${envAccess.VITE_REACT_APP_BASE_URL}events/api/v1/updateEvent`,
         formData,
         {
           headers: {

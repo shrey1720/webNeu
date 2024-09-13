@@ -10,6 +10,7 @@ import { useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
+const envAccess = import.meta.env;
 
 const Footer = () => {
   const { isLoggedIn } = useSelector((state) => state.user);
@@ -20,7 +21,7 @@ const Footer = () => {
     if (isLoggedIn) {
       axios
         .post(
-          `${process.env.REACT_APP_BASE_URL}newsLetter/api/v1/newsletter`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}newsLetter/api/v1/newsletter`,
           {
             email: emailRef.current.value,
           },

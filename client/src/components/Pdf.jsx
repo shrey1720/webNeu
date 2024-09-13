@@ -15,6 +15,7 @@ import {
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import ReactPaginate from "react-paginate";
+const envAccess = import.meta.env;
 
 const Pdf = () => {
   const [isGridView, setIsGridView] = useState(false);
@@ -37,7 +38,7 @@ const Pdf = () => {
       setLoading(true);
       try {
         const res = await axios.post(
-          `${process.env.REACT_APP_BASE_URL}resources/api/v1/filterResources`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}resources/api/v1/filterResources`,
           { category: "pdf" },
           { withCredentials: true, headers }
         );

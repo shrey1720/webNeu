@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {  setPreviousEvent } from "../features/event/eventSlice";
 import axios from "axios";
 import Loader from "./Loader";
-
+const envAccess = import.meta.env;
 import Feedback from "./Feedback";
 
 const PrevEvents = () => {
@@ -24,7 +24,7 @@ const PrevEvents = () => {
       setLoading(true);
       try {
         const previousEventsResponse = await axios.post(
-          `${process.env.REACT_APP_BASE_URL}events/api/v1/getEventsByType`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}events/api/v1/getEventsByType`,
           { type: "previous" },
           { headers, withCredentials: true }
         );

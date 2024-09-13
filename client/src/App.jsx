@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+const envAccess = import.meta.env;
 import {
   BrowserRouter as Router,
   Routes,
@@ -35,7 +36,7 @@ function App() {
   //getProfile in topbar
   useEffect(() => {
     axios
-      .get(`${process.env.REACT_APP_BASE_URL}users/api/v1/getProfile`, {
+      .get(`${envAccess.VITE_REACT_APP_BASE_URL}users/api/v1/getProfile`, {
         withCredentials: true,
       })
       .then((response) => {

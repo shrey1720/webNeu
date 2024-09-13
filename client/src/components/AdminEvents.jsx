@@ -5,6 +5,7 @@ import Button from "./Button";
 import axios from "axios";
 import Loader from "./Loader";
 import { ToastContainer, toast } from "react-toastify";
+const envAccess = import.meta.env;
 
 
 const AdminEvents = ({ setShowNewComponent }) => {
@@ -41,7 +42,7 @@ const AdminEvents = ({ setShowNewComponent }) => {
 
     axios
       .post(
-        `${process.env.REACT_APP_BASE_URL}events/api/v1/createEvent`,
+        `${envAccess.VITE_REACT_APP_BASE_URL}events/api/v1/createEvent`,
         formData,
         {
           withCredentials: true,

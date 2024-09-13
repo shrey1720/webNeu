@@ -9,6 +9,7 @@ import axios from "axios";
 import Loader from "./Loader";
 import { toast, ToastContainer } from "react-toastify";
 import { Helmet } from 'react-helmet-async';
+const envAccess = import.meta.env;
 
 const Contact = () => {
   const [loading, setLoading] = useState(false);
@@ -25,7 +26,7 @@ const Contact = () => {
     const message = messageRef.current.value;
 
     axios
-      .post(`${process.env.REACT_APP_BASE_URL}contact/api/v1/sendQuery`, {
+      .post(`${envAccess.VITE_REACT_APP_BASE_URL}contact/api/v1/sendQuery`, {
         name,
         email,
         query: message,

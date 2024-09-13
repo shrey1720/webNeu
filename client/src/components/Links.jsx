@@ -12,6 +12,7 @@ import { FaLink } from "react-icons/fa";
 import { Helmet } from "react-helmet-async";
 import ReactPaginate from "react-paginate";
 import { FaCircleChevronLeft, FaCircleChevronRight } from "react-icons/fa6";
+const envAccess = import.meta.env;
 
 const Links = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -35,7 +36,7 @@ const Links = () => {
       setLoading(true);
       try {
         const res = await axios.post(
-          `${process.env.REACT_APP_BASE_URL}resources/api/v1/filterResources`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}resources/api/v1/filterResources`,
           { category: "link" },
           { withCredentials: true, headers }
         );

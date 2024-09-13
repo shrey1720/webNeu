@@ -5,7 +5,7 @@ import axios from "axios";
 import Loader from "./Loader";
 import { toast, ToastContainer } from "react-toastify";
 import { IoChevronBackCircle } from "react-icons/io5";
-
+const envAccess = import.meta.env;
 
 const Feedback = ({eventId, setShow}) => {
   const [rating, setRating] = useState(0);
@@ -33,7 +33,7 @@ const Feedback = ({eventId, setShow}) => {
 
     axios
       .post(
-        `${process.env.REACT_APP_BASE_URL}feedback/api/v1/createFeedback`,
+        `${envAccess.VITE_REACT_APP_BASE_URL}feedback/api/v1/createFeedback`,
         {
           fullName,
           email,

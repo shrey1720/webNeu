@@ -4,6 +4,7 @@ import Loader from "./Loader";
 import { useDispatch, useSelector } from "react-redux";
 import { setAllFeedback } from "../features/feedback/feedbackSlice";
 import axios from "axios";
+const envAccess = import.meta.env;
 
 const AdminFeedback = () => {
   const [loading, setLoading] = useState(true);
@@ -16,7 +17,7 @@ const AdminFeedback = () => {
         setLoading(true);
         try {
           const res = await axios.get(
-            `${process.env.REACT_APP_BASE_URL}feedback/api/v1/getFeedbacks`,
+            `${envAccess.VITE_REACT_APP_BASE_URL}feedback/api/v1/getFeedbacks`,
             {
               withCredentials: true,
             }

@@ -9,6 +9,7 @@ import axios from "axios";
 import { setTeamMembers } from "../features/team/teamSlice";
 import Loader from "./Loader";
 import { toast, ToastContainer } from "react-toastify";
+const envAccess = import.meta.env;
 
 const Adminteam = () => {
   const nameRef = useRef("");
@@ -32,7 +33,7 @@ const Adminteam = () => {
       setLoading(true);
       try {
         const res = await axios.get(
-          `${process.env.REACT_APP_BASE_URL}teams/api/v1/getAllTeamMembers`
+          `${envAccess.VITE_REACT_APP_BASE_URL}teams/api/v1/getAllTeamMembers`
         );
         dispatch(setTeamMembers(res.data.data));
         setLoading(false);
@@ -62,7 +63,7 @@ const Adminteam = () => {
     setLoading(true);
     try {
       const res = await axios.post(
-        `${process.env.REACT_APP_BASE_URL}teams/api/v1/addNewMember`,
+        `${envAccess.VITE_REACT_APP_BASE_URL}teams/api/v1/addNewMember`,
         formData,
         {
           headers: {
@@ -117,7 +118,7 @@ const Adminteam = () => {
     setLoading(true);
     try {
       const res = await axios.put(
-        `${process.env.REACT_APP_BASE_URL}teams/api/v1/updateTeam`,
+        `${envAccess.VITE_REACT_APP_BASE_URL}teams/api/v1/updateTeam`,
         formData,
         {
           headers: {
@@ -161,7 +162,7 @@ const Adminteam = () => {
     setLoading(true);
     try {
       const res = await axios.delete(
-        `${process.env.REACT_APP_BASE_URL}teams/api/v1/deleteTeam`,
+        `${envAccess.VITE_REACT_APP_BASE_URL}teams/api/v1/deleteTeam`,
         { withCredentials: true, data: { id: memberId } }
       );
       dispatch(

@@ -4,11 +4,12 @@ import { Link } from "react-router-dom";
 import { FaSquareGithub, FaLinkedin, FaGoogle } from "react-icons/fa6";
 import { IoIosReturnLeft } from "react-icons/io";
 import { Helmet } from 'react-helmet-async';
+const envAccess = import.meta.env;
 
 const Login = () => {
   const handleSubmit = (type) => {
     window.open(
-      `${process.env.REACT_APP_BASE_URL}auth/api/v1/${type}/register`,
+      `${envAccess.VITE_REACT_APP_BASE_URL}auth/api/v1/${type}/register`,
       "_self"
     );
    

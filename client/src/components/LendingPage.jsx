@@ -377,7 +377,7 @@ const LendingPage = ({setIsVisible}) => {
           <span>Welcome to</span> <br />
           <b className={style.title2}>Neuralize</b>
           <div className={style.msudec}>
-            <div>an ai club established and active at</div>
+            <div>An AI club established and active at</div>
             <Link to="https://msubaroda.ac.in/academics/FTE" target="_blank">
               <div className={style.nameofuni}>
                 <img

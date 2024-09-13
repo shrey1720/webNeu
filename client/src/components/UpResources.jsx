@@ -4,7 +4,7 @@ import { IoChevronBackCircle } from "react-icons/io5";
 import axios from "axios";
 import Loader from "./Loader";
 import { ToastContainer, toast } from "react-toastify";
-
+const envAccess = import.meta.env;
 
 const UpResources = ({ setShowNewComponent1 }) => {
   const [type, setType] = useState("text");
@@ -46,7 +46,7 @@ const UpResources = ({ setShowNewComponent1 }) => {
 
     axios
       .post(
-        `${process.env.REACT_APP_BASE_URL}resources/api/v1/postResource`,
+        `${envAccess.VITE_REACT_APP_BASE_URL}resources/api/v1/postResource`,
         formData,
         {
           headers: {

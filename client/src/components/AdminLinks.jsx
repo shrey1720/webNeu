@@ -6,6 +6,7 @@ import axios from "axios";
 import { setResources } from "../features/resources/resourceSlice";
 import Loader from "./Loader";
 import { toast, ToastContainer } from "react-toastify";
+const envAccess = import.meta.env;
 
 const AdminLinks = ({ setShowNewComponent1 }) => {
   const dispatch = useDispatch();
@@ -22,7 +23,7 @@ const AdminLinks = ({ setShowNewComponent1 }) => {
       setLoading(true);
       try {
         const res = await axios.get(
-          `${process.env.REACT_APP_BASE_URL}resources/api/v1/getResources`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}resources/api/v1/getResources`,
           {
             withCredentials: true,
             headers: headers,
@@ -68,7 +69,7 @@ const AdminLinks = ({ setShowNewComponent1 }) => {
     setLoading(true);
     try {
       const res = await axios.put(
-        `${process.env.REACT_APP_BASE_URL}resources/api/v1/updateResource`,
+        `${envAccess.VITE_REACT_APP_BASE_URL}resources/api/v1/updateResource`,
         { ...editData },
         {
           withCredentials: true,
@@ -108,7 +109,7 @@ const AdminLinks = ({ setShowNewComponent1 }) => {
     setLoading(true);
     try {
       const res = await axios.delete(
-        `${process.env.REACT_APP_BASE_URL}resources/api/v1/deleteResource`,
+        `${envAccess.VITE_REACT_APP_BASE_URL}resources/api/v1/deleteResource`,
         {
           data: { id },
 
