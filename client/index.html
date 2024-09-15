@@ -19,16 +19,26 @@
         <meta name="google-site-verification" content="vIC_Pap84BOjQTgdM7cx-Zr-SxAffPrL93RoSm1Koc8" />
         <style>
           .preloader {
-            background-color: black;
+       
+            
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+          
+          }
+          .pl {
+            position: relative;
+            width: 6em;
+            height: 6em;
+            margin: 0 auto;
             height: 100vh;
-            width: 100vw;
             display: flex;
             align-items: center;
             justify-content: center;
-          }
-          .pl {
-            width: 6em;
-            height: 6em;
+              z-index: 1000;
           }
     
           .pl__ring {
