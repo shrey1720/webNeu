@@ -19,7 +19,8 @@ const {
   feedback,
   contact,
   teams,
-  userCount
+  userCount,
+  refresh
 } = require("./routes/index.js");
 const app = express();
 app.set("trust proxy", 1);
@@ -58,6 +59,7 @@ app.use("/contact/api/v1",contact);
 app.use("/teams/api/v1",teams);
 app.use("/api/v1",userCount);
 app.use("/newsLetter/api/v1", newsLetter);  
+app.use("/ref/api/v1", refresh);  
 
 const catchAsync = require("./utils/catchAsync");
 

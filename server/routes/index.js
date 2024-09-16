@@ -9,7 +9,8 @@ const feedback = require("./feedback");
 const contact = require("./contacts");
 const teams = require("./teams");
 const userCount = require("./userCount")
+const refresh = require("./refresh.js")
 
-module.exports = {localAuth,googleAuth,linkedInAuth,githubAuth,profile,events,resources,feedback,contact,teams, userCount};
+module.exports = {localAuth,googleAuth,linkedInAuth,githubAuth,profile,events,resources,feedback,contact,teams, userCount, refresh};
 
 
