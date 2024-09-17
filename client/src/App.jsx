@@ -33,23 +33,8 @@ function App() {
   const dispatch = useDispatch();
   const { isLoggedIn, isAdmin } = useSelector((state) => state.user);
 
- useEffect(() => {
-    const refreshToken = () => {
-      axios
-        .get(`${envAccess.VITE_REACT_APP_BASE_URL}ref/api/v1/refresh`)
-        .then((response) => {
-console.log("Token refreshed");
-        })
-        .catch((error) => {
-          console.error("Error refreshing token:", error);
-        });
-    };
 
 
-    const intervalId = setInterval(refreshToken, 540000);
-
-    return () => clearInterval(intervalId);
-  }, []);
   //getProfile in topbar
   useEffect(() => {
     axios
