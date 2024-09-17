@@ -38,7 +38,7 @@ function App() {
       axios
         .get(`${envAccess.VITE_REACT_APP_BASE_URL}ref/api/v1/refresh`)
         .then((response) => {
-
+console.log("Token refreshed");
         })
         .catch((error) => {
           console.error("Error refreshing token:", error);
@@ -46,7 +46,7 @@ function App() {
     };
 
 
-    const intervalId = setInterval(refreshToken, 840000);
+    const intervalId = setInterval(refreshToken, 540000);
 
     return () => clearInterval(intervalId);
   }, []);
