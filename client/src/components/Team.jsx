@@ -40,7 +40,7 @@ const Team = () => {
   return (
     <div className={style.teamContainer}>
       <Helmet>
-        <title>My Dedicated Team</title>
+        <title>Team</title>
         <meta
           name="description"
           content="Meet the dedicated team behind Neuralize Club, passionate about teaching and advancing Python and AI/ML."
