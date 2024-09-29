@@ -295,4 +295,5 @@
   width: 100%;
   padding: 2rem;
   position: relative;
+  z-index: 999;
 }
