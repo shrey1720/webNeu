@@ -53,7 +53,8 @@ const AdminUser = () => {
   const filteredUsers = users.filter(
     (user) =>{
       return user?.name?.toLowerCase()?.includes(searchQuery.toLowerCase()) ||
-      user?.email?.toLowerCase()?.includes(searchQuery.toLowerCase());
+      user?.email?.toLowerCase()?.includes(searchQuery.toLowerCase()) || 
+        user?.authType?.toLowerCase()?.includes(searchQuery.toLowerCase());
     }
   );
 
