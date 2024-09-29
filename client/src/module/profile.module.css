@@ -16,7 +16,7 @@
   overflow-x: hidden;
   -ms-overflow-style: none;
   scrollbar-width: none;
-  z-index : 20;
+  z-index : 999;
 }
 
 .container::-webkit-scrollbar {
