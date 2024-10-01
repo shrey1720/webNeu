@@ -8,10 +8,12 @@ import axios from "axios";
 import { setRecentEvent, setUpcomingEvent } from "../features/event/eventSlice";
 import Loader from "./Loader";
 import { Helmet } from 'react-helmet-async';
+import Feedback from "./Feedback";
 const envAccess = import.meta.env;
 
 const Events = () => {
   const dispatch = useDispatch();
+    const [show, setShow] = useState(false);
   const isLoggedIn = useSelector((state) => state.user.isLoggedIn);
 
   const upcomingEvent = useSelector((state) => state.event.upcomingEvent) || [];
@@ -107,7 +109,9 @@ const Events = () => {
 
     return `${days}:${hours}:${minutes}:${seconds}`;
   };
-
+  const handleFeedback = () => {
+    setShow(true);
+  };
   const navigate = useNavigate();
   const handleRegister = (event) => {
     if (isLoggedIn) {
@@ -133,17 +137,29 @@ const Events = () => {
     <div className={style.outerDiv}>
       <Helmet>
         <title>Events</title>
-        <meta name="description" content="Stay updated on upcoming Neuralize Club events, workshops, and meetups focused on Python and AI/ML advancements."></meta>
-        <meta name="keywords" content=" neuralize club events ,neuralize events, events neuralize, neuralize event, event neuralize, events in neuralize, event in neuralize, ai events in neuralize, latest neuralize events, ai events in msu"></meta>
+        <meta
+          name="description"
+          content="Stay updated on upcoming Neuralize Club events, workshops, and meetups focused on Python and AI/ML advancements."
+        ></meta>
+        <meta
+          name="keywords"
+          content=" neuralize club events ,neuralize events, events neuralize, neuralize event, event neuralize, events in neuralize, event in neuralize, ai events in neuralize, latest neuralize events, ai events in msu"
+        ></meta>
         <meta property="og:title" content="Events"></meta>
-        <meta property="og:description" content="Stay updated on upcoming Neuralize club events, workshops, and meetups focused on Python and AI/ML advancements."></meta>
+        <meta
+          property="og:description"
+          content="Stay updated on upcoming Neuralize club events, workshops, and meetups focused on Python and AI/ML advancements."
+        ></meta>
         <meta property="og:url" content="https://neuralize.in/events"></meta>
-        <meta name="twitter:title" content="Events"/>
-        <meta name="twitter:description" content="Stay updated on upcoming Neuralize club events, workshops, and meetups focused on Python and AI/ML advancements." />
+        <meta name="twitter:title" content="Events" />
+        <meta
+          name="twitter:description"
+          content="Stay updated on upcoming Neuralize club events, workshops, and meetups focused on Python and AI/ML advancements."
+        />
         <link rel="canonical" href="https://neuralize.in/events"></link>
-       
+
         <script type="application/ld+json">
-        {`
+          {`
         {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
@@ -163,124 +179,134 @@ const Events = () => {
           ]
         }
         `}
-      </script>
+        </script>
       </Helmet>
-      {loading ? (
-        <Loader />
-      ) : (
-        <>
-          <div className="teamTitle">
-            <span className="visibility">Events</span>
-          </div>
-          <div className={style.secondOuter}>
-            {upcomingEvent.length > 0 || recentEvent.length > 0 ? (
-              <>
-                <div className={style.upcome}>
-                  <span className={style.utitle}>Upcoming Events</span>
-                  <div className={style.uslider}>
-                    <button className={style.prev} onClick={prevUpcomingSlide}>
-                      <span className={style.first}>❮</span>
-                      <span className={style.second}>❮</span>
-                    </button>
-                    {upcomingEvent.length > 0 ? (
-                      <div className={style.slider}>
-                        <img
-                          src={
-                            upcomingEvent[currentUpcomingSlideIndex].thumbnail
-                          }
-                          alt="upcoming event"
-                          loading="lazy"
-                          className={style.eventImg}
-                        />
-                        <div className={style.details}>
-                          <div>
-                            {upcomingEvent[currentUpcomingSlideIndex].title}
-                          </div>
-                          <p>
-                            {
-                              upcomingEvent[currentUpcomingSlideIndex]
-                                .description
+      {!show ? (
+        loading ? (
+          <Loader />
+        ) : (
+          <>
+            <div className="teamTitle">
+              <span className="visibility">Events</span>
+            </div>
+            <div className={style.secondOuter}>
+              {upcomingEvent.length > 0 || recentEvent.length > 0 ? (
+                <>
+                  <div className={style.upcome}>
+                    <span className={style.utitle}>Upcoming Events</span>
+                    <div className={style.uslider}>
+                      <button
+                        className={style.prev}
+                        onClick={prevUpcomingSlide}
+                      >
+                        <span className={style.first}>❮</span>
+                        <span className={style.second}>❮</span>
+                      </button>
+                      {upcomingEvent.length > 0 ? (
+                        <div className={style.slider}>
+                          <img
+                            src={
+                              upcomingEvent[currentUpcomingSlideIndex].thumbnail
                             }
-                          </p>
-                          <div
-                            className={style.bot}
-                            onClick={() => handleRegister("upcoming")}
-                          >
-                            <div className={style.regBtn}>
-                              <Button>Register</Button>
+                            alt="upcoming event"
+                            loading="lazy"
+                            className={style.eventImg}
+                          />
+                          <div className={style.details}>
+                            <div>
+                              {upcomingEvent[currentUpcomingSlideIndex].title}
                             </div>
-                            <div>{formatTime(remainingTime)}</div>
+                            <p>
+                              {
+                                upcomingEvent[currentUpcomingSlideIndex]
+                                  .description
+                              }
+                            </p>
+                            <div
+                              className={style.bot}
+                              onClick={() => handleRegister("upcoming")}
+                            >
+                              <div className={style.regBtn}>
+                                <Button>Register</Button>
+                              </div>
+                              <div>{formatTime(remainingTime)}</div>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    ) : (
-                      <h1>No upcoming Events</h1>
-                    )}
-                    <button className={style.next} onClick={nextUpcomingSlide}>
-                      <span className={style.first_n}>❯</span>
-                      <span className={style.second_n}>❯</span>
-                    </button>
+                      ) : (
+                        <h1>No upcoming Events</h1>
+                      )}
+                      <button
+                        className={style.next}
+                        onClick={nextUpcomingSlide}
+                      >
+                        <span className={style.first_n}>❯</span>
+                        <span className={style.second_n}>❯</span>
+                      </button>
+                    </div>
                   </div>
-                </div>
 
-                <div className={style.recent}>
-                  <span className={style.rtitle}>Recent Events</span>
-                  <div className={style.rslider}>
-                    <button className={style.prev} onClick={prevRecentSlide}>
-                      <span className={style.first}>❮</span>
-                      <span className={style.second}>❮</span>
-                    </button>
-                    {recentEvent.length > 0 ? (
-                      <div className={style.slider}>
-                        <img
-                          src={recentEvent[currentRecentSlideIndex].thumbnail}
-                          alt="recent event"
-                          loading="lazy"
-                          className={style.eventImg}
-                        />
-                        <div className={style.details}>
-                          <div>
-                            {recentEvent[currentRecentSlideIndex].title}
-                          </div>
-                          <p>
-                            {recentEvent[currentRecentSlideIndex].description}
-                          </p>
-                          <div
-                            className={style.bot}
-                            onClick={() => handleRegister("recent")}
-                          >
-                            <div className={style.regBtn}>
-                              <Button>Register</Button>
+                  <div className={style.recent}>
+                    <span className={style.rtitle}>Recent Events</span>
+                    <div className={style.rslider}>
+                      <button className={style.prev} onClick={prevRecentSlide}>
+                        <span className={style.first}>❮</span>
+                        <span className={style.second}>❮</span>
+                      </button>
+                      {recentEvent.length > 0 ? (
+                        <div className={style.slider}>
+                          <img
+                            src={recentEvent[currentRecentSlideIndex].thumbnail}
+                            alt="recent event"
+                            loading="lazy"
+                            className={style.eventImg}
+                          />
+                          <div className={style.details}>
+                            <div>
+                              {recentEvent[currentRecentSlideIndex].title}
+                            </div>
+                            <p>
+                              {recentEvent[currentRecentSlideIndex].description}
+                            </p>
+                            <div className={style.bot} onClick={handleFeedback}>
+                              <button className={`${style.regBtn} button`}>
+                                Feedback
+                              </button>
                             </div>
                           </div>
                         </div>
-                      </div>
-                    ) : (
-                      <h1>No recent Events</h1>
-                    )}
-                    <button className={style.next} onClick={nextRecentSlide}>
-                      <span className={style.first_n}>❯</span>
-                      <span className={style.second_n}>❯</span>
-                    </button>
+                      ) : (
+                        <h1>No recent Events</h1>
+                      )}
+                      <button className={style.next} onClick={nextRecentSlide}>
+                        <span className={style.first_n}>❯</span>
+                        <span className={style.second_n}>❯</span>
+                      </button>
+                    </div>
                   </div>
+                </>
+              ) : (
+                <div className={style.comingSoon}>
+                  <h1>coming soon...</h1>
                 </div>
-              </>
-            ) : (
-              <div className={style.comingSoon}>
-                <h1>coming soon...</h1>
-              </div>
-            )}
-            <Link to="/events/previous" className={style.linkin}>
-              <div className={style.previous}>
-                <span className={style.tit}>Previous Events</span>
-                <button className={style.next}>
-                  <span className={style.first_n}>❯</span>
-                  <span className={style.second_n}>❯</span>
-                </button>
-              </div>
-            </Link>
-          </div>
-        </>
+              )}
+              <Link to="/events/previous" className={style.linkin}>
+                <div className={style.previous}>
+                  <span className={style.tit}>Previous Events</span>
+                  <button className={style.next}>
+                    <span className={style.first_n}>❯</span>
+                    <span className={style.second_n}>❯</span>
+                  </button>
+                </div>
+              </Link>
+            </div>
+          </>
+        )
+      ) : (
+        <Feedback
+          eventId={recentEvent[currentRecentSlideIndex]?._id}
+          setShow={setShow}
+        />
       )}
     </div>
   );

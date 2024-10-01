@@ -11,6 +11,7 @@ import Approveteam from "./Approveteam";
 import AdminUser from "./AdminUser";
 import AdminFeedback from "./AdminFeedback";
 import AdminNewsLetter from "./AdminNewsLetter";
+import DownloadUser from "./DownloadUser";
 
 const Admin = () => {
   const [showNewComponent, setShowNewComponent] = useState(false);
@@ -97,6 +98,19 @@ const Admin = () => {
                     ? `${styles.sidebarLink} ${styles.active}`
                     : styles.sidebarLink
                 }
+                to="/admin/downloadUser"
+              >
+                Download Users
+              </NavLink>
+            </li>
+            <li className={styles.sidebarItem}>
+              <NavLink
+                onClick={handleMenuItemClick}
+                className={({ isActive }) =>
+                  isActive
+                    ? `${styles.sidebarLink} ${styles.active}`
+                    : styles.sidebarLink
+                }
                 to="/admin/feedback"
               >
                 Feedback
@@ -158,10 +172,8 @@ const Admin = () => {
             <Route path="/user" element={<AdminUser />} />
             <Route path="/feedback" element={<AdminFeedback />} />
             <Route path="/newsletter" element={<AdminNewsLetter />} />
-            <Route
-              path="*"
-              element={<Navigate to="/admin/events" replace />}
-            />
+            <Route path="/downloadUser" element={<DownloadUser />} />
+            <Route path="*" element={<Navigate to="/admin/events" replace />} />
           </Routes>
         </div>
       </div>
