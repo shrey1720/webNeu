@@ -69,11 +69,18 @@ const TopBar = ({ setIsVisible }) => {
         );
 
         if (!response?.data?.data[0]) {
-          return setNewsModal(true);
+           setTimeout(() => {
+             setNewsModal(true);
+           }, 10000);
+            return;
         }
         const isActive = response?.data?.data[0].isActive;
 
-        setNewsModal(!isActive);
+        if (!isActive) {
+          setTimeout(() => {
+            setNewsModal(true);
+          }, 10000); // Delay of 10 seconds
+        }
       } catch (error) {
         console.error("Failed to fetch news", error);
       }
