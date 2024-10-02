@@ -6,6 +6,7 @@ import { Provider } from "react-redux";
 import { store } from "./config/store";
 import { HelmetProvider } from 'react-helmet-async';
 
+// deployement version
 const rootElement = document.getElementById("root");
 
 if (rootElement.hasChildNodes()) {
