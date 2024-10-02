@@ -13,7 +13,7 @@ const DownloadUser = () => {
     const fetchUsers = async () => {
       try {
         const res = await axios.get(
-          `${envAccess.VITE_REACT_APP_BASE_URL}users/api/v1/getAllUsers`,
+          `${envAccess.VITE_REACT_APP_BASE_URL}users/api/v1/getProfiles`,
           { withCredentials: true }
         );
 
