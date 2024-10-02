@@ -1,0 +1,57 @@
+/* src/module/newsModal.module.css */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: end;
+  align-items: start;
+  z-index: 1000;
+  color: var(--text-color);
+}
+
+.modalContainer {
+  background: #94939391;
+  padding: 20px;
+  border-radius: 8px;
+  width: 50%;
+  max-width: 400px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.closeButton {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: white;
+}
+
+.modalTitle {
+  margin-bottom: 20px;
+}
+
+.newsList {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.newsItem {
+  margin-bottom: 15px;
+}
+
+.newsItem h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.newsItem p {
+  margin: 5px 0;
+  color: #555;
+}

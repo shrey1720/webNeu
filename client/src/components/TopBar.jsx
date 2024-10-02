@@ -10,6 +10,7 @@ import Profile from "./Profile";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { setUser } from "../features/user/userSlice";
+import NewsModal from "./NewsModal";
 const envAccess = import.meta.env;
 
 const TopBar = ({ setIsVisible }) => {
@@ -20,6 +21,7 @@ const TopBar = ({ setIsVisible }) => {
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [isChecked, setIsChecked] = useState(false);
   const dispatch = useDispatch();
+  const [newsModal, setNewsModal] = useState(false);
   const { profilePicture, isLoggedIn, authType } = useSelector(
     (state) => state.user
   );
@@ -56,6 +58,29 @@ const TopBar = ({ setIsVisible }) => {
 
     // setLoading(false);
   }, [dispatch]);
+  useEffect(() => {
+    const fetchNews = async () => {
+      try {
+        const response = await axios.get(
+          `${envAccess.VITE_REACT_APP_BASE_URL}newsletter/api/v1/getStatus`,
+          {
+            withCredentials: true,
+          }
+        );
+
+        if (!response?.data?.data[0]) {
+          return setNewsModal(true);
+        }
+        const isActive = response?.data?.data[0].isActive;
+
+        setNewsModal(!isActive);
+      } catch (error) {
+        console.error("Failed to fetch news", error);
+      }
+    };
+
+    fetchNews();
+  }, []);
 
   useEffect(() => {
     const selectedTheme = localStorage.getItem("selectedTheme");
@@ -151,7 +176,12 @@ const TopBar = ({ setIsVisible }) => {
     >
       <div className={styles.logocntr}>
         <Link to="/">
-          <img src={images.Logo_color} alt="Logo" loading="lazy" className={styles.webLogo} />
+          <img
+            src={images.Logo_color}
+            alt="Logo"
+            loading="lazy"
+            className={styles.webLogo}
+          />
         </Link>
       </div>
       {location.pathname !== "/" &&
@@ -184,7 +214,12 @@ const TopBar = ({ setIsVisible }) => {
               {!profilePicture ? (
                 <FaCircleUser className={styles.profile} />
               ) : (
-                <img src={profilePicture} alt="profile" loading="lazy" className={styles.profile} />
+                <img
+                  src={profilePicture}
+                  alt="profile"
+                  loading="lazy"
+                  className={styles.profile}
+                />
               )}
             </div>
           ) : (
@@ -267,6 +302,9 @@ const TopBar = ({ setIsVisible }) => {
             </div>
           </div>
         </div>
+      )}
+      {newsModal && (
+        <NewsModal  onClose={() => setNewsModal(false)} />
       )}
 
       {isModalOpen && (
