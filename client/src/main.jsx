@@ -6,7 +6,7 @@ import { Provider } from "react-redux";
 import { store } from "./config/store";
 import { HelmetProvider } from 'react-helmet-async';
 
-// hydration of root element
+// hydration of root element goes from here
 const rootElement = document.getElementById("root");
 
 if (rootElement.hasChildNodes()) {
