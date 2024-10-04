@@ -1,6 +1,5 @@
 import React from "react";
 import styles from "../module/sandbox.module.css";
-import images from "../assets/images";
 import { Link } from "react-router-dom";
 import Button from "./Button";
 import { Helmet } from "react-helmet-async";

@@ -61,7 +61,7 @@ const Navbar = () => {
         </label>
         <div className={style.tabContent}>
           <ul className={style.navlinks}>
-            {resourcesItems.map((item, index) => (
+            {resourcesItems?.map((item, index) => (
               <NavLink key={index} to={item.path}>
                 <li
                   className={`${style.element} ${
@@ -77,7 +77,7 @@ const Navbar = () => {
         </div>
       </div>
       <ul className={style.navlinks}>
-        {navItems.map((item, index) => (
+        {navItems?.map((item, index) => (
           <NavLink key={index} to={item.path}>
             <li
               className={`${style.element} ${

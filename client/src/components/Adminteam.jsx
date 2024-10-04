@@ -35,7 +35,7 @@ const Adminteam = () => {
         const res = await axios.get(
           `${envAccess.VITE_REACT_APP_BASE_URL}teams/api/v1/getAllTeamMembers`
         );
-        dispatch(setTeamMembers(res.data.data));
+        dispatch(setTeamMembers(res?.data?.data));
         setLoading(false);
       } catch (error) {
         console.error("Error fetching team members:", error);
@@ -72,22 +72,22 @@ const Adminteam = () => {
           withCredentials: true,
         }
       );
-      dispatch(setTeamMembers([...teamMembers, res.data.data]));
+      dispatch(setTeamMembers([...teamMembers, res?.data?.data]));
       setIsAddingNewMember(false);
       setLoading(false);
-      if (res.data.success) {
-        toast.success(res.data.message, {
+      if (res?.data?.success) {
+        toast.success(res?.data?.message, {
           autoClose: 1500,
           closeButton: false,
         });
       } else {
-        toast.error(res.data.message, {
+        toast.error(res?.data?.message, {
           autoClose: 1500,
         });
       }
     } catch (error) {
       setLoading(false);
-      toast.error(error.response.data.message, {
+      toast.error(error?.response?.data?.message, {
         autoClose: 1500,
         closeButton: false,
       });
@@ -127,7 +127,7 @@ const Adminteam = () => {
           withCredentials: true,
         }
       );
-      const updatedMember = res.data.data;
+      const updatedMember = res?.data?.data;
       dispatch(
         setTeamMembers(
           teamMembers.map((member) =>
@@ -137,13 +137,13 @@ const Adminteam = () => {
       );
       setEditMember(null);
       setLoading(false);
-      if (res.data.success) {
-        toast.success(res.data.message, {
+      if (res?.data?.success) {
+        toast.success(res?.data?.message, {
           autoClose: 1500,
           closeButton: false,
         });
       } else {
-        toast.error(res.data.message, {
+        toast.error(res?.data?.message, {
           autoClose: 1500,
           closeButton: false,
         });
@@ -151,7 +151,7 @@ const Adminteam = () => {
     } catch (error) {
     
       setLoading(false);
-       toast.error(error.response.data.message, {
+       toast.error(error?.response?.data?.message, {
          autoClose: 1500,
          closeButton: false,
        });
@@ -169,20 +169,20 @@ const Adminteam = () => {
         setTeamMembers(teamMembers.filter((member) => member._id !== memberId))
       );
       setLoading(false);
-      if (res.data.success) {
-        toast.success(res.data.message, {
+      if (res?.data?.success) {
+        toast.success(res?.data?.message, {
           autoClose: 1500,
           closeButton: false,
         });
       } else {
-        toast.error(res.data.message, {
+        toast.error(res?.data?.message, {
           autoClose: 1500,
           closeButton: false,
         });
       }
     } catch (error) {
       setLoading(false);
-       toast.error(error.response.data.message, {
+       toast.error(error?.response?.data?.message, {
          autoClose: 1500,
          closeButton: false,
        });

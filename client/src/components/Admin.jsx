@@ -129,19 +129,6 @@ const Admin = () => {
                 Newsletter
               </NavLink>
             </li>
-            {/* <li className={styles.sidebarItem}>
-              <NavLink
-                onClick={handleMenuItemClick}
-                className={({ isActive }) =>
-                  isActive
-                    ? `${styles.sidebarLink} ${styles.active}`
-                    : styles.sidebarLink
-                }
-                to="/admin/approve"
-              >
-                ApproveTeam
-              </NavLink>
-            </li> */}
           </ul>
         </div>
 

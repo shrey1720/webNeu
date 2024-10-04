@@ -53,8 +53,8 @@ const AdminEvents = ({ setShowNewComponent }) => {
       )
       .then((res) => {
         setLoading(false);
-        if (res.data.success) {
-           toast.success(res.data.message, {
+        if (res?.data?.success) {
+           toast.success(res?.data?.message, {
              autoClose: 1500,
              closeButton: false,
              onClose: () => {
@@ -64,7 +64,7 @@ const AdminEvents = ({ setShowNewComponent }) => {
           
         }
         else{
-          toast.error(res.data.message, {
+          toast.error(res?.data?.message, {
             autoClose: 1500,
             closeButton: false
           });
@@ -74,7 +74,7 @@ const AdminEvents = ({ setShowNewComponent }) => {
       })
       .catch((error) => {
         setLoading(false);
-        toast.error(error.response.data.message, {
+        toast.error(error?.response?.data?.message, {
           autoClose: 1500,
           closeButton: false,
         });

@@ -31,9 +31,7 @@ function App() {
   const [isVisible, setIsVisible] = useState(true);
   const [loading, setLoading] = useState(true);
   const dispatch = useDispatch();
-  const { isLoggedIn, isAdmin } = useSelector((state) => state.user);
-
-
+  const { isLoggedIn } = useSelector((state) => state.user);
 
   //getProfile in topbar
   useEffect(() => {
@@ -42,8 +40,9 @@ function App() {
         withCredentials: true,
       })
       .then((response) => {
-        const { name, email, profilePicture, isAdmin ,_id } = response.data.data;
-        dispatch(setUser({ name, email, profilePicture, isAdmin ,_id}));
+        const { name, email, profilePicture, isAdmin, _id } =
+          response?.data?.data;
+        dispatch(setUser({ name, email, profilePicture, isAdmin, _id }));
         setLoading(false);
       })
       .catch((error) => {
@@ -72,13 +71,10 @@ function App() {
     }
     if (isLoggedIn) {
       if (isAdmin) {
-        // console.log("inside isAdmin");
         return element;
       } else if (!isAdmin) {
-        // console.log("inside !isAdmin");
         return <Navigate to="/" />;
       }
-      // return element;
     } else {
       return <Navigate to="/auth/login" />;
     }
@@ -120,13 +116,16 @@ function App() {
               element={<AccessRoute element={<Pdf />} />}
             />
 
-                <Route path="/admin" element={<PrivateRoute element={<Admin />} />}/>
-                <Route
-               path="/admin/*"
-               element={<PrivateRoute element={<Admin />} />}
-             />
+            <Route
+              path="/admin"
+              element={<PrivateRoute element={<Admin />} />}
+            />
+            <Route
+              path="/admin/*"
+              element={<PrivateRoute element={<Admin />} />}
+            />
 
-            <Route path="*" element={<NotFound/>} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
           <TopBar setIsVisible={setIsVisible} />
         </div>

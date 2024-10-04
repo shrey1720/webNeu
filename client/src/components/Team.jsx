@@ -20,7 +20,7 @@ const Team = () => {
         const res = await axios.get(
           `${envAccess.VITE_REACT_APP_BASE_URL}teams/api/v1/getAllTeamMembers`
         );
-        dispatch(setTeamMembers(res.data.data));
+        dispatch(setTeamMembers(res?.data?.data));
         setLoading(false);
       } catch (error) {
         console.error("Error fetching team members:", error);

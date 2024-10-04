@@ -25,7 +25,7 @@ const AdminUser = () => {
             withCredentials: true,
           }
         );
-        const sortedUsers = response.data.data.sort((a, b) => {
+        const sortedUsers = response?.data?.data?.sort((a, b) => {
           const dateA = new Date(a.updatedAt);
           const dateB = new Date(b.updatedAt);
 

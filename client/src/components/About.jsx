@@ -1,6 +1,5 @@
 import React from "react";
 import style from "../module/about.module.css";
-import images from "../assets/images";
 import { Helmet } from 'react-helmet-async';
 
 const About = () => {

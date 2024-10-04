@@ -18,7 +18,7 @@ const DownloadUser = () => {
         );
 
         // Filter users with valid names and emails
-        const validUsers = res.data.data.filter(
+        const validUsers = res?.data?.data?.filter(
           (item) => item.name && item.name.trim() !== "" && item.email
         );
 

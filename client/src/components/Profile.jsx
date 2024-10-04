@@ -28,14 +28,17 @@ const Profile = ({ onClose, setIsVisible }) => {
 
   const confirmDeleteAccount = () => {
     axios
-      .delete(`${envAccess.VITE_REACT_APP_BASE_URL}users/api/v1/deleteProfile`, {
-        withCredentials: true,
-        headers: {
-          "Content-Type": "application/json",
-        },
-      })
+      .delete(
+        `${envAccess.VITE_REACT_APP_BASE_URL}users/api/v1/deleteProfile`,
+        {
+          withCredentials: true,
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      )
       .then((response) => {
-        if (response.data.success) {
+        if (response?.data?.success) {
           window.location.href = "/";
         }
       })
@@ -58,7 +61,7 @@ const Profile = ({ onClose, setIsVisible }) => {
       })
       .then((response) => {
         const { name, email, profilePicture, isAdmin, _id } =
-          response.data.data;
+          response?.data?.data;
         dispatch(setUser({ name, email, profilePicture, isAdmin, _id }));
         setNewName(name);
         setLoading(false);
@@ -76,13 +79,8 @@ const Profile = ({ onClose, setIsVisible }) => {
         withCredentials: true,
       })
       .then((response) => {
-        // console.log(response);
         setIsActive(response.data.data[0].isActive);
         setNewsEmail(response.data.data[0].email);
-        // console.log(
-        //   response.data.data[0].email,
-        //   response.data.data[0].isActive
-        // );
         setLoading(false);
       })
       .catch((error) => {
@@ -100,7 +98,7 @@ const Profile = ({ onClose, setIsVisible }) => {
         { withCredentials: true }
       )
       .then((response) => {
-        if (response.data.success) {
+        if (response?.data?.success) {
           window.location.href = "/auth/login";
           dispatch(logoutUser());
         }
@@ -131,14 +129,13 @@ const Profile = ({ onClose, setIsVisible }) => {
         { withCredentials: true }
       )
       .then((res) => {
-        // console.log(res);
-        if (!res.data.success) {
-          toast.info(res.data.message, {
+        if (!res?.data?.success) {
+          toast.info(res?.data?.message, {
             autoClose: 1500,
             closeButton: false,
           });
         } else {
-          toast.success(res.data.message, {
+          toast.success(res?.data?.message, {
             autoClose: 1500,
             closeButton: false,
           });
@@ -147,7 +144,6 @@ const Profile = ({ onClose, setIsVisible }) => {
   };
 
   const handleUpdateName = () => {
-    
     if (isEditingName) {
       if (name === newName) {
         toast.info("Username is already up-to-date", {
@@ -164,8 +160,9 @@ const Profile = ({ onClose, setIsVisible }) => {
           { withCredentials: true }
         )
         .then((response) => {
-          if (response.data.success) {
-            const { email, profilePicture, isAdmin, _id } = response.data.data;
+          if (response?.data?.success) {
+            const { email, profilePicture, isAdmin, _id } =
+              response?.data?.data;
             dispatch(
               setUser({ name: newName, email, profilePicture, isAdmin, _id })
             );
@@ -243,10 +240,6 @@ const Profile = ({ onClose, setIsVisible }) => {
       </div>
       <div className={styles.wrapper}>
         <div className={styles.tabs}>
-          {/* <p>To start the Newsletter click here and add email</p>
-          <button onClick={handleRedirectAndScroll} className="button">
-            Subscribe
-          </button> */}
           <div className={styles.tab}>
             <input
               type="checkbox"
@@ -268,16 +261,6 @@ const Profile = ({ onClose, setIsVisible }) => {
               {newsEmail && (
                 <div className={`${styles.news}`}>
                   <div className={`${styles.newsletter}`}>
-                    {/* <label className={styles.uiswitch}>
-                      <input
-                        type="checkbox"
-                        checked={isActive}
-                        onChange={handleToggle}
-                      />
-                      <div className={styles.slider}>
-                        <div className={styles.circle}></div>
-                      </div>
-                    </label> */}
                     <label className={styles.switch}>
                       <input
                         defaultChecked=""

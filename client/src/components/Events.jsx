@@ -1,19 +1,18 @@
 import React, { useEffect, useState } from "react";
 import style from "../module/event.module.css";
-import images from "../assets/images";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Button from "./Button";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import { setRecentEvent, setUpcomingEvent } from "../features/event/eventSlice";
 import Loader from "./Loader";
-import { Helmet } from 'react-helmet-async';
+import { Helmet } from "react-helmet-async";
 import Feedback from "./Feedback";
 const envAccess = import.meta.env;
 
 const Events = () => {
   const dispatch = useDispatch();
-    const [show, setShow] = useState(false);
+  const [show, setShow] = useState(false);
   const isLoggedIn = useSelector((state) => state.user.isLoggedIn);
 
   const upcomingEvent = useSelector((state) => state.event.upcomingEvent) || [];
@@ -37,14 +36,14 @@ const Events = () => {
           { type: "upcoming" },
           { headers, withCredentials: true }
         );
-        dispatch(setUpcomingEvent(upcomingEventsResponse.data.data));
+        dispatch(setUpcomingEvent(upcomingEventsResponse?.data?.data));
 
         const recentEventsResponse = await axios.post(
           `${envAccess.VITE_REACT_APP_BASE_URL}events/api/v1/getEventsByType`,
           { type: "current" },
           { headers, withCredentials: true }
         );
-        dispatch(setRecentEvent(recentEventsResponse.data.data));
+        dispatch(setRecentEvent(recentEventsResponse?.data?.data));
         setLoading(false);
       } catch (error) {
         console.error("Error fetching events:", error);
@@ -56,10 +55,8 @@ const Events = () => {
   }, [dispatch]);
 
   useEffect(() => {
-    if (upcomingEvent.length > 0) {
+    if (upcomingEvent?.length > 0) {
       const eventDate = new Date(upcomingEvent[currentUpcomingSlideIndex].date);
-      const now = new Date();
-      const difference = eventDate.getTime() - now.getTime();
 
       const interval = setInterval(() => {
         const updatedDifference = eventDate.getTime() - new Date().getTime();
@@ -130,8 +127,6 @@ const Events = () => {
       navigate("/auth/login");
     }
   };
-
-
 
   return (
     <div className={style.outerDiv}>

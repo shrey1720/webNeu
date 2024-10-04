@@ -42,7 +42,7 @@ const Pdf = () => {
           { category: "pdf" },
           { withCredentials: true, headers }
         );
-        dispatch(setResources(res.data.data));
+        dispatch(setResources(res?.data?.data));
         setLoading(false);
       } catch (error) {
         console.error("Error fetching link:", error);
@@ -55,7 +55,7 @@ const Pdf = () => {
 
   const toggleView = () => {
     setIsGridView(!isGridView);
-    setCurrentPage(0); // Reset to the first page when view changes
+    setCurrentPage(0);
   };
 
   const handleSearchChange = (e) => {
@@ -73,7 +73,7 @@ const Pdf = () => {
       item.title.toLowerCase().includes(query.toLowerCase())
     );
     setFilteredItems(newFilteredItems);
-    setCurrentPage(0); // Reset to the first page when search changes
+    setCurrentPage(0); 
   };
 
   const handleKeyPress = (e) => {
@@ -113,7 +113,6 @@ const Pdf = () => {
 
   const displayedItems = searchQuery ? filteredItems : filterItems(pdfItems);
 
-  // Adjust itemsPerPage based on view mode
   const gridItemNumber = window.innerWidth < 500 ? 10 : isGridView ? 20 : 10;
   itemsPerPage = gridItemNumber;
 

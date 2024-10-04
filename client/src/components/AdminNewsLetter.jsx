@@ -17,7 +17,7 @@ const AdminNewsLetter = () => {
           `${envAccess.VITE_REACT_APP_BASE_URL}newsLetter/api/v1/getAllEmails`,
           { withCredentials: true }
         );
-        dispatch(setAllnewsletter(res.data.data));
+        dispatch(setAllnewsletter(res?.data?.data));
       } catch (error) {
         console.error("Error fetching emails:", error);
       }

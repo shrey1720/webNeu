@@ -1,9 +1,7 @@
-// src/components/NewsModal.js
 import React from "react";
 import styles from "../module/newsmodel.module.css";
 
 const NewsModal = ({  onClose }) => {
-    const news = [ "mann", "kann", "pann"];
 
   return (
     <div className={styles.modalOverlay} onClick={onClose}>

@@ -40,7 +40,7 @@ const Links = () => {
           { category: "link" },
           { withCredentials: true, headers }
         );
-        dispatch(setResources(res.data.data));
+        dispatch(setResources(res?.data?.data));
         setLoading(false);
       } catch (error) {
         console.error("Error fetching links:", error);
@@ -110,7 +110,6 @@ const Links = () => {
 
   const displayedLinks = isSearching ? filteredLinks : filterItems(links);
 
-  // Calculate the items to display on the current page
   const pageCount = Math.ceil(displayedLinks.length / itemsPerPage);
   const offset = currentPage * itemsPerPage;
   const currentItems = displayedLinks.slice(offset, offset + itemsPerPage);

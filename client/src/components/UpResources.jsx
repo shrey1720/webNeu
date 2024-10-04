@@ -58,8 +58,8 @@ const UpResources = ({ setShowNewComponent1 }) => {
       .then((res) => {
         // console.log(res);
         setLoading(false);
-         if (res.data.success) {
-           toast.success(res.data.message, {
+         if (res?.data?.success) {
+           toast.success(res?.data?.message, {
              autoClose: 1500,
              closeButton: false,
              onClose: () => {
@@ -67,7 +67,7 @@ const UpResources = ({ setShowNewComponent1 }) => {
              },
            });
          } else {
-           toast.error(res.data.message, {
+           toast.error(res?.data?.message, {
              autoClose: 1500,
              closeButton: false,
            });
@@ -75,7 +75,7 @@ const UpResources = ({ setShowNewComponent1 }) => {
       })
       .catch((error) => {
         setLoading(false);
-         toast.error(error.response.data.message, {
+         toast.error(error?.response?.data?.message, {
            autoClose: 1500,
            closeButton: false,
          });

@@ -28,7 +28,7 @@ const PrevEvents = () => {
           { type: "previous" },
           { headers, withCredentials: true }
         );
-        dispatch(setPreviousEvent(previousEventsResponse.data.data));
+        dispatch(setPreviousEvent(previousEventsResponse?.data?.data));
       } catch (error) {
         console.error("Error fetching events:", error);
       } finally {
@@ -99,7 +99,7 @@ const PrevEvents = () => {
             <div className={style.secondOuter}>
               <div className={style.calendar}>
                 <div className={style.divider}>
-                  {monthsArr.map((item, index) => (
+                  {monthsArr?.map((item, index) => (
                     <div className={style.circles} key={item}>
                       <div className={style.circBox}>
                         <input

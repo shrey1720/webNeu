@@ -29,7 +29,7 @@ const AdminLinks = ({ setShowNewComponent1 }) => {
             headers: headers,
           }
         );
-        dispatch(setResources(res.data.data));
+        dispatch(setResources(res?.data?.data));
         setLoading(false);
       } catch (error) {
        
@@ -79,26 +79,26 @@ const AdminLinks = ({ setShowNewComponent1 }) => {
       dispatch(
         setResources(
           links.map((link, index) =>
-            index === editingIndex ? res.data.data : link
+            index === editingIndex ? res?.data?.data : link
           )
         )
       );
       setEditingIndex(-1);
       setLoading(false);
-       if (res.data.success) {
-         toast.success(res.data.message, {
+       if (res?.data?.success) {
+         toast.success(res?.data?.message, {
            autoClose: 1500,
            closeButton: false,
          });
        } else {
-         toast.error(res.data.message, {
+         toast.error(res?.data?.message, {
            autoClose: 1500,
            closeButton: false,
          });
        }
     } catch (error) {
       setLoading(false);
-       toast.error(error.response.data.message, {
+       toast.error(error?.response?.data?.message, {
          autoClose: 1500,
          closeButton: false,
        });
@@ -117,23 +117,22 @@ const AdminLinks = ({ setShowNewComponent1 }) => {
           headers: headers,
         }
       );
-      // console.log(res);
       dispatch(setResources(links.filter((link) => link._id !== id)));
       setLoading(false);
-       if (res.data.success) {
-         toast.success(res.data.message, {
+       if (res?.data?.success) {
+         toast.success(res?.data?.message, {
            autoClose: 1500,
            closeButton:false
          });
        } else {
-         toast.error(res.data.message, {
+         toast.error(res?.data?.message, {
            autoClose: 1500,
            closeButton: false,
          });
        }
     } catch (error) {
       setLoading(false);
-      toast.error(error.response.data.message, {
+      toast.error(error?.response?.data?.message, {
         autoClose: 1500,
         closeButton: false,
       });

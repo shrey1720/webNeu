@@ -17,7 +17,7 @@ const EventPanel = ({ setShowNewComponent }) => {
   const linkRef = useRef("");
   const fileRef = useRef("");
   const dateRef = useRef("");
-  const editFormRef = useRef(null); // Reference for the edit form
+  const editFormRef = useRef(null); 
   const [editEvent, setEditEvent] = useState(null);
   const dispatch = useDispatch();
   const allEvent = useSelector((state) => state.event.allEvent);
@@ -30,7 +30,7 @@ const EventPanel = ({ setShowNewComponent }) => {
           `${envAccess.VITE_REACT_APP_BASE_URL}events/api/v1/getEvents`,
           { withCredentials: true }
         );
-        dispatch(setAllEvent(allEventsResponse.data.data));
+        dispatch(setAllEvent(allEventsResponse?.data?.data));
         setLoading(false);
       } catch (error) {
         console.error("Error fetching events:", error);
@@ -53,22 +53,21 @@ const EventPanel = ({ setShowNewComponent }) => {
         { withCredentials: true, data: { id: eventId } }
       );
       dispatch(setAllEvent(allEvent.filter((event) => event._id !== eventId)));
-      // console.log(res);
       setLoading(false);
-      if (res.data.success) {
-        toast.success(res.data.message, {
+      if (res?.data?.success) {
+        toast.success(res?.data?.message, {
           autoClose: 1500,
           closeButton: false,
         });
       } else {
-        toast.error(res.data.message, {
+        toast.error(res?.data?.message, {
           autoClose: 1500,
           closeButton: false,
         });
       }
     } catch (error) {
       setLoading(false);
-       toast.error(error.response.data.message, {
+       toast.error(error?.response?.data?.message, {
          autoClose: 1500,
          closeButton: false,
        });
@@ -108,8 +107,7 @@ const EventPanel = ({ setShowNewComponent }) => {
           withCredentials: true,
         }
       );
-      // console.log(res);
-      const updatedEvent = res.data.data;
+      const updatedEvent = res?.data?.data;
       dispatch(
         setAllEvent(
           allEvent.map((event) =>
@@ -119,20 +117,20 @@ const EventPanel = ({ setShowNewComponent }) => {
       );
       setEditEvent(null);
       setLoading(false);
-      if (res.data.success) {
-        toast.success(res.data.message, {
+      if (res?.data?.success) {
+        toast.success(res?.data?.message, {
           autoClose: 1500,
           closeButton: false,
         });
       } else {
-        toast.error(res.data.message, {
+        toast.error(res?.data?.message, {
           autoClose: 1500,
           closeButton: false,
         });
       }
     } catch (error) {
       setLoading(false);
-       toast.error(error.response.data.message, {
+       toast.error(error?.response?.data?.message, {
          autoClose: 1500,
          closeButton: false,
        });

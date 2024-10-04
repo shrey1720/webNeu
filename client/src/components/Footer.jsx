@@ -31,7 +31,7 @@ const Footer = () => {
         )
         .then((res) => {
           emailRef.current.value = "";
-          toast.success(res.data.message, {
+          toast.success(res?.data?.message, {
             autoClose: 1500,
             closeButton: false,
           });
